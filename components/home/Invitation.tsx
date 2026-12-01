@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FadeUp } from "./Motion";
+import type { ContactContent } from "@/lib/cms/types";
 
 function Field({
   label,
@@ -41,7 +42,8 @@ function Field({
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkolzzyy";
 
-export default function Invitation() {
+/** Closing CTA + contact form. Copy: Sanity → Contact; form field labels: messages/*.json. */
+export default function Invitation({ content }: { content: ContactContent }) {
   const t = useTranslations("contact");
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "error"
@@ -94,14 +96,14 @@ export default function Invitation() {
               {/* Heading */}
               <FadeUp delay={0.1}>
   <h2 className="font-serif italic text-center text-[clamp(2.6rem,4vw,3.8rem)] leading-none text-ink whitespace-nowrap">
-    {t("heading")}
+    {content.heading}
   </h2>
 </FadeUp>
 
               {/* Intro */}
               <FadeUp delay={0.18}>
                 <p className="mt-4 max-w-[34ch] font-sans text-[1.05rem] leading-relaxed text-grey">
-                  {t("intro")}
+                  {content.intro}
                 </p>
               </FadeUp>
 
@@ -133,7 +135,7 @@ export default function Invitation() {
                           disabled={status === "sending"}
                           className="rounded-full bg-oxblood px-10 py-4 font-sans text-[0.8rem] uppercase tracking-[0.22em] text-white transition-all duration-300 hover:opacity-90 disabled:opacity-60"
                         >
-                          {status === "sending" ? t("sending") : t("submit")}
+                          {status === "sending" ? t("sending") : content.buttonLabel}
                         </button>
                         {status === "error" && (
                           <p className="mt-4 font-sans text-[0.9rem] text-oxblood">
@@ -149,7 +151,7 @@ export default function Invitation() {
               {/* Bottom */}
               <FadeUp delay={0.35}>
                 <div className="mt-10 w-full border-t border-oxblood/20 pt-6 text-center">
-                  <p className="eyebrow text-grey">{t("location")}</p>
+                  <p className="eyebrow text-grey">{content.location}</p>
                 </div>
               </FadeUp>
             </div>

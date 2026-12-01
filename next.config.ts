@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   images: {
     // Modern formats for the optimised image pipeline. AVIF first, WebP fallback.
     formats: ["image/avif", "image/webp"],
+    // Images uploaded to the CMS are served from Sanity's image CDN.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   // Calm is fast. Keep the runtime lean.
   reactStrictMode: true,
@@ -22,6 +24,12 @@ const nextConfig: NextConfig = {
   // The older Brand Coherence Audit was replaced by the Brand & Growth Audit.
   async redirects() {
     return [
+      // The content dashboard (Sanity Studio) is hosted by Sanity.
+      {
+        source: "/admin/:path*",
+        destination: `${process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "https://noova-studio.sanity.studio"}/:path*`,
+        permanent: false,
+      },
       { source: "/audit", destination: "/brand-growth-audit", permanent: true },
       { source: "/sq/audit", destination: "/brand-growth-audit", permanent: true },
       // The audit is English-only for now (see middleware.ts).

@@ -1,0 +1,177 @@
+/**
+ * The content bundled with the site (the JSON in /content and /messages),
+ * shaped exactly like the Sanity content. Used when Sanity isn't connected or
+ * can't be reached, and as the source for the one-off import into Sanity
+ * (scripts/sanity-import.mjs reads the same JSON files).
+ */
+import en from "@/messages/en.json";
+import sq from "@/messages/sq.json";
+import { getCaseStudies, getCaseStudy, getNextCaseStudy } from "@/content/caseStudies";
+import { getOffer, OFFER_ORDER } from "@/content/offers";
+import type {
+  AboutContent,
+  CaseStudy,
+  ContactContent,
+  HomeContent,
+  Offer,
+  SiteSettings,
+} from "./types";
+
+type Messages = typeof en;
+const msgs = (locale: string): Messages => (locale === "sq" ? (sq as unknown as Messages) : en);
+
+/** Local image with a known size (sizes only matter for natural-aspect images). */
+const local = (src: string, alt = "", w = 1600, h = 1200) => ({ src, w, h, alt });
+
+/** Homepage service cards — previously hard-coded in components/home/Belief.tsx. */
+export const FALLBACK_SERVICE_CARDS = [
+  { slug: "branding", title: "Brand", image: "/img/brand-solea.webp", descKey: "brandDesc" },
+  { slug: "websites", title: "Websites", image: "/img/websites-ame.webp", descKey: "websitesDesc" },
+  { slug: "marketing", title: "Marketing", image: "/img/marketing.png", descKey: "growthDesc" },
+  { slug: "automation", title: "Automation", image: "/img/automation-flow.webp", descKey: "automationDesc" },
+] as const;
+
+/** Homepage project tiles — previously hard-coded in components/home/SelectedWork.tsx. */
+export const FALLBACK_PROJECT_TILES = [
+  { meta: "metaSolea", slug: "solea", img: "/img/solea/solea-hero.webp" },
+  { meta: "meta01", slug: "intellimation", img: "/img/iai 4.png" },
+  { meta: "meta04", slug: "ame", img: "/img/work-3.jpg" },
+  { meta: "metaVs2026", slug: "vs-2026", img: "/img/vs-2026/hero-finale.webp" },
+] as const;
+
+export const FALLBACK_CLIENTS = ["Soléa Aesthetics", "intellimation.ai"];
+
+export const FALLBACK_SOCIALS = [
+  { label: "Instagram", url: "https://www.instagram.com/noovadata/" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/noova-data/" },
+];
+
+export const FALLBACK_EMAIL = "hello@noovadata.com";
+
+export function fallbackSettings(locale: string): SiteSettings {
+  const m = msgs(locale);
+  return {
+    logo: local("/brand/monogram-ink.png", "noova", 148, 134),
+    logoLight: local("/brand/monogram-white.png", "noova", 148, 134),
+    nav: [
+      { label: m.nav.portfolio, href: "/#work" },
+      { label: m.nav.services, href: "/#welcome" },
+      { label: m.nav.aboutStudio, href: "/studio" },
+    ],
+    headerCta: { label: m.nav.contact, href: "/#contact" },
+    footer: {
+      tagline: m.footer.tagline,
+      description: m.footer.description,
+      navHeading: m.footer.navHeading,
+      links: [
+        { label: m.footer.home, href: "/" },
+        { label: m.footer.portfolio, href: "/#work" },
+        { label: m.footer.services, href: "/#welcome" },
+        { label: m.footer.studio, href: "/studio" },
+        { label: m.footer.contact, href: "/#contact" },
+      ],
+      connectHeading: m.footer.connectHeading,
+      copyright: m.footer.rights,
+      studioLabel: m.footer.studioLabel,
+      note: m.footer.aiNote,
+    },
+    email: FALLBACK_EMAIL,
+    socials: FALLBACK_SOCIALS,
+    offices: [
+      { city: m.footer.londonHeading, lines: ["167–169 Great Portland Street", "5th Floor", "London", "W1W 5PF"] },
+      { city: m.footer.tiranaHeading, lines: ["Aleksandër Moisiu 4", "Tirana", "Albania"] },
+    ],
+    seo: { title: m.meta.title, description: m.meta.description, shareDescription: m.meta.ogDescription, image: null },
+  };
+}
+
+export function fallbackContact(locale: string): ContactContent {
+  const m = msgs(locale);
+  return {
+    heading: m.contact.heading,
+    intro: m.contact.intro,
+    buttonLabel: m.contact.submit,
+    location: m.contact.location,
+    email: FALLBACK_EMAIL,
+  };
+}
+
+export function fallbackHome(locale: string): HomeContent {
+  const m = msgs(locale);
+  const cases = Object.fromEntries(getCaseStudies(locale).map((c) => [c.slug, c]));
+  return {
+    hero: {
+      image: {
+        ...local("/hero/hero-gallery-natural.jpg"),
+        alt: "A founder walks through a quiet concrete gallery — window light falling across travertine, books and steel.",
+      },
+      services: [m.hero.service1, m.hero.service2, m.hero.service3, m.hero.service4],
+      intro: m.hero.intro,
+      primary: { label: m.hero.ctaCall, href: "/#contact" },
+      secondary: { label: m.hero.ctaWork, href: "/#work" },
+      note: m.hero.note,
+    },
+    intro: { label: m.welcome.label, heading: m.welcome.heading, text: m.welcome.intro },
+    services: FALLBACK_SERVICE_CARDS.map((s, i) => ({
+      no: String(i + 1).padStart(2, "0"),
+      title: s.title,
+      description: m.welcome[s.descKey],
+      image: local(s.image, s.title, 800, 1000),
+      href: `/${s.slug}`,
+    })),
+    work: {
+      label: m.work.label,
+      projects: FALLBACK_PROJECT_TILES.map((p, i) => ({
+        no: String(i + 1).padStart(2, "0"),
+        name: cases[p.slug]?.name ?? p.slug,
+        meta: m.work[p.meta],
+        slug: p.slug,
+        image: local(p.img),
+      })),
+    },
+    clients: { label: m.clients.label, names: FALLBACK_CLIENTS },
+    founder: {
+      image: local("/img/founder-studio.webp", "Jessica Feto, founder of noova, reviewing a noova brand book in the studio."),
+      label: m.founder.label,
+      headingA: m.founder.headingA,
+      headingB: m.founder.headingB,
+      paragraphs: [m.founder.p1, m.founder.p2, m.founder.p3],
+      cta: { label: m.founder.cta, href: "/story" },
+    },
+    contact: fallbackContact(locale),
+    seo: null,
+  };
+}
+
+export function fallbackServices(locale: string): Offer[] {
+  return OFFER_ORDER.map((s) => getOffer(locale, s));
+}
+
+export function fallbackProjects(locale: string): CaseStudy[] {
+  return getCaseStudies(locale);
+}
+
+export function fallbackProject(locale: string, slug: string) {
+  const cs = getCaseStudies(locale).some((c) => c.slug === slug) ? getCaseStudy(locale, slug) : undefined;
+  return cs ? { cs: cs as CaseStudy, next: getNextCaseStudy(locale, slug) as CaseStudy } : null;
+}
+
+export function fallbackAbout(locale: string): AboutContent {
+  const s = msgs(locale).studio;
+  return {
+    eyebrow: s.eyebrow,
+    headline: s.headline,
+    intro: s.intro,
+    sections: [
+      { h: s.h1, p: s.p1 },
+      { h: s.h2, p: s.p2 },
+      { h: s.h3, p: s.p3 },
+      { h: s.h4, p: s.p4 },
+    ],
+    valuesHeading: "",
+    values: [],
+    images: [],
+    storyLink: { label: s.storyCta, href: "/story" },
+    seo: { title: s.metaTitle, description: s.metaDesc },
+  };
+}

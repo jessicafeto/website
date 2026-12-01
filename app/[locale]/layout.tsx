@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
 import { playfair, lato } from "../fonts";
 import { routing, type Locale } from "@/i18n/routing";
 import CookieConsent from "@/components/consent/CookieConsent";
 import LanguagePopup from "@/components/LanguagePopup";
+import { SiteSettingsProvider } from "@/components/SiteSettings";
+import PreviewBar from "@/components/PreviewBar";
+import { getSiteSettings } from "@/lib/cms";
 import "../globals.css";
 
 /** Pre-render a page for each locale at build time. */
@@ -20,7 +25,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  // Default title/description/sharing image — editable in Sanity → Website settings.
+  const { seo } = await getSiteSettings(locale);
 
   // hreflang alternates derived from the active locale list (auto-updates
   // when a language is added or removed in i18n/routing.ts).
@@ -31,12 +37,13 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL("https://noovadata.com"),
-    title: { default: t("title"), template: "%s · noova" },
-    description: t("description"),
+    title: { default: seo.title, template: "%s · noova" },
+    description: seo.description,
     alternates: { languages },
     openGraph: {
-      title: t("title"),
-      description: t("ogDescription"),
+      title: seo.title,
+      description: seo.shareDescription,
+      images: seo.image ? [{ url: seo.image.src, width: seo.image.w, height: seo.image.h }] : undefined,
       type: "website",
       locale: locale === "sq" ? "sq_AL" : "en_GB",
       siteName: "noova",
@@ -58,15 +65,28 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  const [messages, settings, draft] = await Promise.all([
+    getMessages(),
+    getSiteSettings(locale),
+    draftMode(),
+  ]);
 
   return (
     <html lang={locale} className={`${playfair.variable} ${lato.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <LanguagePopup />
-          <CookieConsent>{children}</CookieConsent>
+          <SiteSettingsProvider value={settings}>
+            <LanguagePopup />
+            <CookieConsent>{children}</CookieConsent>
+          </SiteSettingsProvider>
         </NextIntlClientProvider>
+        {/* Preview of unpublished changes — only ever active for signed-in editors. */}
+        {draft.isEnabled && (
+          <>
+            <VisualEditing />
+            <PreviewBar />
+          </>
+        )}
       </body>
     </html>
   );

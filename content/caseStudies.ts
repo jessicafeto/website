@@ -3,8 +3,9 @@
  * (/work/[slug]). Editorial "design-book" layout: full-screen hero, concise
  * overview, a minimal snapshot, then a rhythm of mixed image blocks.
  *
- * The actual copy lives in content/caseStudies.en.json and caseStudies.sq.json
- * — plain JSON, editable directly (by hand, or via the /admin content editor).
+ * Live content is managed in Sanity (Portfolio) — see docs/sanity-cms.md.
+ * The JSON in content/caseStudies.en.json / .sq.json is the bundled fallback
+ * (used when Sanity isn't connected) and the source of the one-off import.
  * This file only carries the types and the lookup helpers. Image blocks carry
  * their real pixel width/height so every image renders at natural aspect and is
  * never cropped. To add frames to a project, drop files in /public/img and add

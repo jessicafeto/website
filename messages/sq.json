@@ -103,7 +103,12 @@
     "services": "Shërbimet",
     "timeline": "Kohëzgjatja",
     "deliverables": "Çfarë realizuam",
-    "nextProject": "Projekti i radhës"
+    "nextProject": "Projekti i radhës",
+    "challenge": "Sfida",
+    "strategy": "Strategjia",
+    "execution": "Realizimi",
+    "results": "Rezultatet",
+    "website": "Uebsajti"
   },
   "hero": {
     "service1": "Marketing",

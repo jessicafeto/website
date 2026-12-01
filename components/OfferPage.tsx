@@ -1,24 +1,19 @@
 import Image from "next/image";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
 import EnquiryForm from "@/components/EnquiryForm";
 import { FadeUp } from "@/components/home/Motion";
-import { getOffer, OFFER_ORDER, type Offer } from "@/content/offers";
+import type { Offer } from "@/lib/cms/types";
 
 /**
- * The template shared by all three engagement pages (/branding, /websites,
- * /marketing), in both locales. Content comes from content/offers.ts (per
- * locale, incl. pricing); UI strings come from the `offer` message namespace.
+ * The template shared by every service page (/branding, /websites, …), in
+ * both locales. Content comes from Sanity → Services (incl. pricing); UI
+ * strings come from the `offer` message namespace.
  */
-export default async function OfferPage({ slug }: { slug: Offer["slug"] }) {
-  const locale = await getLocale();
+export default async function OfferPage({ offer, others }: { offer: Offer; others: Offer[] }) {
   const t = await getTranslations("offer");
-  const offer = getOffer(locale, slug);
-  const others = OFFER_ORDER.filter((s) => s !== slug).map((s) =>
-    getOffer(locale, s),
-  );
 
   return (
     <>
@@ -34,6 +29,7 @@ export default async function OfferPage({ slug }: { slug: Offer["slug"] }) {
             priority
             sizes="100vw"
             className="scale-105 object-cover object-center blur-[3px]"
+            style={offer.heroPos ? { objectPosition: offer.heroPos } : undefined}
           />
           <div className="absolute inset-0 bg-black/50" aria-hidden />
           <div

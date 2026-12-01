@@ -1,16 +1,11 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
 import { FadeUp } from "@/components/home/Motion";
-import {
-  getCaseStudy,
-  getNextCaseStudy,
-  type Block,
-  type CaseStudy,
-} from "@/content/caseStudies";
+import type { Block } from "@/content/caseStudies";
+import type { CaseStudy } from "@/lib/cms/types";
 
 /**
  * Inline markup for report text: **bold** and [label](https://url).
@@ -43,7 +38,7 @@ function Inline({ text }: { text: string }) {
 }
 
 /** A minimal snapshot column — label over a stacked list, centred, no icons. */
-function SnapCol({ label, items }: { label: string; items: string[] }) {
+function SnapCol({ label, items, href }: { label: string; items: string[]; href?: string }) {
   return (
     <div>
       <p className="eyebrow text-oxblood">{label}</p>
@@ -53,7 +48,18 @@ function SnapCol({ label, items }: { label: string; items: string[] }) {
             key={it}
             className="font-sans text-[0.95rem] leading-relaxed text-ink"
           >
-            {it}
+            {href ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-rule underline-offset-[3px] transition-colors duration-300 hover:text-oxblood hover:decoration-oxblood"
+              >
+                {it}
+              </a>
+            ) : (
+              it
+            )}
           </li>
         ))}
       </ul>
@@ -293,16 +299,26 @@ function BlockView({ block, alt }: { block: Block; alt: string }) {
 /**
  * Immersive, image-led case study. Full-screen hero → concise overview →
  * minimal snapshot → a rhythm of mixed image blocks → next project.
- * Content comes from content/caseStudies.ts; UI labels from `caseStudy`.
+ * Content comes from Sanity → Portfolio; UI labels from `caseStudy`.
+ *
+ * The optional Challenge / Strategy / Execution / Results texts render as
+ * heading-and-note sections (the existing caption layout), and gallery images
+ * as full-width frames — so new fields never introduce a new visual language.
  */
-export default async function CaseStudyPage({ slug }: { slug: string }) {
-  const locale = await getLocale();
+export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
   const t = await getTranslations("caseStudy");
-  const cs: CaseStudy | undefined = getCaseStudy(locale, slug);
-  if (!cs) notFound();
-
-  const next = getNextCaseStudy(locale, slug);
   const imgAlt = `${cs.name} — ${cs.category}`;
+  const projectHost = cs.projectUrl
+    ? cs.projectUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+    : "";
+
+  // Story texts become caption sections ahead of the image rhythm; gallery
+  // images follow it as full-width frames.
+  const blocks: Block[] = [
+    ...(cs.story ?? []).map((s) => ({ kind: "caption" as const, label: t(s.key), note: s.text })),
+    ...cs.blocks,
+    ...(cs.gallery ?? []).map((g) => ({ kind: "full" as const, src: g.src, w: g.w, h: g.h })),
+  ];
 
   return (
     <>
@@ -314,11 +330,12 @@ export default async function CaseStudyPage({ slug }: { slug: string }) {
           <div className="absolute inset-0 isolate overflow-hidden film-grain-soft">
             <Image
               src={cs.heroImage}
-              alt={cs.name}
+              alt={cs.heroAlt || cs.name}
               fill
               priority
               sizes="100vw"
               className="object-cover"
+              style={cs.heroPos ? { objectPosition: cs.heroPos } : undefined}
             />
           </div>
           <div className="absolute inset-0 bg-black/35" aria-hidden />
@@ -373,14 +390,17 @@ export default async function CaseStudyPage({ slug }: { slug: string }) {
                 label={t("deliverables")}
                 items={cs.snapshot.deliverables}
               />
+              {projectHost && (
+                <SnapCol label={t("website")} items={[projectHost]} href={cs.projectUrl} />
+              )}
             </div>
           </FadeUp>
         </section>
 
         {/* Sections 4 & 5 — image rhythm */}
         <section className="pb-[clamp(3rem,8vh,6rem)]">
-          {cs.blocks.map((b, i) => {
-            const prev = cs.blocks[i - 1];
+          {blocks.map((b, i) => {
+            const prev = blocks[i - 1];
             const afterCaption = prev?.kind === "caption";
             const reportKinds = ["prose", "list", "table"];
             const gap =
@@ -436,6 +456,7 @@ export default async function CaseStudyPage({ slug }: { slug: string }) {
                     alt={next.name}
                     fill
                     sizes="(max-width:1100px) 100vw, 1100px"
+                    style={next.heroPos ? { objectPosition: next.heroPos } : undefined}
                     className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.2,0.6,0.2,1)] group-hover:scale-[1.04]"
                   />
                 </div>

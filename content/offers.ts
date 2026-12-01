@@ -1,8 +1,9 @@
 /**
  * The three (now four) noova engagements, per locale.
  *
- * The actual copy/pricing lives in content/offers.en.json and offers.sq.json —
- * plain JSON, editable directly (by hand, or via the /admin content editor).
+ * Live content is managed in Sanity (Services) — see docs/sanity-cms.md.
+ * The JSON in content/offers.en.json / .sq.json is the bundled fallback (used
+ * when Sanity isn't connected) and the source of the one-off import.
  * This file only carries the types and the lookup helpers. Look up an offer
  * with getOffer(locale, slug); nothing else needs to change when the JSON
  * content changes.

@@ -103,7 +103,12 @@
     "services": "Services",
     "timeline": "Timeline",
     "deliverables": "Deliverables",
-    "nextProject": "Next Project"
+    "nextProject": "Next Project",
+    "challenge": "The Challenge",
+    "strategy": "The Strategy",
+    "execution": "The Execution",
+    "results": "The Results",
+    "website": "Website"
   },
   "hero": {
     "service1": "Marketing",

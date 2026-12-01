@@ -26,7 +26,7 @@ export default function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Run on everything except API routes, the Decap /admin content editor,
-  // Next internals and files with an extension.
+  // Run on everything except API routes, /admin (redirects to the Sanity
+  // content dashboard), Next internals and files with an extension.
   matcher: ["/((?!api|admin|_next|_vercel|.*\\..*).*)"],
 };

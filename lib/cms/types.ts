@@ -1,0 +1,118 @@
+/**
+ * The shapes the website's components render. Content comes from Sanity
+ * (lib/cms/index.ts) or, when Sanity isn't connected, from the JSON bundled
+ * with the site (lib/cms/fallback.ts) — the components never know which.
+ */
+import type { CaseStudy as BaseCaseStudy } from "@/content/caseStudies";
+import type { Offer as BaseOffer } from "@/content/offers";
+
+export type Img = {
+  src: string;
+  w: number;
+  h: number;
+  alt?: string;
+  /** CSS object-position from the editor's hotspot, e.g. "40% 30%". */
+  pos?: string;
+};
+
+export type NavLink = { label: string; href: string };
+
+export type Seo = {
+  title?: string;
+  description?: string;
+  image?: Img | null;
+  noIndex?: boolean;
+};
+
+export type SiteSettings = {
+  logo: Img;
+  logoLight: Img;
+  nav: NavLink[];
+  headerCta: NavLink;
+  footer: {
+    tagline: string;
+    description: string;
+    navHeading: string;
+    links: NavLink[];
+    connectHeading: string;
+    copyright: string;
+    studioLabel: string;
+    note: string;
+  };
+  email: string;
+  socials: { label: string; url: string }[];
+  offices: { city: string; lines: string[] }[];
+  seo: { title: string; description: string; shareDescription: string; image: Img | null };
+};
+
+export type ContactContent = {
+  heading: string;
+  intro: string;
+  buttonLabel: string;
+  location: string;
+  email: string;
+};
+
+export type ServiceCard = { no: string; title: string; description: string; image: Img; href: string };
+export type ProjectTile = { no: string; name: string; meta: string; slug: string; image: Img };
+
+export type HomeContent = {
+  hero: { image: Img; services: string[]; intro: string; primary: NavLink; secondary: NavLink; note: string };
+  intro: { label: string; heading: string; text: string };
+  services: ServiceCard[];
+  work: { label: string; projects: ProjectTile[] };
+  clients: { label: string; names: string[] };
+  founder: {
+    image: Img;
+    label: string;
+    headingA: string;
+    headingB: string;
+    paragraphs: string[];
+    cta: NavLink;
+  };
+  contact: ContactContent;
+  seo: Seo | null;
+};
+
+export type Offer = Omit<BaseOffer, "slug"> & {
+  slug: string;
+  heroPos?: string;
+  seo?: Seo | null;
+};
+
+export type CaseStudy = BaseCaseStudy & {
+  heroPos?: string;
+  heroAlt?: string;
+  story?: { key: "challenge" | "strategy" | "execution" | "results"; text: string }[];
+  gallery?: Img[];
+  projectUrl?: string;
+  seo?: Seo | null;
+};
+
+export type AboutContent = {
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  sections: { h: string; p: string }[];
+  valuesHeading: string;
+  values: { title: string; description: string }[];
+  images: Img[];
+  storyLink: NavLink | null;
+  seo: Seo | null;
+};
+
+export type PostSummary = {
+  title: string;
+  slug: string;
+  excerpt: string;
+  image: Img | null;
+  publishedAt: string;
+  author: string;
+};
+
+export type Post = PostSummary & {
+  // Portable Text blocks, rendered by components/insights/ArticleBody.tsx
+  body: unknown[];
+  authorRole: string;
+  seo: Seo | null;
+};

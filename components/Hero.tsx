@@ -68,7 +68,9 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
 
         <span className="hero-rule" aria-hidden />
 
-        <p className="hero-intro">{intro}</p>
+        {/* The page's one <h1>: the line that says what noova does. Styled
+            by .hero-intro, so it looks exactly like the old paragraph. */}
+        <h1 className="hero-intro">{intro}</h1>
 
         <div className="hero-actions">
           <Link href={primary.href} className="hero-btn hero-btn--light">

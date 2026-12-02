@@ -77,7 +77,7 @@ export function fallbackSettings(locale: string): SiteSettings {
       connectHeading: m.footer.connectHeading,
       copyright: m.footer.rights,
       studioLabel: m.footer.studioLabel,
-      note: m.footer.aiNote,
+      note: "",
     },
     email: FALLBACK_EMAIL,
     socials: FALLBACK_SOCIALS,

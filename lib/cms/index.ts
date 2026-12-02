@@ -339,7 +339,7 @@ export async function getEvents(locale: string): Promise<EventItem[]> {
 
 export async function getHomepage(locale: string): Promise<HomeContent> {
   const [h, services, projects, contact] = await Promise.all([
-    sanityFetch<Raw>(`*[_id == "homepage"][0]{ ..., "heroProjectId": heroProject._ref, "featuredServiceIds": featuredServices[]._ref, "featuredProjectIds": featuredProjects[]._ref }`),
+    sanityFetch<Raw>(`*[_id == "homepage"][0]{ ..., "featuredServiceIds": featuredServices[]._ref, "featuredProjectIds": featuredProjects[]._ref }`),
     getRawServices(),
     getRawProjects(),
     getContact(locale),
@@ -356,8 +356,6 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
   const pickedProjects = ids(h.featuredProjectIds).length
     ? byId(projects, ids(h.featuredProjectIds))
     : (projects ?? []).filter((p) => p.featured);
-  // Beside the headline: the picked project, else the first featured one.
-  const heroProject = byId(projects, ids([h.heroProjectId]).filter(Boolean))[0] ?? pickedProjects[0];
 
   return {
     hero: {
@@ -366,7 +364,6 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
       lead: L(h.heroLead, locale),
       primary: link(h.heroPrimaryCta, locale, f.hero.primary),
       secondary: link(h.heroSecondaryCta, locale, f.hero.secondary),
-      project: fb.heroProjectFrom(heroProject ? mapProject(heroProject, locale) : undefined),
     },
     intro: {
       label: L(h.introLabel, locale),

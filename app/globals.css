@@ -237,6 +237,13 @@ i {
     padding: 14px 18px;
   }
 }
+/* Rounded variant (homepage hero): a soft pill with bolder, tighter type. */
+.hero-btn--pill {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding-inline: 2rem;
+}
 
 /* ============================================================
    SITE HEADER — a plain white bar, always visible (modelled on the

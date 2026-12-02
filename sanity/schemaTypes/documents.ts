@@ -90,14 +90,6 @@ export const homepage = defineType({
     defineField({ name: "heroLead", title: "Supporting sentence", type: "localeText", group: "hero", description: "One or two sentences under the headline." }),
     defineField({ name: "heroPrimaryCta", title: "First button (filled)", type: "link", group: "hero" }),
     defineField({ name: "heroSecondaryCta", title: "Second button (outline)", type: "link", group: "hero" }),
-    defineField({
-      name: "heroProject",
-      title: "Project beside the headline",
-      type: "reference",
-      to: [{ type: "project" }],
-      group: "hero",
-      description: "Its card image is shown, linking to the case study. Leave empty to use the first featured project.",
-    }),
     // No longer shown on the site (the hero became white and typographic on
     // 2 Dec 2026). Kept hidden so stored content is not flagged as unknown.
     { ...imageField("heroImage", "Old hero photograph", { group: "hero" }), hidden: true },

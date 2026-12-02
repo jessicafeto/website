@@ -56,8 +56,6 @@ export type ContactContent = {
 export type ServiceCard = { no: string; title: string; description: string; image: Img; href: string };
 export type ProjectTile = { no: string; name: string; meta: string; slug: string; image: Img };
 
-export type HeroProject = { name: string; slug: string; kind: ProjectKind; meta: string; image: Img };
-
 export type HomeContent = {
   hero: {
     /** Small line above the headline, e.g. "Brand & innovation studio · London & Tirana". */
@@ -67,8 +65,6 @@ export type HomeContent = {
     lead: string;
     primary: NavLink;
     secondary: NavLink;
-    /** The real project shown beside the headline. */
-    project: HeroProject | null;
   };
   intro: { label: string; heading: string; text: string };
   services: ServiceCard[];

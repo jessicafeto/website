@@ -41,7 +41,7 @@ export const FALLBACK_PROJECT_TILES = [
   { meta: "metaVs2026", slug: "vs-2026", img: "/img/vs-2026/hero-finale.webp" },
 ] as const;
 
-export const FALLBACK_CLIENTS = ["Soléa Aesthetics", "intellimation.ai"];
+export const FALLBACK_CLIENTS = ["intellimation.ai", "Soléa Aesthetics", "Oxyzn", "Seereen"];
 
 export const FALLBACK_SOCIALS = [
   { label: "Instagram", url: "https://www.instagram.com/noovadata/" },
@@ -130,6 +130,11 @@ export function fallbackHome(locale: string): HomeContent {
       })),
     },
     clients: { label: m.clients.label, names: FALLBACK_CLIENTS },
+    banner: {
+      image: { ...local("/img/solea/solea-final.webp"), pos: "50% 15%", alt: "The soléa aesthetics wordmark embossed in a stone dish, beside a vial and syringe, from the Soléa identity." },
+      text: m.banner.text,
+      cta: { label: m.banner.cta, href: "/#contact" },
+    },
     founder: {
       image: local("/img/founder-studio.webp", "Jessica Feto, founder of noova, reviewing a noova brand book in the studio."),
       label: m.founder.label,

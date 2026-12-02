@@ -34,7 +34,11 @@
     "ogDescription": "Më shumë se një logo. Më shumë se një markë. Një sistem i ndërtuar për rritj"
   },
   "clients": {
-    "label": "Në shoqëri të mirë"
+    "label": "Klientë"
+  },
+  "banner": {
+    "text": "Formësojmë si duken brandet.\nMasim çfarë arrijnë.\nDrejtim kreativ dhe të dhëna, në një studio.",
+    "cta": "Punoni me ne"
   },
   "cookieModal": {
     "closeAria": "Mbyll cilësimet e cookies",

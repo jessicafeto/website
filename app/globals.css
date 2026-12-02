@@ -927,3 +927,67 @@ i {
     transform: none;
   }
 }
+
+/* ============================================================
+   CLIENTS STRIP (homepage) — names in small rounded tiles on a pale
+   band, drifting slowly left and fading out at both edges.
+   ============================================================ */
+.clients-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f7f7f6, #eeeeec 50%, #f7f7f6);
+  padding-block: clamp(1.25rem, 3vh, 1.75rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.clients-band__track {
+  display: flex;
+  width: max-content;
+  animation: clients-drift 45s linear infinite;
+}
+.clients-band:hover .clients-band__track {
+  animation-play-state: paused;
+}
+.clients-band__set {
+  display: flex;
+  gap: 14px;
+  padding-right: 14px;
+}
+.clients-band__chip {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.85rem 1.6rem;
+  border: 1px solid rgba(26, 25, 23, 0.12);
+  border-radius: 0.75rem;
+  background: #fff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+@keyframes clients-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients-band {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .clients-band__track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .clients-band__set + .clients-band__set {
+    display: none;
+  }
+  .clients-band__set {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--spacing-gutter);
+  }
+}

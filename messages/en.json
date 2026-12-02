@@ -34,7 +34,11 @@
     "ogDescription": "Understood first, designed second. For businesses that have outgrown their own image."
   },
   "clients": {
-    "label": "In good company"
+    "label": "Clients"
+  },
+  "banner": {
+    "text": "We shape how brands look.\nWe measure what they do.\nCreative direction and data, in one studio.",
+    "cta": "Work with us"
   },
   "cookieModal": {
     "closeAria": "Close cookie preferences",

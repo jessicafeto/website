@@ -70,6 +70,8 @@ export type HomeContent = {
   services: ServiceCard[];
   work: { label: string; projects: ProjectTile[] };
   clients: { label: string; names: string[] };
+  /** Full-width photograph with a short statement over it, under the clients strip. */
+  banner: { image: Img; text: string; cta: NavLink };
   founder: {
     image: Img;
     label: string;

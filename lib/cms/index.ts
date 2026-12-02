@@ -392,6 +392,11 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
       })),
     },
     clients: { label: L(h.clientsLabel, locale) || f.clients.label, names: h.clients ?? [] },
+    banner: {
+      image: img(h.bannerImage, locale) ?? f.banner.image,
+      text: L(h.bannerText, locale) || f.banner.text,
+      cta: link(h.bannerCta, locale, f.banner.cta),
+    },
     founder: {
       image: img(h.founderImage, locale) ?? f.founder.image,
       label: L(h.founderLabel, locale),

@@ -79,7 +79,7 @@ export const homepage = defineType({
     { name: "hero", title: "Hero", default: true },
     { name: "intro", title: "Introduction & services" },
     { name: "work", title: "Featured projects" },
-    { name: "clients", title: "Clients" },
+    { name: "clients", title: "Clients & banner" },
     { name: "founder", title: "Founder" },
     { name: "closing", title: "Closing CTA" },
     { name: "seo", title: "SEO" },
@@ -120,7 +120,10 @@ export const homepage = defineType({
     }),
 
     defineField({ name: "clientsLabel", title: "Label", type: "localeString", group: "clients" }),
-    defineField({ name: "clients", title: "Client names", type: "array", group: "clients", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "clients", title: "Client names", type: "array", group: "clients", description: "Shown as a slowly moving strip under the headline.", of: [defineArrayMember({ type: "string" })] }),
+    imageField("bannerImage", "Banner photograph", { group: "clients", description: "Full-width photo under the clients strip. Dark or mid-tone images work best under white text." }),
+    defineField({ name: "bannerText", title: "Banner text", type: "localeText", group: "clients", description: "Short lines, one per line. Shown in capitals over the photo." }),
+    defineField({ name: "bannerCta", title: "Banner link", type: "link", group: "clients" }),
 
     imageField("founderImage", "Founder portrait", { group: "founder" }),
     defineField({ name: "founderLabel", title: "Small label", type: "localeString", group: "founder" }),

@@ -10,7 +10,8 @@
     "submit": "Begin the conversation →",
     "sent": "Thank you. We'll be in touch shortly.",
     "sending": "Sending…",
-    "fieldProject": "Project"
+    "fieldProject": "Project",
+    "label": "Contact"
   },
   "welcome": {
     "label": "WHAT WE DO",

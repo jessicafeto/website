@@ -3,7 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import Banner from "./Banner";
 import Belief from "./Belief";
-import ClientsBand from "./ClientsBand";
+import Clients from "./Clients";
 import Founder from "./Founder";
 import SelectedWork from "./SelectedWork";
 import Invitation from "./Invitation";
@@ -19,7 +19,7 @@ export default function Home({ content }: { content: HomeContent }) {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <ClientsBand content={content.clients} />
+        <Clients content={content.clients} />
         <Banner content={content.banner} />
         <Belief intro={content.intro} services={content.services} />
         <SelectedWork content={content.work} />

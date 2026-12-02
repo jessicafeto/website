@@ -144,7 +144,7 @@ export const homepage = defineType({
     }),
 
     defineField({ name: "clientsLabel", title: "Label", type: "localeString", group: "clients" }),
-    defineField({ name: "clients", title: "Client names", type: "array", group: "clients", description: "Shown as a slowly moving strip under the headline.", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "clients", title: "Client names", type: "array", group: "clients", description: "Shown under the headline as a quiet line of names beside the label.", of: [defineArrayMember({ type: "string" })] }),
     imageField("bannerImage", "Banner photograph", { group: "clients", description: "Full width, 663 px tall. Use a landscape image about 2.2 : 1, at least 3000 × 1400 px. Keep the centre calm and mid-to-dark for the white text, and set the hotspot on the subject." }),
     defineField({ name: "bannerText", title: "Banner text", type: "localeText", group: "clients", description: "Short lines, one per line. Shown in capitals over the photo." }),
     defineField({ name: "bannerCta", title: "Banner link", type: "link", group: "clients" }),

@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import { FadeUp } from "./Motion";
 import type { HomeContent } from "@/lib/cms/types";
 
 /**
  * The founder. On the left the label, the title set large and light over two
  * staggered lines ("Founder" / "& Creative Director", the second stepped in),
- * then the story at the foot with a pill button; on the right a large,
+ * then the story at the foot; on the right a large,
  * softly rounded portrait (4 : 5).
  * Content: Sanity → Homepage → Founder.
  */
@@ -37,18 +36,6 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
                 <p className={`${i > 0 ? "mt-5 " : ""}font-sans text-[1rem] leading-[1.75] text-grey`}>{p}</p>
               </FadeUp>
             ))}
-
-            {content.cta.label && (
-              <FadeUp delay={0.16 + content.paragraphs.length * 0.06}>
-                <Link
-                  href={content.cta.href}
-                  className="hero-btn hero-btn--pill hero-btn--outline mt-8 whitespace-nowrap"
-                  style={{ display: "inline-block" }}
-                >
-                  {content.cta.label}
-                </Link>
-              </FadeUp>
-            )}
           </div>
         </div>
 

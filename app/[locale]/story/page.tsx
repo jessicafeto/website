@@ -41,7 +41,7 @@ export default function StoryPage() {
               <p className="eyebrow text-oxblood">The Founder</p>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h1 className="mt-8 font-serif italic text-ink leading-[1.06] text-[clamp(2.6rem,6vw,4.75rem)]">
+              <h1 className="mt-8 font-serif text-ink leading-[1.06] text-[clamp(2.6rem,6vw,4.75rem)]">
                 noova&rsquo;s way of seeing is
                 <br className="hidden sm:block" /> older than noova.
               </h1>
@@ -126,7 +126,7 @@ export default function StoryPage() {
         {/* Pull quote */}
         <section className="border-y border-rule bg-paper py-[clamp(4.5rem,11vh,8rem)]">
           <FadeUp>
-            <blockquote className="wrap mx-auto max-w-[30ch] text-center font-serif italic text-ink text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.2]">
+            <blockquote className="wrap mx-auto max-w-[30ch] text-center font-serif text-ink text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.2]">
               I wanted noova to think like an engineer, create like a designer,
               and communicate like a publisher.
             </blockquote>
@@ -164,7 +164,7 @@ export default function StoryPage() {
 
             <FadeUp>
               <div className="mt-16 flex flex-col items-center gap-6 border-t border-rule pt-12 text-center">
-                <p className="font-serif italic text-ink text-[1.4rem]">
+                <p className="font-serif text-ink text-[1.4rem]">
                   &mdash; Jessica Feto, founder of noova
                 </p>
                 <a

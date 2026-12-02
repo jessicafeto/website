@@ -32,6 +32,14 @@ const offersEn = read("content/offers.en.json");
 const offersSq = read("content/offers.sq.json");
 
 const LIVE_PROJECTS = ["solea", "intellimation", "ame", "vs-2026"];
+/** Type of project (Sanity → Portfolio → Type of project). Anything not listed is client work. */
+const KINDS = { ame: "concept", 355: "concept", "her-club": "concept", "vs-2026": "research" };
+/** Only facts that are known. Mirrors FALLBACK_PROJECT_FACTS in lib/cms/fallback.ts. */
+const FACTS = {
+  solea: { location: ["London, United Kingdom", "Londër, Mbretëri e Bashkuar"] },
+  intellimation: { year: "2025–present", location: ["London · New York", "Londër · Nju Jork"] },
+  "vs-2026": { year: "2026" },
+};
 const SERVICE_ORDER = ["branding", "websites", "marketing", "automation"];
 const SEO_TITLES = { branding: "Branding", websites: "Websites", marketing: "Marketing & Growth", automation: "AI & Automation" };
 
@@ -206,6 +214,9 @@ async function buildDocs() {
       title: e.name,
       slug: { _type: "slug", current: slug },
       client: e.name,
+      kind: KINDS[slug] ?? "client",
+      ...(FACTS[slug]?.year ? { year: FACTS[slug].year } : {}),
+      ...(FACTS[slug]?.location ? { location: ls(...FACTS[slug].location) } : {}),
       industry: ls(e.snapshot.industry, s.snapshot?.industry),
       category: ls(e.category, s.category),
       shortDescription: tile ? ls(E.work[tile.meta], S.work[tile.meta]) : ls(e.category, s.category),
@@ -289,7 +300,7 @@ async function buildDocs() {
     logo: await image("/brand/monogram-ink.png", "noova"),
     logoLight: await image("/brand/monogram-white.png", "noova"),
     navigation: [
-      item(linkObj(E.nav.portfolio, S.nav.portfolio, "/#work")),
+      item(linkObj(E.nav.portfolio, S.nav.portfolio, "/work")),
       item(linkObj(E.nav.services, S.nav.services, "/#welcome")),
       item(linkObj(E.nav.aboutStudio, S.nav.aboutStudio, "/studio")),
     ],
@@ -299,7 +310,7 @@ async function buildDocs() {
     footerNavHeading: ls(F.navHeading, G.navHeading),
     footerLinks: [
       item(linkObj(F.home, G.home, "/")),
-      item(linkObj(F.portfolio, G.portfolio, "/#work")),
+      item(linkObj(F.portfolio, G.portfolio, "/work")),
       item(linkObj(F.services, G.services, "/#welcome")),
       item(linkObj(F.studio, G.studio, "/studio")),
       item(linkObj(F.contact, G.contact, "/#contact")),

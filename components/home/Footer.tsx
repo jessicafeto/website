@@ -29,7 +29,7 @@ export default function Footer() {
 
             <div className="mt-10 max-w-[620px]">
               <p
-                className="font-serif italic text-[1.45rem] leading-relaxed"
+                className="font-serif text-[1.45rem] leading-relaxed"
                 style={{ color: "#ffffff" }}
               >
                 {footer.tagline}

@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity/visual-editing";
-import { playfair, lato } from "../fonts";
+import { lato } from "../fonts";
 import { routing, type Locale } from "@/i18n/routing";
 import CookieConsent from "@/components/consent/CookieConsent";
 import LanguagePopup from "@/components/LanguagePopup";
@@ -72,7 +72,7 @@ export default async function LocaleLayout({
   ]);
 
   return (
-    <html lang={locale} className={`${playfair.variable} ${lato.variable}`}>
+    <html lang={locale} className={lato.variable}>
       <body>
         <NextIntlClientProvider messages={messages}>
           <SiteSettingsProvider value={settings}>

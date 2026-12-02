@@ -64,7 +64,7 @@ export default function EnquiryForm({ engagement }: { engagement: string }) {
 
   if (status === "sent") {
     return (
-      <p className="text-center font-serif italic text-[1.4rem] text-ink">
+      <p className="text-center font-serif text-[1.4rem] text-ink">
         {t("sent")}
       </p>
     );

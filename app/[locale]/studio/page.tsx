@@ -46,7 +46,7 @@ export default async function StudioPage({ params }: Props) {
               <p className="eyebrow text-oxblood">{about.eyebrow}</p>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h1 className="mt-8 font-serif italic text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">
+              <h1 className="mt-8 font-serif text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">
                 {about.headline}
               </h1>
             </FadeUp>

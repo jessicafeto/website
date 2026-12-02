@@ -79,7 +79,7 @@ export default function FullResults({
       <header className="pb-[clamp(3rem,8vh,5rem)]">
         <div className="text-center">
           <p className="eyebrow text-oxblood">Your Brand &amp; Growth Report</p>
-          <h1 className="mx-auto mt-6 max-w-[22ch] font-serif italic text-ink leading-[1.08] text-[clamp(2.2rem,5vw,3.6rem)]">
+          <h1 className="mx-auto mt-6 max-w-[22ch] font-serif text-ink leading-[1.08] text-[clamp(2.2rem,5vw,3.6rem)]">
             {firstName
               ? `${firstName}, here are your full results.`
               : "Here are your full results."}
@@ -114,7 +114,7 @@ export default function FullResults({
             ) : (
               <>
                 <p className="eyebrow text-oxblood">{result.overallBand}</p>
-                <p className="mt-3 font-serif italic text-ink text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.25]">
+                <p className="mt-3 font-serif text-ink text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.25]">
                   {band?.meaning}
                 </p>
               </>
@@ -225,7 +225,7 @@ export default function FullResults({
                 className="flex flex-col border border-rule bg-white p-6"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="font-serif italic text-[2.4rem] leading-none text-oxblood">
+                  <span className="font-serif text-[2.4rem] leading-none text-oxblood">
                     {p.rank}
                   </span>
                   {p.urgent ? (
@@ -327,7 +327,7 @@ export default function FullResults({
               </div>
             ))}
           </div>
-          <p className="mt-8 font-serif italic text-[1.15rem] text-ink">
+          <p className="mt-8 font-serif text-[1.15rem] text-ink">
             A tip: {AUDIT.milestoneTip}
           </p>
         </Section>
@@ -457,7 +457,7 @@ export default function FullResults({
             <p className="eyebrow text-white/70">
               Would a second opinion help?
             </p>
-            <p className="mt-4 font-serif italic text-[1.6rem] leading-[1.25]">
+            <p className="mt-4 font-serif text-[1.6rem] leading-[1.25]">
               Talk through your results with Jessica.
             </p>
             <p className="mt-4 font-sans text-[0.95rem] leading-[1.75] text-white/80">

@@ -52,7 +52,7 @@ export default function LanguagePopup() {
         <h2 className="mt-4 font-sans font-bold tracking-[-0.01em] text-[1.45rem] leading-tight text-ink">
           Choose your language
         </h2>
-        <p className="mt-1 font-serif italic text-[1.15rem] text-grey">
+        <p className="mt-1 font-serif text-[1.15rem] text-grey">
           Zgjidhni gjuhën
         </p>
         <div className="mt-9 flex flex-col gap-3">

@@ -80,7 +80,18 @@ export type Offer = Omit<BaseOffer, "slug"> & {
   seo?: Seo | null;
 };
 
+/** What a project is, shown on the Work page so concepts never pass as client work. */
+export type ProjectKind = "client" | "concept" | "research";
+
 export type CaseStudy = BaseCaseStudy & {
+  /** One line, e.g. "Aesthetics · Branding, Creative & Social". */
+  meta?: string;
+  kind?: ProjectKind;
+  /** e.g. "2025" or "2025–present". */
+  year?: string;
+  location?: string;
+  /** Tile image for the homepage and the Work page (falls back to the hero). */
+  cover?: Img;
   heroPos?: string;
   heroAlt?: string;
   story?: { key: "challenge" | "strategy" | "execution" | "results"; text: string }[];

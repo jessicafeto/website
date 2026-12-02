@@ -40,7 +40,7 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
                 <div className="mt-6 flex items-baseline gap-4 border-t border-ink/80 pt-5">
                   <span className="eyebrow text-oxblood">{p.no}</span>
                   <div className="min-w-0">
-                    <h3 className="font-serif italic leading-[1.05] text-ink text-[clamp(1.7rem,2.3vw,2.2rem)] transition-colors duration-500 group-hover:text-oxblood">
+                    <h3 className="font-serif leading-[1.05] text-ink text-[clamp(1.7rem,2.3vw,2.2rem)] transition-colors duration-500 group-hover:text-oxblood">
                       {p.name}
                     </h3>
                     <p className="eyebrow mt-2 text-grey">{p.meta}</p>

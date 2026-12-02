@@ -95,7 +95,7 @@ export default function Invitation({ content }: { content: ContactContent }) {
             <div className="mx-auto flex max-w-[650px] flex-col items-center text-center">
               {/* Heading */}
               <FadeUp delay={0.1}>
-  <h2 className="font-serif italic text-center text-[clamp(2.6rem,4vw,3.8rem)] leading-none text-ink whitespace-nowrap">
+  <h2 className="font-serif text-center text-[clamp(2.6rem,4vw,3.8rem)] leading-none text-ink whitespace-nowrap">
     {content.heading}
   </h2>
 </FadeUp>
@@ -125,7 +125,7 @@ export default function Invitation({ content }: { content: ContactContent }) {
 
                   <div className="pt-2 text-center">
                     {status === "sent" ? (
-                      <p className="font-serif italic text-[1.2rem] text-ink">
+                      <p className="font-serif text-[1.2rem] text-ink">
                         {t("sent")}
                       </p>
                     ) : (

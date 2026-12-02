@@ -21,7 +21,7 @@ const components: PortableTextComponents = {
       <h3 className="mt-12 font-sans font-bold text-[1.2rem] leading-snug text-ink">{children}</h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-12 border-l border-oxblood pl-6 font-serif italic text-[1.45rem] leading-relaxed text-ink">
+      <blockquote className="my-12 border-l border-oxblood pl-6 font-serif text-[1.45rem] leading-relaxed text-ink">
         {children}
       </blockquote>
     ),

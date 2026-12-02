@@ -43,7 +43,7 @@ export default async function InsightsPage({ params }: Props) {
         <section className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
           <div className="mx-auto max-w-[46rem] text-center">
             <FadeUp>
-              <h1 className="font-serif italic text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">{c.title}</h1>
+              <h1 className="font-serif text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">{c.title}</h1>
             </FadeUp>
             <FadeUp delay={0.1}>
               <p className="mx-auto mt-8 max-w-[46ch] font-sans text-[1.0625rem] leading-[1.85] text-grey">{c.intro}</p>
@@ -73,7 +73,7 @@ export default async function InsightsPage({ params }: Props) {
                     )}
                     <div className="mt-6 border-t border-ink/80 pt-5">
                       <p className="eyebrow text-oxblood">{p.publishedAt ? date.format(new Date(p.publishedAt)) : ""}</p>
-                      <h2 className="mt-3 font-serif italic leading-[1.1] text-ink text-[clamp(1.7rem,2.3vw,2.2rem)] transition-colors duration-500 group-hover:text-oxblood">
+                      <h2 className="mt-3 font-serif leading-[1.1] text-ink text-[clamp(1.7rem,2.3vw,2.2rem)] transition-colors duration-500 group-hover:text-oxblood">
                         {p.title}
                       </h2>
                       {p.excerpt && <p className="mt-4 font-sans text-[1rem] leading-relaxed text-grey">{p.excerpt}</p>}

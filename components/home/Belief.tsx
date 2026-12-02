@@ -26,7 +26,7 @@ export default function Belief({
 
         {/* Heading */}
         <FadeUp delay={0.1}>
-          <h2 className="mx-auto max-w-[22ch] text-center font-serif italic leading-[0.96] text-ink text-[clamp(2.5rem,4.5vw,4.4rem)]">
+          <h2 className="mx-auto max-w-[22ch] text-center font-serif leading-[0.96] text-ink text-[clamp(2.5rem,4.5vw,4.4rem)]">
             {intro.heading}
           </h2>
         </FadeUp>
@@ -49,7 +49,7 @@ export default function Belief({
               >
                 <div className="flex items-baseline gap-4">
                   <span className="eyebrow text-oxblood">{item.no}</span>
-                  <h3 className="font-serif italic leading-none text-ink text-[clamp(1.9rem,2.4vw,2.4rem)] transition-colors duration-500 group-hover:text-oxblood">
+                  <h3 className="font-serif leading-none text-ink text-[clamp(1.9rem,2.4vw,2.4rem)] transition-colors duration-500 group-hover:text-oxblood">
                     {item.title}
                   </h3>
                 </div>

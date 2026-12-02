@@ -45,7 +45,6 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
                 className="
                   max-w-[13ch]
                   font-serif
-                  italic
                   leading-[0.94]
                   text-ink
                   text-[clamp(3.2rem,4.8vw,4.9rem)]

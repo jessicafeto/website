@@ -2,28 +2,10 @@ import localFont from "next/font/local";
 
 /**
  * Self-hosted type — no runtime request, deterministic builds, fast LCP.
- * Two families, one job each (Brand Book §13). Latin subset only.
- * Playfair Display ships as a variable font (weight axis 400–900, OFL 1.1);
- * one file for roman, one for italic. Lato is static (Light/Regular/Bold).
+ * One family: Lato (Light/Regular/Bold, static, Latin subset) for headings
+ * and text alike. Playfair Display was removed on 2 Dec 2026. Lato has no
+ * italic files here, so the site uses no italics (see globals.css).
  */
-export const playfair = localFont({
-  src: [
-    {
-      path: "./fonts/playfair-variable.woff2",
-      weight: "400 900",
-      style: "normal",
-    },
-    {
-      path: "./fonts/playfair-variable-italic.woff2",
-      weight: "400 900",
-      style: "italic",
-    },
-  ],
-  variable: "--font-playfair",
-  display: "swap",
-  fallback: ["Georgia", "Times New Roman", "serif"],
-});
-
 export const lato = localFont({
   src: [
     { path: "./fonts/lato-300.woff2", weight: "300", style: "normal" },

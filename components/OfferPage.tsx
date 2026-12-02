@@ -43,7 +43,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                 <p className="eyebrow text-white/80">{offer.eyebrow}</p>
               </FadeUp>
               <FadeUp delay={0.1}>
-                <h1 className="mx-auto mt-8 max-w-[20ch] font-serif italic text-white leading-[1.08] text-[clamp(2.4rem,5.5vw,4.25rem)]">
+                <h1 className="mx-auto mt-8 max-w-[20ch] font-serif text-white leading-[1.08] text-[clamp(2.4rem,5.5vw,4.25rem)]">
                   {offer.headline}
                 </h1>
               </FadeUp>
@@ -112,7 +112,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                     </span>
 
                     <div>
-                      <h3 className="font-serif italic leading-none text-ink text-[clamp(2rem,3vw,2.6rem)]">
+                      <h3 className="font-serif leading-none text-ink text-[clamp(2rem,3vw,2.6rem)]">
                         {tier.name}
                         {tier.featured && (
                           <span className="eyebrow ml-4 align-middle text-oxblood not-italic">
@@ -124,7 +124,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                         {tier.summary}
                       </p>
                       {tier.builds && (
-                        <p className="mt-6 font-serif italic text-[1rem] text-ink">
+                        <p className="mt-6 font-serif text-[1rem] text-ink">
                           {t("everythingIn", { builds: tier.builds })}
                         </p>
                       )}
@@ -199,7 +199,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
               <p className="eyebrow text-white/70">{t("glimpseLabel")}</p>
               <Link
-                href="/#work"
+                href="/work"
                 className="eyebrow inline-block bg-paper px-8 py-4 text-ink transition-colors duration-500 hover:bg-white"
               >
                 {t("viewProjects")}
@@ -257,7 +257,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
 
                 <div className="mx-auto flex max-w-[650px] flex-col items-center text-center">
                   <FadeUp delay={0.1}>
-                    <h2 className="font-serif italic text-ink text-[clamp(2.1rem,3.6vw,3rem)] leading-[1.05]">
+                    <h2 className="font-serif text-ink text-[clamp(2.1rem,3.6vw,3rem)] leading-[1.05]">
                       {t("enquireHeading", { name: offer.name })}
                     </h2>
                   </FadeUp>

@@ -347,7 +347,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="mt-8 font-serif italic text-[clamp(1.8rem,4vw,2.6rem)] outline-none"
+            className="mt-8 font-serif text-[clamp(1.8rem,4vw,2.6rem)] outline-none"
           >
             Calculating your results…
           </h1>

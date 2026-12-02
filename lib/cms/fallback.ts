@@ -6,7 +6,7 @@
  */
 import en from "@/messages/en.json";
 import sq from "@/messages/sq.json";
-import { getCaseStudies, getCaseStudy, getNextCaseStudy } from "@/content/caseStudies";
+import { getCaseStudies } from "@/content/caseStudies";
 import { getOffer, OFFER_ORDER } from "@/content/offers";
 import type {
   AboutContent,
@@ -14,6 +14,7 @@ import type {
   ContactContent,
   HomeContent,
   Offer,
+  ProjectKind,
   SiteSettings,
 } from "./types";
 
@@ -54,7 +55,7 @@ export function fallbackSettings(locale: string): SiteSettings {
     logo: local("/brand/monogram-ink.png", "noova", 148, 134),
     logoLight: local("/brand/monogram-white.png", "noova", 148, 134),
     nav: [
-      { label: m.nav.portfolio, href: "/#work" },
+      { label: m.nav.portfolio, href: "/work" },
       { label: m.nav.services, href: "/#welcome" },
       { label: m.nav.aboutStudio, href: "/studio" },
     ],
@@ -65,7 +66,7 @@ export function fallbackSettings(locale: string): SiteSettings {
       navHeading: m.footer.navHeading,
       links: [
         { label: m.footer.home, href: "/" },
-        { label: m.footer.portfolio, href: "/#work" },
+        { label: m.footer.portfolio, href: "/work" },
         { label: m.footer.services, href: "/#welcome" },
         { label: m.footer.studio, href: "/studio" },
         { label: m.footer.contact, href: "/#contact" },
@@ -147,13 +148,47 @@ export function fallbackServices(locale: string): Offer[] {
   return OFFER_ORDER.map((s) => getOffer(locale, s));
 }
 
+/** What each bundled project is. Mirrors Sanity → Portfolio → Type of project. */
+export const FALLBACK_PROJECT_KINDS: Record<string, ProjectKind> = {
+  solea: "client",
+  intellimation: "client",
+  seereen: "client",
+  "opa-taverne": "client",
+  ame: "concept",
+  "355": "concept",
+  "her-club": "concept",
+  "vs-2026": "research",
+};
+
+/**
+ * Year and location, only where they are known. Mirrors Sanity → Portfolio.
+ * Never fill these in with guesses: an empty value simply hides the row.
+ */
+export const FALLBACK_PROJECT_FACTS: Record<string, { year?: string; location?: [string, string] }> = {
+  solea: { location: ["London, United Kingdom", "Londër, Mbretëri e Bashkuar"] },
+  intellimation: { year: "2025–present", location: ["London · New York", "Londër · Nju Jork"] },
+  "vs-2026": { year: "2026" },
+};
+
 export function fallbackProjects(locale: string): CaseStudy[] {
-  return getCaseStudies(locale);
+  const m = msgs(locale);
+  return getCaseStudies(locale).map((cs) => {
+    const tile = FALLBACK_PROJECT_TILES.find((t) => t.slug === cs.slug);
+    return {
+      ...cs,
+      meta: tile ? m.work[tile.meta] : cs.category,
+      cover: local(tile?.img ?? cs.heroImage),
+      kind: FALLBACK_PROJECT_KINDS[cs.slug] ?? "client",
+      year: FALLBACK_PROJECT_FACTS[cs.slug]?.year,
+      location: FALLBACK_PROJECT_FACTS[cs.slug]?.location?.[locale === "sq" ? 1 : 0],
+    };
+  });
 }
 
 export function fallbackProject(locale: string, slug: string) {
-  const cs = getCaseStudies(locale).some((c) => c.slug === slug) ? getCaseStudy(locale, slug) : undefined;
-  return cs ? { cs: cs as CaseStudy, next: getNextCaseStudy(locale, slug) as CaseStudy } : null;
+  const all = fallbackProjects(locale);
+  const i = all.findIndex((c) => c.slug === slug);
+  return i < 0 ? null : { cs: all[i], next: all[(i + 1) % all.length] };
 }
 
 export function fallbackAbout(locale: string): AboutContent {

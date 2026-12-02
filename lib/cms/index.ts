@@ -258,6 +258,15 @@ function mapProject(p: Raw, locale: string): CaseStudy {
     slug: clean(p.slug?.current),
     name: p.title ?? "",
     category: L(p.category, locale),
+    meta: L(p.shortDescription, locale) || L(p.category, locale),
+    // Older documents may not have a type yet: use the known value for the slug.
+    kind:
+      (["client", "concept", "research"] as const).find((k) => k === clean(p.kind)) ??
+      fb.FALLBACK_PROJECT_KINDS[clean(p.slug?.current)] ??
+      "client",
+    cover: img(p.cardImage, locale) ?? hero ?? undefined,
+    year: clean(p.year) || undefined,
+    location: L(p.location, locale) || undefined,
     heroImage: hero?.src ?? "",
     heroAlt: hero?.alt || undefined,
     heroPos: hero?.pos,

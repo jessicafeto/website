@@ -41,7 +41,7 @@ export default async function AuditResultsPage({
           ) : (
             <div className="mx-auto max-w-[40rem] py-[10vh] text-center">
               <p className="eyebrow text-oxblood">Brand &amp; Growth Audit</p>
-              <h1 className="mt-6 font-serif italic text-ink text-[clamp(2rem,4vw,3rem)] leading-[1.1]">
+              <h1 className="mt-6 font-serif text-ink text-[clamp(2rem,4vw,3rem)] leading-[1.1]">
                 This results link isn’t working.
               </h1>
               <p className="mt-6 font-sans text-[1.02rem] leading-[1.8] text-grey">

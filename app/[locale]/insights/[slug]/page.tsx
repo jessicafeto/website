@@ -52,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
                 </p>
               </FadeUp>
               <FadeUp delay={0.1}>
-                <h1 className="mt-8 font-serif italic text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">{post.title}</h1>
+                <h1 className="mt-8 font-serif text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">{post.title}</h1>
               </FadeUp>
               {post.excerpt && (
                 <FadeUp delay={0.22}>

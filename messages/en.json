@@ -108,7 +108,10 @@
     "strategy": "The Strategy",
     "execution": "The Execution",
     "results": "The Results",
-    "website": "Website"
+    "website": "Website",
+    "type": "Type",
+    "year": "Year",
+    "location": "Location"
   },
   "hero": {
     "service1": "Marketing",
@@ -250,5 +253,17 @@
         ]
       }
     ]
+  },
+  "workIndex": {
+    "eyebrow": "Work",
+    "title": "Work",
+    "introA": "Brand identities, creative direction and research, for clients and on our own initiative.",
+    "introB": "Every project is labelled for what it is: client work, a concept, or independent research.",
+    "metaTitle": "Work — Brand Identity, Creative Direction & Research",
+    "metaDesc": "Selected projects by noova: brand identity and creative direction for clients, alongside concepts and independent research, each clearly labelled.",
+    "kindClient": "Client project",
+    "kindConcept": "Concept",
+    "kindResearch": "Independent research",
+    "view": "View project"
   }
 }

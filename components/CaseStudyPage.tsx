@@ -37,36 +37,6 @@ function Inline({ text }: { text: string }) {
   );
 }
 
-/** A minimal snapshot column — label over a stacked list, centred, no icons. */
-function SnapCol({ label, items, href }: { label: string; items: string[]; href?: string }) {
-  return (
-    <div>
-      <p className="eyebrow text-oxblood">{label}</p>
-      <ul className="mt-5 space-y-2">
-        {items.map((it) => (
-          <li
-            key={it}
-            className="font-sans text-[0.95rem] leading-relaxed text-ink"
-          >
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-rule underline-offset-[3px] transition-colors duration-300 hover:text-oxblood hover:decoration-oxblood"
-              >
-                {it}
-              </a>
-            ) : (
-              it
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /** One block in the image rhythm. Images render at natural aspect — never cropped. */
 function BlockView({ block, alt }: { block: Block; alt: string }) {
   if (block.kind === "caption") {
@@ -297,8 +267,9 @@ function BlockView({ block, alt }: { block: Block; alt: string }) {
 }
 
 /**
- * Immersive, image-led case study. Full-screen hero → concise overview →
- * minimal snapshot → a rhythm of mixed image blocks → next project.
+ * Case study. Facts first: type, giant title and one line, a facts table
+ * beside the cover image → overview → a rhythm of mixed image blocks → next
+ * project.
  * Content comes from Sanity → Portfolio; UI labels from `caseStudy`.
  *
  * The optional Challenge / Strategy / Execution / Results texts render as
@@ -307,10 +278,25 @@ function BlockView({ block, alt }: { block: Block; alt: string }) {
  */
 export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next: CaseStudy }) {
   const t = await getTranslations("caseStudy");
+  const tw = await getTranslations("workIndex");
+  const kind = cs.kind ?? "client";
+  const kindLabel = tw(kind === "concept" ? "kindConcept" : kind === "research" ? "kindResearch" : "kindClient");
   const imgAlt = `${cs.name} — ${cs.category}`;
   const projectHost = cs.projectUrl
     ? cs.projectUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
     : "";
+
+  // The facts table: only rows that have a value.
+  const facts = [
+    { label: t("type"), value: kindLabel },
+    { label: t("year"), value: cs.year },
+    { label: t("location"), value: cs.location },
+    { label: t("industry"), value: cs.snapshot.industry },
+    { label: t("services"), value: cs.snapshot.services.join(", ") },
+    { label: t("timeline"), value: cs.snapshot.timeline },
+    { label: t("deliverables"), value: cs.snapshot.deliverables.join(", ") },
+    { label: t("website"), value: projectHost, href: cs.projectUrl },
+  ].filter((f): f is { label: string; value: string; href?: string } => Boolean(f.value));
 
   // Story texts become caption sections ahead of the image rhythm; gallery
   // images follow it as full-width frames.
@@ -325,77 +311,79 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
       <SiteHeader />
 
       <main className="bg-white">
-        {/* Section 1 — full-screen hero */}
-        <section className="relative h-[100svh] w-full overflow-hidden bg-charcoal">
-          <div className="absolute inset-0 isolate overflow-hidden film-grain-soft">
-            <Image
-              src={cs.heroImage}
-              alt={cs.heroAlt || cs.name}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-              style={cs.heroPos ? { objectPosition: cs.heroPos } : undefined}
-            />
-          </div>
-          <div className="absolute inset-0 bg-black/35" aria-hidden />
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <FadeUp>
-              <h1 className="font-sans font-bold text-white leading-tight text-[clamp(2rem,5.5vw,4rem)] tracking-[0.12em]">
-                {cs.name}
-              </h1>
-            </FadeUp>
-            <FadeUp delay={0.12}>
-              <p className="mt-6 font-sans uppercase text-white/75 text-[clamp(0.7rem,1vw,0.82rem)] tracking-[0.32em]">
-                {cs.category}
+        {/* Section 1 — facts first: type, a giant title and one line, then a
+            facts table beside the cover image. */}
+        <section className="wrap pt-[calc(82px+clamp(3rem,9vh,6rem))]">
+          <FadeUp>
+            <p className={`eyebrow ${kind === "client" ? "text-grey" : "text-oxblood"}`}>{kindLabel}</p>
+          </FadeUp>
+          <div className="mt-6 grid gap-8 md:grid-cols-12 md:items-end">
+            <h1
+              className={`font-serif text-ink leading-[0.95] tracking-[-0.02em] [overflow-wrap:anywhere] md:col-span-8 ${
+                // Long names (e.g. a report title) step down so the cover stays in view.
+                cs.name.length > 22 ? "text-[clamp(2.6rem,5.6vw,5.25rem)]" : "text-[clamp(3rem,9vw,8.5rem)]"
+              }`}
+            >
+              {cs.name}
+            </h1>
+            {cs.overviewHeading && (
+              <p className="font-sans text-[1rem] leading-[1.7] text-grey md:col-span-4 md:pb-3">
+                {cs.overviewHeading}
               </p>
-            </FadeUp>
+            )}
           </div>
-          <div
-            id="hero-sentinel"
-            className="absolute bottom-0 left-0 h-px w-full"
-            aria-hidden
-          />
+        </section>
+
+        <section className="wrap mt-[clamp(2.5rem,7vh,4.5rem)]">
+          <div className="grid gap-10 md:grid-cols-12 md:gap-x-[clamp(1.5rem,3vw,3rem)]">
+            <dl className="self-end border-t border-ink/70 md:col-span-5">
+              {facts.map((f) => (
+                <div key={f.label} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-3.5">
+                  <dt className="eyebrow pt-[3px] text-grey">{f.label}</dt>
+                  <dd className="font-sans text-[0.95rem] leading-[1.6] text-ink">
+                    {f.href ? (
+                      <a
+                        href={f.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-rule underline-offset-[3px] transition-colors duration-300 hover:text-oxblood hover:decoration-oxblood"
+                      >
+                        {f.value}
+                      </a>
+                    ) : (
+                      f.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="relative order-first aspect-[4/3] overflow-hidden bg-limestone film-grain-soft md:order-none md:col-span-7">
+              <Image
+                src={cs.heroImage}
+                alt={cs.heroAlt || cs.name}
+                fill
+                priority
+                sizes="(max-width:768px) 100vw, 58vw"
+                className="object-cover"
+                style={cs.heroPos ? { objectPosition: cs.heroPos } : undefined}
+              />
+            </div>
+          </div>
         </section>
 
         {/* Section 2 — overview */}
-        <section className="wrap pt-[clamp(5.5rem,15vh,11rem)] pb-[clamp(3rem,8vh,6rem)] text-center">
-          <div className="mx-auto max-w-[880px]">
-            <FadeUp>
-              <p className="eyebrow text-grey">{t("theProject")}</p>
-            </FadeUp>
-            <FadeUp delay={0.1}>
-              <h2 className="mt-8 font-sans font-bold text-ink text-[clamp(1.7rem,3.3vw,2.7rem)] leading-[1.2] tracking-[-0.01em]">
-                {cs.overviewHeading}
-              </h2>
-            </FadeUp>
-            <FadeUp delay={0.2}>
-              <p className="mx-auto mt-8 max-w-[820px] font-sans text-[1.05rem] leading-[1.85] text-grey">
-                {cs.overview}
-              </p>
-            </FadeUp>
-          </div>
-        </section>
-
-        {/* Section 3 — snapshot */}
-        <section className="wrap pb-[clamp(1rem,3vh,2rem)]">
-          <FadeUp>
-            <div className="mx-auto grid max-w-[980px] grid-cols-2 gap-x-8 gap-y-12 text-center md:grid-cols-4">
-              <SnapCol label={t("industry")} items={[cs.snapshot.industry]} />
-              <SnapCol label={t("services")} items={cs.snapshot.services} />
-              {cs.snapshot.timeline && (
-                <SnapCol label={t("timeline")} items={[cs.snapshot.timeline]} />
-              )}
-              <SnapCol
-                label={t("deliverables")}
-                items={cs.snapshot.deliverables}
-              />
-              {projectHost && (
-                <SnapCol label={t("website")} items={[projectHost]} href={cs.projectUrl} />
-              )}
+        {cs.overview && (
+          <section className="wrap pt-[clamp(5rem,13vh,9rem)] pb-[clamp(3rem,8vh,6rem)]">
+            <div className="mx-auto max-w-[760px]">
+              <FadeUp>
+                <p className="eyebrow text-oxblood">{t("theProject")}</p>
+              </FadeUp>
+              <FadeUp delay={0.1}>
+                <p className="mt-6 font-sans text-[1.05rem] leading-[1.85] text-grey">{cs.overview}</p>
+              </FadeUp>
             </div>
-          </FadeUp>
-        </section>
+          </section>
+        )}
 
         {/* Sections 4 & 5 — image rhythm */}
         <section className="pb-[clamp(3rem,8vh,6rem)]">

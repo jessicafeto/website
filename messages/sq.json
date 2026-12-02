@@ -108,7 +108,10 @@
     "strategy": "Strategjia",
     "execution": "Realizimi",
     "results": "Rezultatet",
-    "website": "Uebsajti"
+    "website": "Uebsajti",
+    "type": "Lloji",
+    "year": "Viti",
+    "location": "Vendndodhja"
   },
   "hero": {
     "service1": "Marketing",
@@ -250,5 +253,17 @@
         ]
       }
     ]
+  },
+  "workIndex": {
+    "eyebrow": "Punë",
+    "title": "Punë",
+    "introA": "Identitete markash, drejtim kreativ dhe kërkime, për klientë dhe me nismën tonë.",
+    "introB": "Çdo projekt shënohet për atë që është: punë për klient, koncept ose kërkim i pavarur.",
+    "metaTitle": "Punë — Identitet Marke, Drejtim Kreativ & Kërkime",
+    "metaDesc": "Projekte të zgjedhura nga noova: identitet marke dhe drejtim kreativ për klientë, krahas koncepteve dhe kërkimeve të pavarura, secili i shënuar qartë.",
+    "kindClient": "Projekt për klient",
+    "kindConcept": "Koncept",
+    "kindResearch": "Kërkim i pavarur",
+    "view": "Shiko projektin"
   }
 }

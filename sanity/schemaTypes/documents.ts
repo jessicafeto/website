@@ -85,19 +85,23 @@ export const homepage = defineType({
     { name: "seo", title: "SEO" },
   ],
   fields: [
-    imageField("heroImage", "Hero photograph", { group: "hero", required: true, description: "The full-screen photograph at the top. Use a large landscape image (at least 2400 px wide). Set the hotspot to the most important point." }),
+    defineField({ name: "heroNote", title: "Small line above the headline", type: "localeString", group: "hero", description: "e.g. Brand & innovation studio · London & Tirana." }),
+    defineField({ name: "heroIntro", title: "Headline", type: "localeText", group: "hero", description: "The large line. Keep it short: under eight words reads best.", validation: requireEnglish }),
+    defineField({ name: "heroLead", title: "Supporting sentence", type: "localeText", group: "hero", description: "One or two sentences under the headline." }),
+    defineField({ name: "heroPrimaryCta", title: "First button (filled)", type: "link", group: "hero" }),
+    defineField({ name: "heroSecondaryCta", title: "Second button (outline)", type: "link", group: "hero" }),
     defineField({
-      name: "heroServices",
-      title: "Service words above the line",
-      type: "array",
+      name: "heroProject",
+      title: "Project beside the headline",
+      type: "reference",
+      to: [{ type: "project" }],
       group: "hero",
-      description: "Shown in pairs: four words look best (e.g. Marketing · Websites · Branding · Automation).",
-      of: [defineArrayMember({ type: "localeString" })],
+      description: "Its card image is shown, linking to the case study. Leave empty to use the first featured project.",
     }),
-    defineField({ name: "heroIntro", title: "Hero headline", type: "localeText", group: "hero", validation: requireEnglish }),
-    defineField({ name: "heroPrimaryCta", title: "First button (light)", type: "link", group: "hero" }),
-    defineField({ name: "heroSecondaryCta", title: "Second button (oxblood)", type: "link", group: "hero" }),
-    defineField({ name: "heroNote", title: "Hero subtitle (small line under buttons)", type: "localeString", group: "hero" }),
+    // No longer shown on the site (the hero became white and typographic on
+    // 2 Dec 2026). Kept hidden so stored content is not flagged as unknown.
+    { ...imageField("heroImage", "Old hero photograph", { group: "hero" }), hidden: true },
+    defineField({ name: "heroServices", title: "Old service words", type: "array", group: "hero", hidden: true, of: [defineArrayMember({ type: "localeString" })] }),
 
     defineField({ name: "introLabel", title: "Small label", type: "localeString", group: "intro" }),
     defineField({ name: "introHeading", title: "Heading", type: "localeString", group: "intro", validation: requireEnglish }),

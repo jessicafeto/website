@@ -32,7 +32,7 @@ for (const locale of ["en", "sq"]) {
   test(`homepage (${locale})`, async () => {
     const got = await cms.getHomepage(locale);
     assert.deepEqual(strip(got), strip(fb.fallbackHome(locale)));
-    assert.ok(got.hero.image.src.startsWith("https://cdn.sanity.io/images/"));
+    assert.ok(got.hero.project?.image.src.startsWith("https://cdn.sanity.io/images/"));
     assert.equal(got.work.projects.length, 4);
     assert.ok(got.work.projects.every((p) => p.image.src));
   });

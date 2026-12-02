@@ -166,41 +166,6 @@ i {
   transform: none;
 }
 
-/* ============================================================
-   HERO — the cover page. A full 100vh cinematic frame.
-   Scrolls away naturally; the photograph carries the emotion.
-   ============================================================ */
-.hero {
-  position: relative;
-  /* On wide screens the photo is landscape, so 100vh crops only top/bottom.
-     On narrow/portrait windows a full 100vh would zoom hard into the centre and
-     lose the sides of the room — so cap the height by width there, keeping more
-     of the scene in frame. min() picks whichever is shorter. */
-  height: min(100vh, 68vw);
-  min-height: 600px;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  color: #f6f1e7;
-}
-.hero-media {
-  object-fit: cover;
-  object-position: 50% 52%; /* hold the walking figure; window rhythm left */
-  filter: contrast(1.04) saturate(1.02); /* counter upscale softness, gently */
-}
-/* Film grain — masks softness, adds editorial texture (Vol II: grain like paper).
-   Static, not animated: noova stays calm. Sits over the image, under the type. */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 170px 170px;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-}
 /* Reusable film grain — apply to any position:relative, overflow:hidden block
    (e.g. the offer-page heroes). Sits over the image, under the type. */
 .film-grain::after {
@@ -231,81 +196,7 @@ i {
   mix-blend-mode: overlay;
 }
 
-/* Soft dark gradient — legibility for the lower-left lockup only */
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 16, 14, 0.28) 0%,
-    rgba(18, 16, 14, 0.08) 24%,
-    rgba(18, 16, 14, 0.22) 50%,
-    rgba(18, 16, 14, 0.72) 100%
-  );
-  z-index: 1;
-}
-.hero-lockup {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding-bottom: clamp(3rem, 9vh, 6rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.hero-mono {
-  height: clamp(40px, 4.5vw, 58px);
-  width: auto;
-  margin-bottom: 22px;
-  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.4));
-}
-.hero-services {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  row-gap: 10px;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); /* legible over the sunlit floor */
-  font-size: clamp(0.6875rem, 1.1vw, 0.78rem);
-  letter-spacing: 0.26em;
-}
-.hero-services__pair {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-.hero-services .sep {
-  color: var(--color-accent-soft);
-  margin: 0 0.8em;
-  font-size: 0.85em;
-}
-/* A short hairline — separates what we do from why */
-.hero-rule {
-  display: block;
-  width: 44px;
-  height: 1px;
-  margin: clamp(1.25rem, 3vh, 1.75rem) 0;
-  background: rgba(255, 255, 255, 0.55);
-}
-/* Intent + two ways in */
-.hero-intro {
-  max-width: 32rem;
-  font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
-}
-.hero-actions {
-  margin-top: clamp(1.5rem, 3.2vh, 2rem);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 15rem));
-  justify-content: center;
-  gap: 12px;
-}
+/* Buttons: two equal, square-cornered ways in (homepage hero, audit pages). */
 .hero-btn {
   display: block;
   text-align: center;
@@ -341,76 +232,9 @@ i {
   outline: 1px solid #ffffff;
   outline-offset: 3px;
 }
-.hero-note {
-  margin-top: 20px;
-  font-family: var(--font-sans);
-  font-size: 10.5px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
 @media (max-width: 640px) {
-  .hero-services {
-    flex-direction: column;
-  }
-  .hero-services__mid {
-    display: none;
-  }
-  .hero-actions {
-    grid-template-columns: minmax(0, 18rem);
-    width: 100%;
-  }
   .hero-btn {
     padding: 14px 18px;
-  }
-}
-.hero-tag {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  line-height: 1.18;
-  max-width: 20ch;
-  color: #f5eee1;
-  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.35);
-}
-.hero-scrollcue {
-  position: absolute;
-  right: var(--spacing-gutter);
-  bottom: 40px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.72);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  font-size: 10px;
-  font-weight: 300;
-}
-.hero-scrollcue .line {
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(rgba(255, 255, 255, 0.75), transparent);
-  animation: cuedrop 2.4s var(--ease-noova) infinite;
-}
-@keyframes cuedrop {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scaleY(0.7);
-    transform-origin: top;
-  }
-  50% {
-    opacity: 0.9;
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-}
-@media (max-width: 640px) {
-  .hero-scrollcue {
-    right: 1.625rem;
-    bottom: 30px;
   }
 }
 

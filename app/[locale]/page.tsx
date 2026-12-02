@@ -26,9 +26,6 @@ export default async function Page({ params }: Props) {
       <SiteHeader />
       <Hero content={home.hero} />
 
-      {/* Sentinel: as this passes above the viewport, the header is revealed. */}
-      <div id="hero-sentinel" aria-hidden />
-
       <Home content={home} />
     </>
   );

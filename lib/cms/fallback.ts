@@ -13,6 +13,7 @@ import type {
   CaseStudy,
   ContactContent,
   EventItem,
+  HeroProject,
   HomeContent,
   Offer,
   ProjectKind,
@@ -100,20 +101,32 @@ export function fallbackContact(locale: string): ContactContent {
   };
 }
 
+/** The project beside the homepage headline, until one is picked in Sanity. */
+export const FALLBACK_HERO_PROJECT = "solea";
+
+export function heroProjectFrom(cs: CaseStudy | undefined): HeroProject | null {
+  if (!cs?.slug) return null;
+  const image = cs.cover ?? { src: cs.heroImage, w: 1600, h: 1200, pos: cs.heroPos };
+  return {
+    name: cs.name,
+    slug: cs.slug,
+    kind: cs.kind ?? "client",
+    meta: cs.meta ?? "",
+    image: { ...image, alt: image.alt || cs.heroAlt || cs.name },
+  };
+}
+
 export function fallbackHome(locale: string): HomeContent {
   const m = msgs(locale);
   const cases = Object.fromEntries(getCaseStudies(locale).map((c) => [c.slug, c]));
   return {
     hero: {
-      image: {
-        ...local("/hero/hero-gallery-natural.jpg"),
-        alt: "A founder walks through a quiet concrete gallery — window light falling across travertine, books and steel.",
-      },
-      services: [m.hero.service1, m.hero.service2, m.hero.service3, m.hero.service4],
+      eyebrow: m.hero.note,
       intro: m.hero.intro,
+      lead: m.hero.lead,
       primary: { label: m.hero.ctaCall, href: "/#contact" },
-      secondary: { label: m.hero.ctaWork, href: "/#work" },
-      note: m.hero.note,
+      secondary: { label: m.hero.ctaWork, href: "/work" },
+      project: heroProjectFrom(fallbackProjects(locale).find((p) => p.slug === FALLBACK_HERO_PROJECT)),
     },
     intro: { label: m.welcome.label, heading: m.welcome.heading, text: m.welcome.intro },
     services: FALLBACK_SERVICE_CARDS.map((s, i) => ({

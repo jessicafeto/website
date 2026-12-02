@@ -41,7 +41,7 @@ export const FALLBACK_PROJECT_TILES = [
   { meta: "metaVs2026", slug: "vs-2026", img: "/img/vs-2026/hero-finale.webp" },
 ] as const;
 
-export const FALLBACK_CLIENTS = ["intellimation.ai", "Soléa Aesthetics", "Oxyzn", "Seereen"];
+export const FALLBACK_CLIENTS = ["intellimation.ai", "Soléa Aesthetics", "oxyzn", "seereen"];
 
 export const FALLBACK_SOCIALS = [
   { label: "Instagram", url: "https://www.instagram.com/noovadata/" },
@@ -135,7 +135,7 @@ export function fallbackHome(locale: string): HomeContent {
     },
     clients: { label: m.clients.label, names: FALLBACK_CLIENTS },
     banner: {
-      image: { ...local("/img/solea/solea-final.webp"), pos: "50% 15%", alt: "The soléa aesthetics wordmark embossed in a stone dish, beside a vial and syringe, from the Soléa identity." },
+      image: { ...local("/img/banner-light-bw.webp", "Window light and shadow falling across a wall beside a travertine block and a glass jar, in black and white, from the Soléa shoot.", 2800, 1272), pos: "50% 50%" },
       text: m.banner.text,
       cta: { label: m.banner.cta, href: "/#contact" },
     },

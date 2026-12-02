@@ -26,10 +26,13 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
   const headY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   const headOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
 
-  const words = intro.split(" ");
+  // Phrases split after each comma ("Creative direction," / "backed by data.")
+  // and each phrase stays on one line.
+  const phrases = intro.split(/(?<=,)\s+/).map((p) => p.split(" "));
+  const wordCount = phrases.flat().length;
   // One word after another: each rises fully before the next begins.
   const STEP = 0.32;
-  const afterWords = 0.2 + words.length * STEP + 0.3;
+  const afterWords = 0.2 + wordCount * STEP + 0.3;
 
   return (
     <section ref={ref} className="bg-white" aria-label="noova">
@@ -37,26 +40,38 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         {eyebrow && <p className="eyebrow mb-6 text-ink">{eyebrow}</p>}
         <motion.h1
           style={reduce ? undefined : { y: headY, opacity: headOpacity }}
-          className="text-balance font-serif font-light text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(3.5rem,10.5vw,10.5rem)]"
+          className="text-balance font-serif font-light text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(2rem,10.5vw,10.5rem)]"
         >
-          {reduce
-            ? intro
-            : words.map((w, i) => (
-                <span key={i}>
-                  {/* Mask: room for descenders, so "y" isn't clipped */}
-                  <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-                    <motion.span
-                      className="inline-block"
-                      initial={{ y: "110%", opacity: 0 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      transition={{ duration: 0.75, ease: EASE, delay: 0.2 + i * STEP }}
-                    >
-                      {w}
-                    </motion.span>
-                  </span>
-                  {i < words.length - 1 && " "}
+          {phrases.map((phrase, p) => {
+            const before = phrases.slice(0, p).flat().length;
+            return (
+              <span key={p}>
+                <span className="whitespace-nowrap">
+                  {phrase.map((w, j) => (
+                    <span key={j}>
+                      {reduce ? (
+                        w
+                      ) : (
+                        /* Mask: room for descenders, so "y" isn't clipped */
+                        <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+                          <motion.span
+                            className="inline-block"
+                            initial={{ y: "110%", opacity: 0 }}
+                            animate={{ y: "0%", opacity: 1 }}
+                            transition={{ duration: 0.75, ease: EASE, delay: 0.2 + (before + j) * STEP }}
+                          >
+                            {w}
+                          </motion.span>
+                        </span>
+                      )}
+                      {j < phrase.length - 1 && " "}
+                    </span>
+                  ))}
                 </span>
-              ))}
+                {p < phrases.length - 1 && " "}
+              </span>
+            );
+          })}
         </motion.h1>
 
         <div className="relative mt-[clamp(2.5rem,7vh,4.5rem)] grid gap-8 pt-6 md:grid-cols-12 md:items-start">

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { SHOW_ALBANIAN } from "./i18n/languages";
 
 const nextConfig: NextConfig = {
   images: {
@@ -35,6 +36,14 @@ const nextConfig: NextConfig = {
       // The audit is English-only for now (see middleware.ts).
       { source: "/sq/brand-growth-audit/:path*", destination: "/brand-growth-audit/:path*", permanent: false },
       { source: "/en/brand-growth-audit/:path*", destination: "/brand-growth-audit/:path*", permanent: false },
+      // While the Albanian version is hidden (i18n/languages.ts), send /sq URLs
+      // to the English page. Temporary, so search engines don't forget them.
+      ...(SHOW_ALBANIAN
+        ? []
+        : [
+            { source: "/sq", destination: "/", permanent: false },
+            { source: "/sq/:path*", destination: "/:path*", permanent: false },
+          ]),
     ];
   },
 };

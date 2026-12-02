@@ -1,4 +1,5 @@
 import { defineRouting } from "next-intl/routing";
+import { SHOW_ALBANIAN } from "./languages";
 
 /**
  * The single source of truth for the site's languages.
@@ -13,8 +14,8 @@ import { defineRouting } from "next-intl/routing";
  */
 export const routing = defineRouting({
   // English + Albanian. The switcher, language popup, hreflang and sitemap all
-  // read from this list.
-  locales: ["en", "sq"],
+  // read from this list. Albanian is hidden for now: see ./languages.ts.
+  locales: (SHOW_ALBANIAN ? ["en", "sq"] : ["en"]) as ("en" | "sq")[],
   defaultLocale: "en",
   localePrefix: "as-needed",
 });

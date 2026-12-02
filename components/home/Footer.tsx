@@ -4,40 +4,42 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import { useSiteSettings } from "@/components/SiteSettings";
+import BrandName from "@/components/BrandName";
 
 /**
- * Editorial footer — the back cover of the noova journal. Copy, links, social
+ * Footer — plain white with ink text (the burgundy ground was removed on
+ * 2 Dec 2026). Copy, links, social
  * profiles and addresses come from Sanity (Website settings + Contact); only
  * the legal link labels stay in messages/*.json.
  */
 export default function Footer() {
   const t = useTranslations("footer");
-  const { logoLight, footer, email, socials, offices } = useSiteSettings();
+  const { logo, footer, email, socials, offices } = useSiteSettings();
 
   return (
-    <footer className="border-t border-white/10 bg-[#4a1a1e]">
+    <footer className="border-t border-rule bg-white">
       <div className="wrap py-24">
         <div className="grid gap-20 lg:grid-cols-[1.6fr_1fr]">
           {/* LEFT */}
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={logoLight.src}
-              alt={logoLight.alt || "noova"}
+              src={logo.src}
+              alt={logo.alt || "noova"}
               className="h-10 w-auto opacity-95"
             />
 
             <div className="mt-10 max-w-[620px]">
               <p
                 className="font-serif text-[1.45rem] leading-relaxed"
-                style={{ color: "#ffffff" }}
+                style={{ color: "#1a1917" }}
               >
                 {footer.tagline}
               </p>
 
               <p
                 className="mt-5 font-sans text-[1rem] leading-8"
-                style={{ color: "rgba(255,255,255,0.82)" }}
+                style={{ color: "rgba(26,25,23,0.72)" }}
               >
                 {footer.description}
               </p>
@@ -46,7 +48,7 @@ export default function Footer() {
             <a
               href={`mailto:${email}`}
               className="mt-12 inline-block font-sans font-normal text-[1.15rem] tracking-[0.01em] transition-opacity duration-300 hover:opacity-80"
-              style={{ color: "#ffffff" }}
+              style={{ color: "#1a1917" }}
             >
               {email}
             </a>
@@ -58,7 +60,7 @@ export default function Footer() {
             <div>
               <p
                 className="mb-5 font-sans text-[0.72rem] uppercase tracking-[0.28em]"
-                style={{ color: "rgba(255,255,255,0.45)" }}
+                style={{ color: "rgba(26,25,23,0.5)" }}
               >
                 {footer.navHeading}
               </p>
@@ -69,7 +71,7 @@ export default function Footer() {
                     key={`${l.href}-${i}`}
                     href={l.href}
                     className="font-sans text-[0.92rem] transition-opacity duration-300 hover:opacity-100"
-                    style={{ color: "rgba(255,255,255,0.82)" }}
+                    style={{ color: "rgba(26,25,23,0.72)" }}
                   >
                     {l.label}
                   </Link>
@@ -81,7 +83,7 @@ export default function Footer() {
             <div>
               <p
                 className="mb-5 font-sans text-[0.72rem] uppercase tracking-[0.28em]"
-                style={{ color: "rgba(255,255,255,0.45)" }}
+                style={{ color: "rgba(26,25,23,0.5)" }}
               >
                 {footer.connectHeading}
               </p>
@@ -94,7 +96,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-sans text-[0.92rem] transition-opacity duration-300 hover:opacity-100"
-                    style={{ color: "rgba(255,255,255,0.82)" }}
+                    style={{ color: "rgba(26,25,23,0.72)" }}
                   >
                     {so.label}
                   </a>
@@ -107,14 +109,14 @@ export default function Footer() {
               <div key={o.city}>
                 <p
                   className="mb-5 font-sans text-[0.72rem] uppercase tracking-[0.28em]"
-                  style={{ color: "rgba(255,255,255,0.45)" }}
+                  style={{ color: "rgba(26,25,23,0.5)" }}
                 >
                   {o.city}
                 </p>
 
                 <p
                   className="font-sans text-[0.92rem] leading-7"
-                  style={{ color: "rgba(255,255,255,0.82)" }}
+                  style={{ color: "rgba(26,25,23,0.72)" }}
                 >
                   {o.lines.map((line, i) => (
                     <span key={i}>
@@ -130,18 +132,18 @@ export default function Footer() {
 
         <div
           className="mt-20 h-px"
-          style={{ backgroundColor: "rgba(255,255,255,0.12)" }}
+          style={{ backgroundColor: "#e0d9cc" }}
         />
 
         <div className="mt-8 flex flex-col items-center gap-6 text-center lg:flex-row lg:justify-between">
           <p
             className="font-sans text-[0.72rem] uppercase tracking-[0.24em]"
-            style={{ color: "rgba(255,255,255,0.55)" }}
+            style={{ color: "rgba(26,25,23,0.55)" }}
           >
-            {footer.copyright}
+            <BrandName text={footer.copyright} />
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-[0.72rem] uppercase tracking-[0.24em] text-[rgba(255,255,255,0.55)]">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-[0.72rem] uppercase tracking-[0.24em] text-[rgba(26,25,23,0.55)]">
             <Link
               href="/privacy"
               className="footer-legal transition-colors duration-300"
@@ -161,7 +163,7 @@ export default function Footer() {
 
           <p
             className="font-sans text-[0.72rem] uppercase tracking-[0.24em]"
-            style={{ color: "rgba(255,255,255,0.55)" }}
+            style={{ color: "rgba(26,25,23,0.55)" }}
           >
             {footer.studioLabel}
           </p>
@@ -171,7 +173,7 @@ export default function Footer() {
         {footer.note && (
         <p
           className="mt-8 text-center font-sans text-[0.75rem] leading-relaxed"
-          style={{ color: "rgba(255,255,255,0.45)" }}
+          style={{ color: "rgba(26,25,23,0.5)" }}
         >
           {footer.note}
         </p>

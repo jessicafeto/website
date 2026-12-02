@@ -301,6 +301,7 @@ async function buildDocs() {
     logoLight: await image("/brand/monogram-white.png", "noova"),
     navigation: [
       item(linkObj(E.nav.portfolio, S.nav.portfolio, "/work")),
+      item(linkObj(E.nav.events, S.nav.events, "/events")),
       item(linkObj(E.nav.services, S.nav.services, "/#welcome")),
       item(linkObj(E.nav.aboutStudio, S.nav.aboutStudio, "/studio")),
     ],
@@ -311,6 +312,7 @@ async function buildDocs() {
     footerLinks: [
       item(linkObj(F.home, G.home, "/")),
       item(linkObj(F.portfolio, G.portfolio, "/work")),
+      item(linkObj(F.events, G.events, "/events")),
       item(linkObj(F.services, G.services, "/#welcome")),
       item(linkObj(F.studio, G.studio, "/studio")),
       item(linkObj(F.contact, G.contact, "/#contact")),

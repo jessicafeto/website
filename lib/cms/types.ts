@@ -80,6 +80,20 @@ export type Offer = Omit<BaseOffer, "slug"> & {
   seo?: Seo | null;
 };
 
+export type EventItem = {
+  id: string;
+  title: string;
+  client?: string;
+  date: string;
+  location?: string;
+  format?: string;
+  description?: string;
+  role: string[];
+  image?: Img;
+  /** Slug of a related case study, if any. */
+  projectSlug?: string;
+};
+
 /** What a project is, shown on the Work page so concepts never pass as client work. */
 export type ProjectKind = "client" | "concept" | "research";
 

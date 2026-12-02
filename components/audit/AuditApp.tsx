@@ -375,7 +375,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
         <div className="absolute inset-0 bg-black/45" aria-hidden />
         <div className="audit-material audit-card relative w-full max-w-[34rem] px-[clamp(1.5rem,5vw,3rem)] py-[clamp(2rem,6vw,3.25rem)] text-white">
           <div className="relative z-[2]">
-            <p className="eyebrow text-center text-[#c9a7a2]">
+            <p className="eyebrow text-center text-white/70">
               Before we begin
             </p>
             <h1
@@ -438,11 +438,11 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
           <div className="wrap relative z-[2] py-[clamp(1.4rem,3.5vh,2.2rem)]">
             <div className="mx-auto flex max-w-[46rem] items-end justify-between gap-6">
               <div>
-                <p className="eyebrow text-[#c9a7a2]">
+                <p className="eyebrow text-white/70">
                   Area {current.areaIndex + 1} of 6
                 </p>
                 <p className="mt-2 font-serif text-[clamp(1.35rem,3vw,1.9rem)] leading-[1.15]">
-                  <em className="mr-3 text-[#c9a7a2]">
+                  <em className="mr-3 text-white/70">
                     {ROMAN[current.areaIndex]}
                   </em>
                   {cat.title}
@@ -466,7 +466,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
               aria-valuenow={Math.round(pct)}
             >
               <span
-                className="audit-progress block h-full bg-[#c9a7a2]"
+                className="audit-progress block h-full bg-white/70"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -680,11 +680,11 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
           <div className="mx-auto mt-9 max-w-[22rem] sm:max-w-none">{cta}</div>
           <ul className="mx-auto mt-8 flex max-w-[40rem] flex-wrap justify-center gap-x-6 gap-y-2 font-sans text-[0.8rem] uppercase tracking-[0.18em] text-white/80">
             <li>10 minutes</li>
-            <li aria-hidden className="text-[#c9a7a2]">
+            <li aria-hidden className="text-white/70">
               ·
             </li>
             <li>30 questions</li>
-            <li aria-hidden className="text-[#c9a7a2]">
+            <li aria-hidden className="text-white/70">
               ·
             </li>
             <li>Results by email</li>
@@ -709,12 +709,12 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
       <section className="audit-material py-[clamp(4.5rem,11vh,7.5rem)] text-white">
         <div className="wrap relative z-[2]">
           <div className="mx-auto max-w-[56rem] text-center">
-            <p className="eyebrow text-[#c9a7a2]">What’s inside</p>
+            <p className="eyebrow text-white/70">What’s inside</p>
             <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,3.6rem)] leading-[1.05]">
               Six areas, <em>scored.</em>
             </h2>
             <span
-              className="mx-auto mt-6 block h-px w-14 bg-[#c9a7a2]"
+              className="mx-auto mt-6 block h-px w-14 bg-white/70"
               aria-hidden
             />
           </div>
@@ -724,7 +724,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
                 key={c.id}
                 className="grid grid-cols-[3rem_1fr] border-t border-white/20 py-6"
               >
-                <em className="font-serif text-[1.6rem] leading-none text-[#c9a7a2]">
+                <em className="font-serif text-[1.6rem] leading-none text-white/70">
                   {ROMAN[i]}
                 </em>
                 <span>

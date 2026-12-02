@@ -194,13 +194,13 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
         </section>
 
         {/* A glimpse into selected work */}
-        <section className="bg-charcoal py-[clamp(3rem,7vh,4.5rem)]">
+        <section className="border-t border-rule bg-white py-[clamp(3rem,7vh,4.5rem)]">
           <div className="wrap">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
-              <p className="eyebrow text-white/70">{t("glimpseLabel")}</p>
+              <p className="eyebrow text-grey">{t("glimpseLabel")}</p>
               <Link
                 href="/work"
-                className="eyebrow inline-block bg-paper px-8 py-4 text-ink transition-colors duration-500 hover:bg-white"
+                className="eyebrow inline-block border border-ink px-8 py-4 text-ink transition-colors duration-500 hover:bg-ink hover:text-white"
               >
                 {t("viewProjects")}
               </Link>

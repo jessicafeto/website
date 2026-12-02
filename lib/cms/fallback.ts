@@ -12,6 +12,7 @@ import type {
   AboutContent,
   CaseStudy,
   ContactContent,
+  EventItem,
   HomeContent,
   Offer,
   ProjectKind,
@@ -56,6 +57,7 @@ export function fallbackSettings(locale: string): SiteSettings {
     logoLight: local("/brand/monogram-white.png", "noova", 148, 134),
     nav: [
       { label: m.nav.portfolio, href: "/work" },
+      { label: m.nav.events, href: "/events" },
       { label: m.nav.services, href: "/#welcome" },
       { label: m.nav.aboutStudio, href: "/studio" },
     ],
@@ -67,6 +69,7 @@ export function fallbackSettings(locale: string): SiteSettings {
       links: [
         { label: m.footer.home, href: "/" },
         { label: m.footer.portfolio, href: "/work" },
+        { label: m.footer.events, href: "/events" },
         { label: m.footer.services, href: "/#welcome" },
         { label: m.footer.studio, href: "/studio" },
         { label: m.footer.contact, href: "/#contact" },
@@ -146,6 +149,69 @@ export function fallbackHome(locale: string): HomeContent {
 
 export function fallbackServices(locale: string): Offer[] {
   return OFFER_ORDER.map((s) => getOffer(locale, s));
+}
+
+/**
+ * Events — the four executive events delivered for intellimation.ai in 2025,
+ * as documented in Jessica's portfolio case study. Mirrors Sanity → Events.
+ */
+export const FALLBACK_EVENTS: (EventItem & { sortDate: string })[] = [
+  {
+    id: "event-british-consulate-reception",
+    title: "British Consulate Executive Reception",
+    client: "intellimation.ai",
+    date: "December 2025",
+    sortDate: "2025-12-01",
+    location: "British Residence, New York",
+    format: "Executive dinner, co-hosted with the British Consulate-General",
+    description:
+      "A dinner and discussion for senior financial services leaders on turning AI pilots into reliable production value. A government co-host meant a more formal register, and a higher bar for every piece of collateral.",
+    role: ["Invitations", "RSVP tracking", "On-site coordination", "Event collateral"],
+    projectSlug: "intellimation",
+  },
+  {
+    id: "event-cornell-club-dinner",
+    title: "Cornell Club Executive Dinner",
+    client: "intellimation.ai",
+    date: "Summer 2025",
+    sortDate: "2025-07-01",
+    location: "New York",
+    format: "Invitation-only dinner",
+    description:
+      "Around 40 senior leaders attended. The conversations from the evening fed straight into a structured follow-up programme.",
+    role: ["Guest list", "Executive invitations", "Attendee management", "Post-event follow-up"],
+    projectSlug: "intellimation",
+  },
+  {
+    id: "event-cmo-summit",
+    title: "Collateral Management Optimisation Summit",
+    client: "intellimation.ai",
+    date: "April 2025",
+    sortDate: "2025-04-01",
+    location: "Hilton London",
+    format: "Flagship hosted summit",
+    description:
+      "intellimation.ai's own summit, run from a single plan covering venue, registration, booth, branding and speakers. 248 invitations led to 80 attendees: an 80% show rate against registrations.",
+    role: ["Event operations", "Invitation campaign", "Attendee management", "Branded collateral", "CRM follow-up"],
+    projectSlug: "intellimation",
+  },
+  {
+    id: "event-srp-europe",
+    title: "SRP Europe",
+    client: "intellimation.ai",
+    date: "March 2025",
+    sortDate: "2025-03-01",
+    location: "London",
+    format: "Industry conference, 350+ delegates",
+    description:
+      "Brand presence at a third-party industry conference, built for visibility and relationships with senior buyers.",
+    role: ["Exhibition materials", "Branded collateral", "Executive outreach"],
+    projectSlug: "intellimation",
+  },
+];
+
+export function fallbackEvents(): EventItem[] {
+  return FALLBACK_EVENTS.map(({ sortDate: _s, ...e }) => e);
 }
 
 /** What each bundled project is. Mirrors Sanity → Portfolio → Type of project. */

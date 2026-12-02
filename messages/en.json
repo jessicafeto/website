@@ -25,7 +25,8 @@
     "aboutStudio": "Studio",
     "portfolio": "Work",
     "services": "Practice",
-    "contact": "Contact"
+    "contact": "Contact",
+    "events": "Events"
   },
   "meta": {
     "title": "noova — Marketing, Websites, Branding & Automation · London",
@@ -134,7 +135,7 @@
     "tiranaHeading": "Tirana",
     "tagline": "noova is a creative partner for businesses that have outgrown their own image.",
     "cookiePolicy": "Cookie Policy",
-    "rights": "© 2026 NOOVA. ALL RIGHTS RESERVED.",
+    "rights": "© 2026 noova. ALL RIGHTS RESERVED.",
     "connectHeading": "Connect",
     "description": "We start with what a business truly is, then build everything around it — strategy, branding, websites, marketing and intelligent systems in one coherent practice. So the brand finally matches the business behind it.",
     "services": "Practice",
@@ -142,7 +143,8 @@
     "home": "Home",
     "navHeading": "Navigation",
     "studio": "Studio",
-    "aiNote": "Selected imagery on this site is AI-generated, under noova's creative direction."
+    "aiNote": "Selected imagery on this site is AI-generated, under noova's creative direction.",
+    "events": "Events"
   },
   "offer": {
     "timeline": "Duration",
@@ -265,5 +267,20 @@
     "kindConcept": "Concept",
     "kindResearch": "Independent research",
     "view": "View project"
+  },
+  "eventsIndex": {
+    "eyebrow": "Events",
+    "title": "Events",
+    "introA": "Executive events, run from the first invitation to the last follow-up.",
+    "introB": "Guest lists, invitations, branded collateral, on-the-day coordination and CRM follow-up, handled as one connected process.",
+    "metaTitle": "Events — Executive Event Marketing & Operations",
+    "metaDesc": "Executive events planned and run by noova in London and New York: invitations, attendee management, branded collateral and post-event follow-up.",
+    "client": "Client",
+    "location": "Location",
+    "format": "Format",
+    "role": "What we did",
+    "seeProject": "See the project",
+    "ctaLead": "Planning an executive event?",
+    "cta": "Get in touch"
   }
 }

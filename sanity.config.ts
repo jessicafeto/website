@@ -1,5 +1,5 @@
 /**
- * The NOOVA content dashboard (Sanity Studio).
+ * The noova content dashboard (Sanity Studio).
  *
  * It runs on Sanity's own hosting (https://<studioHost>.sanity.studio, see
  * sanity.cli.ts) rather than inside the website, and noovadata.com/admin
@@ -32,7 +32,7 @@ const theme = buildLegacyTheme({
 
 export default defineConfig({
   name: "noova",
-  title: "NOOVA",
+  title: "noova",
   projectId,
   dataset,
   theme,
@@ -64,6 +64,7 @@ export default defineConfig({
           homepage: defineLocations({ message: "The homepage", locations: [{ title: "Homepage", href: "/" }] }),
           about: defineLocations({ locations: [{ title: "Studio page", href: "/studio" }] }),
           contact: defineLocations({ locations: [{ title: "Homepage contact form", href: "/#contact" }] }),
+          event: defineLocations({ locations: [{ title: "Events page", href: "/events" }] }),
           siteSettings: defineLocations({ message: "Every page (navigation & footer)", locations: [{ title: "Homepage", href: "/" }] }),
           service: defineLocations({
             select: { title: "name.en", slug: "slug.current" },

@@ -1,68 +1,91 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useSiteSettings } from "@/components/SiteSettings";
 
 /**
- * The masthead. Absent over the hero, it slides and fades into view once the
- * cover has scrolled away — revealed by an IntersectionObserver sentinel so a
- * white bar never sits over the photograph. Monogram left, navigation centre,
- * Contact right. Logo and links come from Sanity → Website settings.
+ * The masthead: a plain white bar, always visible. Monogram plus a two-line
+ * wordmark (noova / the studio line) on the left; plain uppercase links on the
+ * right, the current page marked with a hairline above it, and Contact last
+ * with an arrow. On phones the links fold into a full-screen menu.
+ * Logo, links, the studio line and Contact come from Sanity → Website settings.
  */
 export default function SiteHeader() {
-  const [shown, setShown] = useState(false);
-  const { logo, nav, headerCta } = useSiteSettings();
+  const { logo, nav, headerCta, footer } = useSiteSettings();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
-  // Reveal the header only after the hero sentinel has passed above the viewport.
-  // On pages without a hero (e.g. the Story page) there is no sentinel — show at once.
+  // Close the phone menu on navigation, and stop the page scrolling behind it.
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const sentinel = document.getElementById("hero-sentinel");
-    if (!sentinel) {
-      setShown(true);
-      return;
-    }
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        const scrolledPast =
-          !entry.isIntersecting && entry.boundingClientRect.top < 0;
-        setShown(scrolledPast);
-      },
-      { threshold: 0 },
-    );
-    io.observe(sentinel);
-    return () => io.disconnect();
-  }, []);
+  const isCurrent = (href: string) =>
+    !href.includes("#") && href !== "/" && (pathname === href || pathname.startsWith(`${href}/`));
+
+  const links = [...nav, { ...headerCta, cta: true }];
 
   return (
-    <header className="site-header" data-shown={shown}>
+    <header className="site-header" data-open={open}>
       <nav className="site-header__nav" aria-label="Primary">
-        <Link className="site-header__logo" href="/" aria-label="noova — home">
+        <Link className="site-header__brand" href="/" aria-label="noova — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo.src} alt={logo.alt || "noova"} />
+          <img src={logo.src} alt="" />
+          <span className="site-header__wordmark" aria-hidden>
+            <span className="brand-name">noova</span>
+            {footer.studioLabel && <span>{footer.studioLabel}</span>}
+          </span>
         </Link>
 
         <div className="site-header__links">
-          {/* Indexed like the practice cards — noova's numbering system */}
-          {nav.map((l, i) => (
-            <Link key={`${l.href}-${i}`} href={l.href}>
-              <span className="site-header__no" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
+          {links.map((l, i) => (
+            <Link
+              key={`${l.href}-${i}`}
+              href={l.href}
+              aria-current={isCurrent(l.href) ? "page" : undefined}
+            >
               {l.label}
+              {"cta" in l && (
+                <span className="site-header__arrow" aria-hidden>
+                  ↗
+                </span>
+              )}
             </Link>
           ))}
+          <LanguageSwitcher />
         </div>
 
-        <div className="flex items-center gap-5">
-          <LanguageSwitcher />
-          <Link className="site-header__contact" href={headerCta.href}>
-            {headerCta.label}
-          </Link>
-        </div>
+        <button
+          type="button"
+          className="site-header__toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </nav>
+
+      {/* Phone menu */}
+      <div id="site-menu" className="site-header__menu" hidden={!open}>
+        {links.map((l, i) => (
+          <Link
+            key={`${l.href}-${i}`}
+            href={l.href}
+            aria-current={isCurrent(l.href) ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            {l.label}
+            {"cta" in l && <span aria-hidden> ↗</span>}
+          </Link>
+        ))}
+      </div>
     </header>
   );
 }

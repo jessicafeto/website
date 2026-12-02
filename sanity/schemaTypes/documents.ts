@@ -8,6 +8,7 @@ import {
   EnvelopeIcon,
   DocumentTextIcon,
   UserIcon,
+  CalendarIcon,
 } from "@sanity/icons";
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { requireEnglish } from "./locale";
@@ -16,7 +17,7 @@ import { PROJECT_SECTION_TYPES } from "./sections";
 
 /** Addresses that already belong to a fixed page; a service can't use them. */
 const RESERVED_SLUGS = [
-  "admin", "api", "work", "studio", "story", "privacy", "cookies", "insights",
+  "admin", "api", "work", "events", "studio", "story", "privacy", "cookies", "insights",
   "brand-growth-audit", "audit", "en", "sq",
 ];
 
@@ -519,6 +520,28 @@ export const post = defineType({
       media,
     }),
   },
+});
+
+/** An event noova planned or ran. Listed on /events, newest first. */
+export const event = defineType({
+  name: "event",
+  title: "Event",
+  type: "document",
+  icon: CalendarIcon,
+  fields: [
+    defineField({ name: "title", title: "Event name", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "client", title: "Client", type: "string", description: "Who the event was for, e.g. intellimation.ai." }),
+    defineField({ name: "dateLabel", title: "Date (as shown)", type: "localeString", description: "e.g. April 2025, or Summer 2025.", validation: requireEnglish }),
+    defineField({ name: "sortDate", title: "Date (for ordering)", type: "date", description: "Any day in the month is fine. Events are listed newest first.", validation: (r) => r.required() }),
+    defineField({ name: "location", title: "Location", type: "localeString", description: "e.g. Hilton London." }),
+    defineField({ name: "format", title: "Format", type: "localeString", description: "e.g. Hosted summit, Invitation-only dinner." }),
+    defineField({ name: "description", title: "Description", type: "localeText", description: "Two or three sentences. Only facts you can stand behind." }),
+    defineField({ name: "role", title: "What noova did", type: "localeStringList", description: "Short items, e.g. Invitations, RSVP tracking." }),
+    imageField("image", "Image (optional)", { description: "Shown beside the event. Leave empty for a text-only entry." }),
+    defineField({ name: "project", title: "Related project", type: "reference", to: [{ type: "project" }], description: "Optional: links to the client's case study." }),
+  ],
+  orderings: [{ title: "Newest first", name: "dateDesc", by: [{ field: "sortDate", direction: "desc" }] }],
+  preview: { select: { title: "title", subtitle: "dateLabel.en", media: "image" } },
 });
 
 export const SINGLETON_TYPES = ["siteSettings", "homepage", "about", "contact"];

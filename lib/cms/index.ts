@@ -9,6 +9,7 @@ import type {
   AboutContent,
   CaseStudy,
   ContactContent,
+  EventItem,
   HomeContent,
   Img,
   NavLink,
@@ -307,6 +308,29 @@ export async function getProject(locale: string, slug: string) {
 export async function getProjectSlugs(): Promise<string[]> {
   const raw = await getRawProjects();
   return raw?.length ? raw.map((p) => clean(p.slug.current)) : fb.fallbackProjects("en").map((c) => c.slug);
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Events
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export async function getEvents(locale: string): Promise<EventItem[]> {
+  const raw = await sanityFetch<Raw[]>(
+    `*[_type == "event"] | order(sortDate desc){ ..., "projectSlug": project->slug.current }`,
+  );
+  if (!raw?.length) return fb.fallbackEvents();
+  return raw.map((e) => ({
+    id: clean(e._id),
+    title: e.title ?? "",
+    client: clean(e.client) ? e.client : undefined,
+    date: L(e.dateLabel, locale),
+    location: L(e.location, locale) || undefined,
+    format: L(e.format, locale) || undefined,
+    description: L(e.description, locale) || undefined,
+    role: LL(e.role, locale),
+    image: img(e.image, locale) ?? undefined,
+    projectSlug: clean(e.projectSlug) || undefined,
+  }));
 }
 
 /* ────────────────────────────────────────────────────────────────────────────

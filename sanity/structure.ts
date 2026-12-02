@@ -1,5 +1,6 @@
 import type { StructureResolver } from "sanity/structure";
 import {
+  CalendarIcon,
   CaseIcon,
   CogIcon,
   DocumentTextIcon,
@@ -20,15 +21,16 @@ const singleton = (S: Parameters<StructureResolver>[0], type: string, title: str
     .child(S.document().schemaType(type).documentId(type).title(title));
 
 /**
- * The left-hand menu of the NOOVA dashboard, organised like the website.
+ * The left-hand menu of the noova dashboard, organised like the website.
  */
 export const structure: StructureResolver = (S, context) =>
   S.list()
-    .title("NOOVA")
+    .title("noova")
     .items([
       singleton(S, "homepage", "Homepage", HomeIcon),
       orderableDocumentListDeskItem({ type: "service", title: "Services", icon: CaseIcon, S, context }),
       orderableDocumentListDeskItem({ type: "project", title: "Portfolio", icon: ProjectsIcon, S, context }),
+      S.documentTypeListItem("event").title("Events").icon(CalendarIcon),
       singleton(S, "about", "About", UsersIcon),
       singleton(S, "contact", "Contact", EnvelopeIcon),
       S.divider(),

@@ -10,11 +10,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /**
  * The cover: white and led by words alone, in the same language as the Work
  * and Events openings. The headline (the page's one h1) across the width,
- * then a hairline with the supporting sentence on the left and the two
- * buttons on the right.
+ * then the supporting sentence on the left and the two buttons on the right.
  *
- * Motion: the headline rises word by word from behind a mask, the hairline
- * draws in from the left, then the sentence and buttons fade up. Scrolling
+ * Motion: the headline rises word by word from behind a mask, then the
+ * sentence and buttons fade up. Scrolling
  * away lifts and softens the headline. With reduced motion, it simply shows.
  * Content comes from Sanity → Homepage → Hero.
  */
@@ -30,9 +29,11 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
   // and each phrase stays on one line.
   const phrases = intro.split(/(?<=,)\s+/).map((p) => p.split(" "));
   const wordCount = phrases.flat().length;
-  // One word after another: each rises fully before the next begins.
-  const STEP = 0.32;
-  const afterWords = 0.2 + wordCount * STEP + 0.3;
+  // One continuous wave: each word starts while the one before is still
+  // rising, so the headline flows up rather than stepping word by word.
+  const STEP = 0.14;
+  const DURATION = 1.25;
+  const afterWords = 0.2 + (wordCount - 1) * STEP + DURATION * 0.6;
 
   return (
     <section ref={ref} className="bg-white" aria-label="noova">
@@ -40,7 +41,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         {eyebrow && <p className="eyebrow mb-6 text-ink">{eyebrow}</p>}
         <motion.h1
           style={reduce ? undefined : { y: headY, opacity: headOpacity }}
-          className="text-balance font-serif font-light text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(2rem,10.5vw,10.5rem)]"
+          className="text-balance font-serif font-normal text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(2rem,10.5vw,10.5rem)]"
         >
           {phrases.map((phrase, p) => {
             const before = phrases.slice(0, p).flat().length;
@@ -56,9 +57,9 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
                         <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
                           <motion.span
                             className="inline-block"
-                            initial={{ y: "110%", opacity: 0 }}
-                            animate={{ y: "0%", opacity: 1 }}
-                            transition={{ duration: 0.75, ease: EASE, delay: 0.2 + (before + j) * STEP }}
+                            initial={{ y: "105%", opacity: 0, filter: "blur(6px)" }}
+                            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                            transition={{ duration: DURATION, ease: EASE, delay: 0.2 + (before + j) * STEP }}
                           >
                             {w}
                           </motion.span>
@@ -75,14 +76,6 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         </motion.h1>
 
         <div className="relative mt-[clamp(2.5rem,7vh,4.5rem)] grid gap-8 pt-6 md:grid-cols-12 md:items-start">
-          {/* The hairline, drawn in from the left */}
-          <motion.span
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-px origin-left bg-rule"
-            initial={reduce ? false : { scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 1.2, ease: EASE, delay: afterWords - 0.2 }}
-          />
           {lead && (
             <motion.p
               className="font-sans text-[1.05rem] leading-[1.75] text-grey md:col-span-5"

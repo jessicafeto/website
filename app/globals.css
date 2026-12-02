@@ -927,3 +927,55 @@ i {
     transform: none;
   }
 }
+
+/* ============================================================
+   CLIENTS (homepage) — the client names in quiet grey, gliding
+   slowly from right to left and fading out at both edges.
+   ============================================================ */
+.clients-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.25rem, 5vh, 3.25rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.clients-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: clients-glide 50s linear infinite;
+}
+.clients-marquee:hover .clients-marquee__track {
+  animation-play-state: paused;
+}
+.clients-marquee__set {
+  display: flex;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 5.5rem);
+  padding-right: clamp(3rem, 6vw, 5.5rem);
+  white-space: nowrap;
+}
+@keyframes clients-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .clients-marquee__track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .clients-marquee__set + .clients-marquee__set {
+    display: none;
+  }
+  .clients-marquee__set {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+    padding-inline: var(--spacing-gutter);
+  }
+}

@@ -338,9 +338,8 @@ export async function getEvents(locale: string): Promise<EventItem[]> {
  * ──────────────────────────────────────────────────────────────────────────── */
 
 export async function getHomepage(locale: string): Promise<HomeContent> {
-  const [h, services, projects, contact] = await Promise.all([
-    sanityFetch<Raw>(`*[_id == "homepage"][0]{ ..., "featuredServiceIds": featuredServices[]._ref, "featuredProjectIds": featuredProjects[]._ref }`),
-    getRawServices(),
+  const [h, projects, contact] = await Promise.all([
+    sanityFetch<Raw>(`*[_id == "homepage"][0]{ ..., "featuredProjectIds": featuredProjects[]._ref }`),
     getRawProjects(),
     getContact(locale),
   ]);
@@ -352,7 +351,6 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
   const byId = (list: Raw[] | null, wanted: string[]) =>
     wanted.map((id) => list?.find((d) => clean(d._id).replace(/^drafts\./, "") === id)).filter(Boolean);
 
-  const pickedServices = ids(h.featuredServiceIds).length ? byId(services, ids(h.featuredServiceIds)) : (services ?? []);
   const pickedProjects = ids(h.featuredProjectIds).length
     ? byId(projects, ids(h.featuredProjectIds))
     : (projects ?? []).filter((p) => p.featured);
@@ -369,20 +367,23 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
       label: L(h.introLabel, locale),
       heading: L(h.introHeading, locale) || f.intro.heading,
       text: L(h.introText, locale),
+      cta: link(h.introCta, locale, f.intro.cta),
     },
-    services: pickedServices.length
-      ? pickedServices.map((s: Raw, i: number) => ({
+    // The pillars under the banner: Sanity → Homepage → Pillars, else the defaults.
+    services: h.pillars?.length
+      ? h.pillars.map((p: Raw, i: number) => ({
           no: pad(i),
-          title: L(s.cardTitle, locale) || L(s.name, locale),
-          description: L(s.cardDescription, locale),
-          image: img(s.cardImage, locale) ?? { src: "", w: 800, h: 1000 },
-          href: `/${clean(s.slug?.current)}`,
+          title: L(p.title, locale),
+          description: L(p.description, locale),
+          image: img(p.image, locale) ?? { src: "", w: 800, h: 1000 },
+          href: clean(p.link?.href) || "/",
         }))
-      : services?.length
-        ? []
-        : f.services,
+      : f.services,
     work: {
       label: L(h.workLabel, locale) || f.work.label,
+      introA: L(h.workIntroA, locale),
+      introB: L(h.workIntroB, locale),
+      cta: link(h.workCta, locale, f.work.cta),
       projects: pickedProjects.map((p: Raw, i: number) => ({
         no: pad(i),
         name: p.title,

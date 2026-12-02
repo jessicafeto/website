@@ -77,7 +77,7 @@ export const homepage = defineType({
   icon: HomeIcon,
   groups: [
     { name: "hero", title: "Hero", default: true },
-    { name: "intro", title: "Introduction & services" },
+    { name: "intro", title: "Introduction & pillars" },
     { name: "work", title: "Featured projects" },
     { name: "clients", title: "Clients & banner" },
     { name: "founder", title: "Founder" },
@@ -98,17 +98,41 @@ export const homepage = defineType({
     defineField({ name: "introLabel", title: "Small label", type: "localeString", group: "intro" }),
     defineField({ name: "introHeading", title: "Heading", type: "localeString", group: "intro", validation: requireEnglish }),
     defineField({ name: "introText", title: "Introduction", type: "localeText", group: "intro" }),
+    defineField({ name: "introCta", title: "Button", type: "link", group: "intro", description: "Under the introduction. Usually \"See our services\" → /services." }),
     defineField({
-      name: "featuredServices",
-      title: "Featured services",
+      name: "pillars",
+      title: "Pillars",
       type: "array",
       group: "intro",
-      description: "The service cards under the introduction. Drag to reorder. Leave empty to show every service in the Services order.",
+      description: "What noova does, shown as numbered cards under the banner. Four reads best. Drag to reorder.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "pillar",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "localeString", validation: requireEnglish }),
+            defineField({ name: "description", title: "Description", type: "localeText", description: "One sentence. Only what you can show work for." }),
+            imageField("image", "Image", { description: "From real work. Until one is added, the card shows a plain placeholder. Landscape, cropped to 3 : 2 (e.g. 1800 × 1200 px or larger); set the hotspot to choose the crop." }),
+            defineField({ name: "link", title: "Links to", type: "link" }),
+          ],
+          preview: { select: { title: "title.en", media: "image" } },
+        }),
+      ],
+    }),
+    // Replaced by Pillars on 2 Dec 2026. Hidden so stored content isn't flagged.
+    defineField({
+      name: "featuredServices",
+      title: "Old featured services",
+      type: "array",
+      group: "intro",
+      hidden: true,
       of: [defineArrayMember({ type: "reference", to: [{ type: "service" }] })],
-      validation: (r) => r.unique(),
     }),
 
-    defineField({ name: "workLabel", title: "Section label", type: "localeString", group: "work" }),
+    defineField({ name: "workLabel", title: "Heading", type: "localeString", group: "work", description: "Shown large and split across the width, e.g. “Recent work”." }),
+    defineField({ name: "workIntroA", title: "Left line", type: "localeText", group: "work" }),
+    defineField({ name: "workIntroB", title: "Right line", type: "localeText", group: "work" }),
+    defineField({ name: "workCta", title: "Button", type: "link", group: "work", description: "Under the projects. Usually “View all work” → /work." }),
     defineField({
       name: "featuredProjects",
       title: "Featured projects",

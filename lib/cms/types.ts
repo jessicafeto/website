@@ -66,9 +66,9 @@ export type HomeContent = {
     primary: NavLink;
     secondary: NavLink;
   };
-  intro: { label: string; heading: string; text: string };
+  intro: { label: string; heading: string; text: string; cta: NavLink };
   services: ServiceCard[];
-  work: { label: string; projects: ProjectTile[] };
+  work: { label: string; introA: string; introB: string; projects: ProjectTile[]; cta: NavLink };
   clients: { label: string; names: string[] };
   /** Full-width photograph with a short statement over it, under the clients strip. */
   banner: { image: Img; text: string; cta: NavLink };

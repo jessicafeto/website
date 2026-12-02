@@ -13,13 +13,18 @@
     "fieldProject": "Project"
   },
   "welcome": {
-    "label": "WHAT WE BUILD",
-    "heading": "One studio. Every part of the brand.",
-    "intro": "noova is a creative studio where strategy, branding, websites, marketing and intelligent systems are made together — by the same people, from the same brief — so the whole business finally reads as one.",
-    "brandDesc": "Strategy, identity and creative direction that give businesses a clear foundation.",
-    "websitesDesc": "Editorial websites designed with clarity, precision and performance in mind.",
-    "growthDesc": "Marketing, content and campaigns that build visibility, demand and lasting momentum.",
-    "automationDesc": "Lead generation, CRM and AI workflows — the systems that make growth run itself."
+    "label": "WHAT WE DO",
+    "heading": "Four pillars. One studio.",
+    "intro": "Two sides of the same work. Branding, social media and events shape how a business looks and shows up. Data and business strategy measure what's working, so the next decision is clearer.",
+    "p1Title": "Branding",
+    "p1Desc": "Identity, art direction and collateral that give a business a clear, confident face.",
+    "p2Title": "Social media",
+    "p2Desc": "Social media management: content, calendars and campaigns that keep a brand visible and consistent.",
+    "p3Title": "Events",
+    "p3Desc": "Executive dinners, summits and launches: invitations, guest management, collateral and follow-up.",
+    "p4Title": "Data & business strategy",
+    "p4Desc": "Analytics, CRM and audits that turn numbers into decisions: what's working, what isn't, and what to do next.",
+    "cta": "See our services"
   },
   "nav": {
     "aboutStudio": "Studio",
@@ -29,9 +34,9 @@
     "events": "Events"
   },
   "meta": {
-    "title": "noova — Marketing, Websites, Branding & Automation · London",
-    "description": "noova is a London creative studio where strategy, branding, websites, marketing and intelligent systems are made together, so the whole business finally reads as one.",
-    "ogDescription": "Understood first, designed second. For businesses that have outgrown their own image."
+    "title": "noova — Creative & Data Studio",
+    "description": "noova is a creative and data studio in London and Tirana. We shape how your business looks and speaks, then measure what's working, so every next decision is clearer.",
+    "ogDescription": "Creative direction, backed by data."
   },
   "clients": {
     "label": "Clients"
@@ -83,7 +88,10 @@
     "meta05": "Hospitality · Branding",
     "meta06": "Community · Branding, Creative",
     "metaSolea": "Aesthetics · Branding, Creative & Social",
-    "metaVs2026": "Marketing Intelligence · Data, Social & Search Analysis"
+    "metaVs2026": "Marketing Intelligence · Data, Social & Search Analysis",
+    "introA": "Brand identities, creative direction and research, for clients and on our own initiative.",
+    "introB": "Every project is labelled for what it is: client work, a concept, or independent research.",
+    "cta": "View all work"
   },
   "studio": {
     "p1": "The most important part of a brand is the part no one sees first — the thinking beneath it. Before a business can be expressed, it has to be understood. So we start at the core: what a business is, what it believes, and why it matters. Everything visible grows from there.",
@@ -285,5 +293,15 @@
     "seeProject": "See the project",
     "ctaLead": "Planning an executive event?",
     "cta": "Get in touch"
+  },
+  "servicesIndex": {
+    "metaTitle": "Services — Branding, Social Media, Events & Data Strategy",
+    "metaDesc": "Branding, social media, events, and data & business strategy: the four things noova does, in London and Tirana.",
+    "eyebrow": "What we do",
+    "title": "Services",
+    "introB": "Most clients start with one and add another as they grow. Each one below links to more detail.",
+    "more": "More on",
+    "ctaLead": "Not sure where to start? Tell us what you're working on.",
+    "cta": "Book a discovery call"
   }
 }

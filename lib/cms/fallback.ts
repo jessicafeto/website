@@ -25,12 +25,12 @@ const msgs = (locale: string): Messages => (locale === "sq" ? (sq as unknown as 
 /** Local image with a known size (sizes only matter for natural-aspect images). */
 const local = (src: string, alt = "", w = 1600, h = 1200) => ({ src, w, h, alt });
 
-/** Homepage service cards — previously hard-coded in components/home/Belief.tsx. */
-export const FALLBACK_SERVICE_CARDS = [
-  { slug: "branding", title: "Brand", image: "/img/brand-solea.webp", descKey: "brandDesc" },
-  { slug: "websites", title: "Websites", image: "/img/websites-ame.webp", descKey: "websitesDesc" },
-  { slug: "marketing", title: "Marketing", image: "/img/marketing.png", descKey: "growthDesc" },
-  { slug: "automation", title: "Automation", image: "/img/automation-flow.webp", descKey: "automationDesc" },
+/** The four pillars under the homepage banner. Mirrors Sanity → Homepage → Pillars. */
+export const FALLBACK_PILLARS = [
+  { key: "p1", href: "/branding" },
+  { key: "p3", href: "/events" },
+  { key: "p2", href: "/marketing" },
+  { key: "p4", href: "/brand-growth-audit" },
 ] as const;
 
 /** Homepage project tiles — previously hard-coded in components/home/SelectedWork.tsx. */
@@ -111,16 +111,20 @@ export function fallbackHome(locale: string): HomeContent {
       primary: { label: m.hero.ctaCall, href: "/#contact" },
       secondary: { label: m.hero.ctaWork, href: "/work" },
     },
-    intro: { label: m.welcome.label, heading: m.welcome.heading, text: m.welcome.intro },
-    services: FALLBACK_SERVICE_CARDS.map((s, i) => ({
+    intro: { label: m.welcome.label, heading: m.welcome.heading, text: m.welcome.intro, cta: { label: m.welcome.cta, href: "/services" } },
+    services: FALLBACK_PILLARS.map((p, i) => ({
       no: String(i + 1).padStart(2, "0"),
-      title: s.title,
-      description: m.welcome[s.descKey],
-      image: local(s.image, s.title, 800, 1000),
-      href: `/${s.slug}`,
+      title: m.welcome[`${p.key}Title`],
+      description: m.welcome[`${p.key}Desc`],
+      // No photo yet: the card shows a placeholder until one is added in Sanity.
+      image: { src: "", w: 800, h: 1000 },
+      href: p.href,
     })),
     work: {
       label: m.work.label,
+      introA: m.work.introA,
+      introB: m.work.introB,
+      cta: { label: m.work.cta, href: "/work" },
       projects: FALLBACK_PROJECT_TILES.map((p, i) => ({
         no: String(i + 1).padStart(2, "0"),
         name: cases[p.slug]?.name ?? p.slug,

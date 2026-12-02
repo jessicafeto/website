@@ -26,7 +26,7 @@ export async function sanityFetch(query) {
     const d = published.find((x) => x._id === one[1]);
     if (!d) return null;
     if (d._id === "homepage") {
-      return { ...d, featuredServiceIds: d.featuredServices.map((r) => r._ref), featuredProjectIds: d.featuredProjects.map((r) => r._ref) };
+      return { ...d, featuredProjectIds: d.featuredProjects.map((r) => r._ref) };
     }
     return d;
   }

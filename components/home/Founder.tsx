@@ -6,8 +6,10 @@ import { FadeUp } from "./Motion";
 import type { HomeContent } from "@/lib/cms/types";
 
 /**
- * Founder — editorial profile.
- * Portrait on the right, text leading on the left.
+ * The founder. On the left the label, the title set large and light over two
+ * staggered lines ("Founder" / "& Creative Director", the second stepped in),
+ * then the story at the foot with a pill button; on the right a large,
+ * softly rounded portrait (4 : 5).
  * Content: Sanity → Homepage → Founder.
  */
 export default function Founder({ content }: { content: HomeContent["founder"] }) {
@@ -15,73 +17,56 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
 
   return (
     <section id="founder" className="border-t border-rule bg-white">
-      <div className="wrap py-[clamp(4.5rem,8vw,6rem)]">
-        <div className="grid items-start gap-[clamp(2rem,3vw,3.5rem)] lg:grid-cols-[1fr_1fr]">
-          {/* Portrait */}
-          <FadeUp className="lg:order-2">
-            <div className="relative aspect-[5/6] overflow-hidden">
-              <Image
-                src={image.src}
-                alt={image.alt ?? ""}
-                fill
-                sizes="(max-width:768px) 100vw, 48vw"
-                className="object-cover"
-                style={image.pos ? { objectPosition: image.pos } : undefined}
-                priority
-              />
-            </div>
+      <div className="wrap grid gap-12 py-[clamp(4.5rem,11vh,7rem)] lg:grid-cols-12 lg:gap-10">
+        {/* Left: label, title, story */}
+        <div className="flex flex-col lg:col-span-5">
+          <FadeUp>
+            <p className="eyebrow text-grey">{content.label}</p>
           </FadeUp>
 
-          {/* Content */}
-          <div className="pt-2 lg:order-1">
-            <FadeUp>
-              <p className="eyebrow mb-6 tracking-[0.22em] text-grey">
-                {content.label}
-              </p>
-            </FadeUp>
+          <FadeUp delay={0.08}>
+            <h2 className="mt-6 font-serif font-light leading-[0.95] tracking-[-0.035em] text-ink text-[clamp(3rem,5.4vw,5.4rem)]">
+              <span className="block">{content.headingA}</span>
+              {content.headingB && <span className="block pl-[0.9em]">{content.headingB}</span>}
+            </h2>
+          </FadeUp>
 
-            <FadeUp delay={0.08}>
-              <h2
-                className="
-                  max-w-[13ch]
-                  font-serif
-                  leading-[0.94]
-                  text-ink
-                  text-[clamp(3.2rem,4.8vw,4.9rem)]
-                "
-              >
-                {content.headingA}
-                {content.headingB && (
-                  <>
-                    <br />
-                    {content.headingB}
-                  </>
-                )}
-              </h2>
-            </FadeUp>
+          <div className="mt-10 max-w-[30rem] lg:mt-auto lg:pt-14">
+            {content.paragraphs.map((p, i) => (
+              <FadeUp key={i} delay={0.16 + i * 0.06}>
+                <p className={`${i > 0 ? "mt-5 " : ""}font-sans text-[1rem] leading-[1.75] text-grey`}>{p}</p>
+              </FadeUp>
+            ))}
 
-            <div className="mt-10 max-w-[41ch]">
-              {content.paragraphs.map((p, i) => (
-                <FadeUp key={i} delay={0.16 + i * 0.08}>
-                  <p
-                    className={`${i > 0 ? "mt-7 " : ""}font-sans text-[0.95rem] leading-[1.7] text-neutral-600`}
-                  >
-                    {p}
-                  </p>
-                </FadeUp>
-              ))}
-
-              <FadeUp delay={0.16 + content.paragraphs.length * 0.08}>
+            {content.cta.label && (
+              <FadeUp delay={0.16 + content.paragraphs.length * 0.06}>
                 <Link
                   href={content.cta.href}
-                  className="mt-12 inline-block font-sans text-[0.82rem] uppercase tracking-[0.24em] text-oxblood transition-opacity duration-300 hover:opacity-60"
+                  className="hero-btn hero-btn--pill hero-btn--outline mt-8 whitespace-nowrap"
+                  style={{ display: "inline-block" }}
                 >
                   {content.cta.label}
                 </Link>
               </FadeUp>
-            </div>
+            )}
           </div>
         </div>
+
+        {/* Right: the portrait */}
+        <FadeUp delay={0.1} className="lg:col-span-6 lg:col-start-7">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-[#efe9df]">
+            {image.src && (
+              <Image
+                src={image.src}
+                alt={image.alt ?? ""}
+                fill
+                sizes="(max-width:1024px) 100vw, 46vw"
+                className="object-cover"
+                style={image.pos ? { objectPosition: image.pos } : undefined}
+              />
+            )}
+          </div>
+        </FadeUp>
       </div>
     </section>
   );

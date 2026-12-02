@@ -64,12 +64,12 @@
     "essentialDesc": "Required for the site to function — remembering your choices and keeping things secure. Always on."
   },
   "founder": {
-    "label": "THE FOUNDER",
-    "headingA": "Engineer by training.",
-    "headingB": "Brand builder by choice.",
-    "p1": "My career began in computer engineering and later expanded into data science, marketing and technology. Working across startups, AI companies and growth teams taught me that most businesses don't have a design problem, they have a clarity problem.",
-    "p2": "That's why I founded noova.",
-    "p3": "Today I bring strategy, identity, websites, marketing and intelligent systems together for ambitious businesses — one connected practice, so nothing is designed in isolation.",
+    "label": "Behind the studio",
+    "headingA": "Founder",
+    "headingB": "& Creative Director",
+    "p1": "noova was founded by Jessica Feto, who leads it as creative director. Her career began in computer engineering and grew into data science, marketing and technology, working across startups, AI companies and growth teams.",
+    "p2": "Along the way she saw that most businesses don't have a design problem, they have a clarity problem. noova is her answer: a studio where creative direction and data work side by side.",
+    "p3": "Today noova brings branding, social media, events, and data & business strategy together, so how a business looks and what it measures are shaped as one.",
     "cta": "The longer version →"
   },
   "cookieBanner": {

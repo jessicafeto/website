@@ -268,7 +268,7 @@ async function buildDocs() {
     bannerImage: await image("/img/solea/solea-final.webp", "The soléa aesthetics wordmark embossed in a stone dish, beside a vial and syringe, from the Soléa identity."),
     bannerText: lt(E.banner.text, S.banner.text),
     bannerCta: linkObj(E.banner.cta, S.banner.cta, "/#contact"),
-    founderImage: await image("/img/founder-studio.webp", "Jessica Feto, founder of noova, reviewing a noova brand book in the studio."),
+    founderImage: await image("/img/founder-portrait.webp", "Jessica Feto, founder and creative director of noova, seated in a cream bouclé armchair against a panelled wall."),
     founderLabel: ls(E.founder.label, S.founder.label),
     founderHeadingA: ls(E.founder.headingA, S.founder.headingA),
     founderHeadingB: ls(E.founder.headingB, S.founder.headingB),

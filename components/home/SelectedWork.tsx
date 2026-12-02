@@ -28,7 +28,7 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
     <section id="work" className="border-t border-rule bg-white">
       <div className="wrap py-[clamp(5rem,12vh,7.5rem)]">
         <FadeUp>
-          <h2 className="flex flex-wrap justify-between gap-x-6 font-serif font-light leading-[0.85] tracking-[-0.045em] text-ink text-[clamp(3.6rem,13vw,12rem)]">
+          <h2 className="flex flex-wrap justify-center gap-x-[0.25em] text-center font-serif font-normal leading-[0.85] tracking-[-0.05em] text-ink text-[clamp(4rem,22vw,20rem)]">
             <span>{first}</span>
             {rest.length > 0 && <span>{rest.join(" ")}</span>}
           </h2>

@@ -41,7 +41,7 @@ export const FALLBACK_PROJECT_TILES = [
   { meta: "metaVs2026", slug: "vs-2026", img: "/img/vs-2026/hero-finale.webp" },
 ] as const;
 
-export const FALLBACK_CLIENTS = ["intellimation.ai", "Soléa Aesthetics", "oxyzn", "seereen"];
+export const FALLBACK_CLIENTS = ["intellimation.ai", "Soléa Aesthetics", "AMË", "oxyzn", "seereen", "355"];
 
 export const FALLBACK_SOCIALS = [
   { label: "Instagram", url: "https://www.instagram.com/noovadata/" },

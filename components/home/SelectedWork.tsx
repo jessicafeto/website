@@ -26,7 +26,7 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
             <div className="mt-[clamp(1.5rem,4vh,2.5rem)] grid gap-4 md:grid-cols-12">
               {introA && <p className="font-sans text-[0.98rem] leading-[1.7] text-grey md:col-span-4">{introA}</p>}
               {introB && (
-                <p className="font-sans text-[0.98rem] leading-[1.7] text-grey md:col-span-4 md:col-start-9">{introB}</p>
+                <p className="font-sans text-[0.98rem] leading-[1.7] text-grey text-balance md:col-span-5 md:col-start-8">{introB}</p>
               )}
             </div>
           </FadeUp>

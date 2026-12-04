@@ -12,7 +12,7 @@ import type { HomeContent } from "@/lib/cms/types";
 
 /**
  * Everything below the hero — read like a printed journal:
- * the clients → what we do → a banner (the studio's statement) → the
+ * the clients → a banner (the studio's statement) → what we do → the
  * portfolio → the founder → the invitation. Content comes from Sanity → Homepage.
  */
 export default function Home({ content }: { content: HomeContent }) {
@@ -20,8 +20,8 @@ export default function Home({ content }: { content: HomeContent }) {
     <MotionConfig reducedMotion="user">
       <main>
         <Clients content={content.clients} />
-        <Belief intro={content.intro} services={content.services} />
         <Banner content={content.banner} />
+        <Belief intro={content.intro} services={content.services} />
         <SelectedWork content={content.work} />
         <Founder content={content.founder} />
         <Invitation content={content.contact} />

@@ -135,7 +135,7 @@ export function fallbackHome(locale: string): HomeContent {
     },
     clients: { label: m.clients.label, names: FALLBACK_CLIENTS },
     banner: {
-      image: { ...local("/img/banner-light-bw.webp", "Window light and shadow falling across a wall beside a travertine block and a glass jar, in black and white, from the Soléa shoot.", 2800, 1272), pos: "50% 50%" },
+      image: { ...local("/img/banner-cherry.webp", "A single oxblood-red cherry on top of a white frosted cake on a stone stand, in black and white.", 2400, 1014), pos: "72% 40%" },
       text: m.banner.text,
       cta: { label: m.banner.cta, href: "/#contact" },
     },

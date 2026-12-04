@@ -9,8 +9,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The cover: white and led by words alone. The headline (the page's one h1)
- * centred across the width, then the two buttons centred beneath it (or, if a
- * supporting sentence is set in Sanity, the sentence left and buttons right).
+ * is left-aligned text in a block centred on the page; below it, the optional
+ * supporting sentence on the left and the two buttons on the right.
  *
  * Motion: the headline rises word by word from behind a mask, then the
  * sentence and buttons fade up. Scrolling
@@ -41,7 +41,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         {eyebrow && <p className="eyebrow mb-6 text-ink">{eyebrow}</p>}
         <motion.h1
           style={reduce ? undefined : { y: headY, opacity: headOpacity }}
-          className="text-balance text-center font-serif font-normal text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(2rem,10.5vw,10.5rem)]"
+          className="mx-auto w-fit text-balance text-left font-serif font-normal text-ink leading-[0.9] tracking-[-0.035em] text-[clamp(2rem,10.5vw,10.5rem)]"
         >
           {phrases.map((phrase, p) => {
             const before = phrases.slice(0, p).flat().length;
@@ -87,11 +87,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
             </motion.p>
           )}
           <motion.div
-            className={
-              lead
-                ? "flex flex-col gap-3 sm:flex-row sm:flex-wrap md:col-span-6 md:col-start-7 md:justify-end"
-                : "flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center md:col-span-12"
-            }
+            className="flex flex-col gap-3 sm:flex-row sm:flex-wrap md:col-span-6 md:col-start-7 md:justify-end"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: afterWords + 0.12 }}

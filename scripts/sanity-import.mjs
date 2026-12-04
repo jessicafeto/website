@@ -264,7 +264,7 @@ async function buildDocs() {
     workCta: linkObj(E.work.cta, S.work.cta, "/work"),
     featuredProjects: LIVE_PROJECTS.map((s) => ref(`project-${s}`)),
     clientsLabel: ls(E.clients.label, S.clients.label),
-    clients: ["intellimation.ai", "Soléa Aesthetics", "oxyzn", "seereen"],
+    clients: ["intellimation.ai", "Soléa Aesthetics", "AMË", "oxyzn", "seereen", "355"],
     bannerImage: await image("/img/banner-light-bw.webp", "Window light and shadow falling across a wall beside a travertine block and a glass jar, in black and white, from the Soléa shoot."),
     bannerText: lt(E.banner.text, S.banner.text),
     bannerCta: linkObj(E.banner.cta, S.banner.cta, "/#contact"),

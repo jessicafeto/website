@@ -955,6 +955,21 @@ i {
    CLIENTS (homepage) — the client names in quiet grey, gliding
    slowly from right to left and fading out at both edges.
    ============================================================ */
+/* Desktop first screen: header + hero + the clients strip fill exactly one
+   screen, so the banner photo starts below the fold. The strip's height is
+   its padding (same clamp as .clients-marquee) + one line of names + border. */
+@media (min-width: 1024px) {
+  .hero-fold {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - (2 * clamp(2.25rem, 5vh, 3.25rem) + 1.05rem + 1px));
+  }
+  .hero-fold > .wrap {
+    width: 100%;
+  }
+}
+
 .clients-marquee {
   position: relative;
   overflow: hidden;

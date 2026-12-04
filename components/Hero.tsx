@@ -36,7 +36,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
   const afterWords = 0.2 + (wordCount - 1) * STEP + DURATION * 0.6;
 
   return (
-    <section ref={ref} className="bg-white" aria-label="noova">
+    <section ref={ref} className="hero-fold bg-white" aria-label="noova">
       <div className="wrap pt-[calc(82px+clamp(3rem,10vh,7rem))] pb-[clamp(4rem,11vh,7.5rem)]">
         {eyebrow && <p className="eyebrow mb-6 text-ink">{eyebrow}</p>}
         <motion.h1

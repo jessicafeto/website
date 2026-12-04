@@ -16,7 +16,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "From £1,800",
+        "price": "",
         "summary": "A clear, confident core for a business finding its feet.",
         "scope": [
           "Brand strategy — mission, values, audience",
@@ -28,7 +28,7 @@
       },
       {
         "name": "Signature",
-        "price": "From £3,200",
+        "price": "",
         "summary": "The full end-to-end brand build — strategy to identity.",
         "builds": "Essential",
         "scope": [
@@ -44,7 +44,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "From £6,000",
+        "price": "",
         "summary": "A landmark brand, crafted without limits.",
         "builds": "Signature",
         "scope": [
@@ -137,7 +137,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "From £1,500",
+        "price": "",
         "summary": "A refined, compact site that reads beautifully.",
         "scope": [
           "Website strategy",
@@ -149,7 +149,7 @@
       },
       {
         "name": "Signature",
-        "price": "From £2,800",
+        "price": "",
         "summary": "The full editorial website, built to perform.",
         "builds": "Essential",
         "scope": [
@@ -165,7 +165,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "From £5,000",
+        "price": "",
         "summary": "A larger, tailored build with room to grow.",
         "builds": "Signature",
         "scope": [
@@ -259,7 +259,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "From £900 / month",
+        "price": "",
         "summary": "A steady, considered presence on one channel.",
         "scope": [
           "Content strategy",
@@ -272,7 +272,7 @@
       },
       {
         "name": "Signature",
-        "price": "From £1,500 / month",
+        "price": "",
         "summary": "The publication, plus campaigns that land.",
         "builds": "Essential",
         "scope": [
@@ -287,7 +287,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "From £2,800 / month",
+        "price": "",
         "summary": "A full growth partnership with systems behind it.",
         "builds": "Signature",
         "scope": [
@@ -417,7 +417,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "From £900",
+        "price": "",
         "summary": "One automation or lead funnel, built end to end.",
         "scope": [
           "A single automation or lead-gen funnel",
@@ -428,7 +428,7 @@
       },
       {
         "name": "Signature",
-        "price": "From £1,800",
+        "price": "",
         "summary": "A connected growth system.",
         "builds": "Essential",
         "scope": [
@@ -442,7 +442,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "From £3,500",
+        "price": "",
         "summary": "Full operations & AI, automated.",
         "builds": "Signature",
         "scope": [

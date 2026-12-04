@@ -55,7 +55,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
               <FadeUp delay={0.3}>
                 <a
                   href="#enquire"
-                  className="eyebrow mt-10 inline-block text-white transition-opacity duration-500 hover:opacity-70"
+                  className="offer-hero-cta mt-10"
                 >
                   {t("startProject")}
                 </a>
@@ -82,7 +82,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
           </div>
         </section>
 
-        {/* Packages — a numbered price index, read top to bottom */}
+        {/* Packages — a numbered index, read top to bottom (no public prices) */}
         <section className="wrap py-[clamp(5rem,12vh,8rem)]">
           <div className="mx-auto max-w-5xl">
             <FadeUp>
@@ -145,9 +145,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                     </div>
 
                     <div className="flex flex-col items-start gap-4 md:items-end md:text-right">
-                      <p className="font-sans text-[1.15rem] tracking-[-0.01em] text-ink">
-                        {tier.price}
-                      </p>
+                      {/* Prices are not shown publicly; scope and cost are agreed in conversation. */}
                       <a
                         href="#enquire"
                         className="eyebrow text-oxblood transition-opacity duration-500 hover:opacity-60"

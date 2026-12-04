@@ -25,13 +25,13 @@ export default function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="fixed inset-x-4 bottom-4 z-[130] mx-auto max-w-[31rem] rounded-xl border border-rule bg-white p-7 shadow-[0_10px_40px_-12px_rgba(30,26,22,0.22)] sm:inset-x-auto sm:left-6"
+          className="fixed inset-x-3 bottom-3 z-[130] mx-auto max-w-[31rem] rounded-xl border border-rule bg-white p-5 shadow-[0_10px_40px_-12px_rgba(30,26,22,0.22)] sm:inset-x-auto sm:bottom-4 sm:left-6 sm:p-7"
         >
-          <h2 className="font-sans font-bold tracking-[-0.01em] text-[1.3rem] leading-tight text-ink">
+          <h2 className="font-sans font-bold tracking-[-0.01em] text-[1.05rem] sm:text-[1.3rem] leading-tight text-ink">
             {t("title")}
           </h2>
 
-          <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-grey">
+          <p className="mt-2 font-sans text-[0.85rem] leading-relaxed text-grey sm:mt-3 sm:text-[0.95rem]">
             {t.rich("body", {
               privacy: (chunks) => (
                 <Link
@@ -52,25 +52,25 @@ export default function CookieBanner() {
             })}
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
             <button
               type="button"
               onClick={acceptAll}
-              className="rounded-full bg-oxblood px-6 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-90"
+              className="rounded-full bg-oxblood px-3 py-3 font-sans sm:px-6 text-[0.72rem] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-90"
             >
               {t("acceptAll")}
             </button>
             <button
               type="button"
               onClick={rejectNonEssential}
-              className="rounded-full border border-ink bg-white px-6 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-ink hover:text-white"
+              className="rounded-full border border-ink bg-white px-3 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-ink hover:text-white sm:px-6"
             >
               {t("reject")}
             </button>
             <button
               type="button"
               onClick={openPreferences}
-              className="rounded-full border border-ink bg-white px-6 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-ink hover:text-white"
+              className="col-span-2 py-1 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink underline underline-offset-4 transition-opacity duration-300 hover:opacity-70 sm:rounded-full sm:border sm:border-ink sm:bg-white sm:px-6 sm:py-3 sm:no-underline sm:hover:bg-ink sm:hover:text-white sm:hover:opacity-100"
             >
               {t("preferences")}
             </button>

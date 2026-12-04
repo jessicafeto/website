@@ -10,7 +10,7 @@ import type { HomeContent } from "@/lib/cms/types";
  * the hero) and the short introduction with a link at the foot; on the right
  * the pillars, two by two. Each card: the number in oxblood, the
  * name, and a softly rounded landscape photo (the descriptions live on /services)
- * (3 : 2). Until a photo is added in Sanity, a quiet placeholder panel.
+ * (3 : 2). Until a photo is added in Sanity, the short description instead.
  * Content: Sanity → Homepage → Introduction & pillars.
  */
 export default function Belief({
@@ -67,10 +67,8 @@ export default function Belief({
                       {item.title}
                     </h3>
 
-                    <div
-                      className="relative mt-5 aspect-[3/2] overflow-hidden rounded-[0.75rem]"
-                    >
-                      {item.image.src ? (
+                    {item.image.src ? (
+                      <div className="relative mt-5 aspect-[3/2] overflow-hidden rounded-[0.75rem]">
                         <Image
                           src={item.image.src}
                           alt={item.image.alt || item.title}
@@ -79,18 +77,16 @@ export default function Belief({
                           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                           style={item.image.pos ? { objectPosition: item.image.pos } : undefined}
                         />
-                      ) : (
-                        /* No photo yet (add one in Sanity): a quiet panel with the number */
-                        <div
-                          aria-hidden
-                          className="absolute inset-0 flex items-end bg-[linear-gradient(160deg,#f4f0e9,#e9e2d6)] p-5 transition-colors duration-500"
-                        >
-                          <span className="font-serif font-light leading-none tracking-[-0.04em] text-[#d3cabb] text-[clamp(3.5rem,5vw,5rem)] transition-colors duration-500 group-hover:text-oxblood/40">
-                            {item.no}
-                          </span>
-                        </div>
-                      )}
-                    </div>
+                      </div>
+                    ) : (
+                      /* No photo yet (add one in Sanity): the one-line description,
+                         so phones don't scroll past empty panels. */
+                      item.description && (
+                        <p className="mt-4 max-w-[34ch] border-t border-rule pt-4 font-sans text-[1rem] leading-[1.7] text-grey">
+                          {item.description}
+                        </p>
+                      )
+                    )}
                   </Link>
                 </li>
               );

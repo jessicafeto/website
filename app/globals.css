@@ -88,6 +88,29 @@ a {
   color: rgba(26, 25, 23, 0.95);
 }
 
+/* Offer page hero button. Unlayered so it beats the `a { color: inherit }`
+   rule above, which otherwise turned this link dark on the dark hero photo. */
+.offer-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 0.4s, color 0.4s;
+}
+.offer-hero-cta:hover {
+  background-color: #fff;
+  color: #1a1917;
+}
+
 img {
   display: block;
   max-width: 100%;

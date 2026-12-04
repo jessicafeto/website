@@ -53,7 +53,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "Nga €400",
+        "price": "",
         "summary": "Një bazë e qartë dhe e sigurt për një biznes që po gjen veten.",
         "scope": [
           "Brand Strategy",
@@ -65,7 +65,7 @@
       },
       {
         "name": "Signature",
-        "price": "Nga €900",
+        "price": "",
         "summary": "Një markë e ndërtuar nga strategjia te identiteti.",
         "builds": "Essential",
         "scope": [
@@ -81,7 +81,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "Nga €1400",
+        "price": "",
         "summary": "Një identitet i veçantë, i krijuar pa kufij.",
         "builds": "Signature",
         "scope": [
@@ -174,7 +174,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "Nga €500",
+        "price": "",
         "summary": "Një uebsajt i rafinuar, i ndërtuar për qartësi dhe performancë.",
         "scope": [
           "Website Strategy",
@@ -186,7 +186,7 @@
       },
       {
         "name": "Signature",
-        "price": "Nga €1,100",
+        "price": "",
         "summary": "Uebsajti i plotë editorial, i ndërtuar për të performuar.",
         "builds": "Essential",
         "scope": [
@@ -202,7 +202,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "Nga €2,000",
+        "price": "",
         "summary": "Një zgjidhje e personalizuar, e ndërtuar sipas objektivave të biznesit tuaj.",
         "builds": "Signature",
         "scope": [
@@ -332,7 +332,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "Nga €300 / muaj",
+        "price": "",
         "summary": "Një prani e qëndrueshme e e menduar në një kanal.",
         "scope": [
           "Content Strategy",
@@ -345,7 +345,7 @@
       },
       {
         "name": "Signature",
-        "price": "Nga €600 / muaj",
+        "price": "",
         "summary": "Content, plus Paid Ads që sjellin rezultate",
         "builds": "Essential",
         "scope": [
@@ -361,7 +361,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "Nga €1,200 / muaj",
+        "price": "",
         "summary": "Partneritet afatgjatë për rritje të qëndrueshme.",
         "builds": "Signature",
         "scope": [
@@ -456,7 +456,7 @@
     "tiers": [
       {
         "name": "Essential",
-        "price": "Nga €400",
+        "price": "",
         "summary": "Një sistem automatizimi, i ndërtuar për ju.",
         "scope": [
           "Lead Generation Funnel or Automation",
@@ -467,7 +467,7 @@
       },
       {
         "name": "Signature",
-        "price": "Nga €800",
+        "price": "",
         "summary": "Një sistem inteligjent për rritjen e biznesit.",
         "builds": "Essential",
         "scope": [
@@ -481,7 +481,7 @@
       },
       {
         "name": "Bespoke",
-        "price": "Nga €1,600",
+        "price": "",
         "summary": "AI & Automation për veprimtari inteligjente.",
         "builds": "Signature",
         "scope": [

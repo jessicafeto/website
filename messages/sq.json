@@ -29,7 +29,7 @@
   },
   "nav": {
     "aboutStudio": "Studio",
-    "portfolio": "Puna",
+    "portfolio": "Portofoli",
     "services": "Praktika",
     "contact": "Kontakt",
     "events": "Evente"
@@ -81,18 +81,18 @@
   },
   "work": {
     "label": "Portofoli",
-    "viewAll": "Shiko të gjitha projektet →",
-    "meta01": "Teknologji · Branding, Marketing & Events",
-    "meta02": "Estetikë · Branding, Creative & Marketing",
-    "meta03": "Hoteleri & Turizem · Branding, Website & Marketing",
-    "meta04": "Modë · Branding, Website & Creative",
-    "meta05": "Hoteleri & Turizem · Branding",
-    "meta06": "Komunitet · Branding, Creative",
-    "metaSolea": "Estetikë · Branding, Kreativ & Social",
-    "metaVs2026": "Inteligjencë Marketingu · Analizë të Dhënash, Social & Kërkimesh",
+    "viewAll": "Shikoni portofolin →",
+    "meta01": "Branding, Marketing & Events",
+    "meta02": "Branding, Creative & Marketing",
+    "meta03": "Branding, Website & Marketing",
+    "meta04": "Branding, Website & Creative",
+    "meta05": "Branding",
+    "meta06": "Branding, Creative",
+    "metaSolea": "Branding, Kreativ & Social",
+    "metaVs2026": "Analizë të Dhënash, Social & Kërkimesh",
     "introA": "Identitete markash, drejtim kreativ dhe kërkime, për klientë dhe me nismën tonë.",
     "introB": "Çdo projekt shënohet për atë që është: punë për klient, koncept ose kërkim i pavarur.",
-    "cta": "Shiko të gjithë punën"
+    "cta": "Shikoni portofolin"
   },
   "studio": {
     "p1": "Një markë nuk fillon me një logo apo një ngjyrë. Ajo fillon me të kuptuarit e biznesit. Para se një biznes të shprehet, duhet të kuptojë se kush është, çfarë i duhet klientit dhe pse ka vlerë.",
@@ -136,13 +136,13 @@
     "scroll": "",
     "intro": "Drejtim kreativ, i mbështetur nga të dhënat.",
     "ctaCall": "Rezervoni një bisedë njohjeje",
-    "ctaWork": "Shikoni punën tonë",
+    "ctaWork": "Shikoni portofolin",
     "lead": ""
   },
   "footer": {
     "contact": "Kontakt",
     "cookieSettings": "Cilësimet e Cookies",
-    "portfolio": "Puna",
+    "portfolio": "Portofoli",
     "privacy": "Politika e Privatësisë",
     "londonHeading": "Londër",
     "tiranaHeading": "Tiranë",
@@ -189,7 +189,7 @@
     "enquireIntro": "Na tregoni për biznesin tuaj dhe objektivat që dëshironi të arrini. Çdo kërkesë trajtohet personalisht dhe merr përgjigje brenda dy ditëve pune.",
     "howItUnfolds": "Si funksionon",
     "packagesIntro": "Tre mënyra për të nisur. Çdo bashkëpunim është i personalizuar. Këto janë pika nisjeje, ndërsa shtrirja e projektit përcaktohet së bashku gjatë bisedës. ",
-    "viewProjects": "Shfletoni punën →"
+    "viewProjects": "Shfletoni portofolin →"
   },
   "services": {
     "label": "ÇFARË NDËRTOJMË",
@@ -269,11 +269,11 @@
     ]
   },
   "workIndex": {
-    "eyebrow": "Punë",
-    "title": "Punë",
+    "eyebrow": "Portofoli",
+    "title": "Portofoli",
     "introA": "Identitete markash, drejtim kreativ dhe kërkime, për klientë dhe me nismën tonë.",
     "introB": "Çdo projekt shënohet për atë që është: punë për klient, koncept ose kërkim i pavarur.",
-    "metaTitle": "Punë — Identitet Marke, Drejtim Kreativ & Kërkime",
+    "metaTitle": "Portofoli — Identitet Marke, Drejtim Kreativ & Kërkime",
     "metaDesc": "Projekte të zgjedhura nga noova: identitet marke dhe drejtim kreativ për klientë, krahas koncepteve dhe kërkimeve të pavarura, secili i shënuar qartë.",
     "kindClient": "Projekt për klient",
     "kindConcept": "Koncept",

@@ -141,7 +141,7 @@ export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   };
 }
 
-async function getContact(locale: string): Promise<ContactContent> {
+export async function getContact(locale: string): Promise<ContactContent> {
   const c = await getRawContact();
   const f = fb.fallbackContact(locale);
   if (!c) return f;

@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
         destination: `${process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "https://noova-studio.sanity.studio"}/:path*`,
         permanent: false,
       },
+      // "Portfolio" is the label; the page itself stays at /work.
+      { source: "/portfolio", destination: "/work", permanent: true },
+      { source: "/sq/portfolio", destination: "/sq/work", permanent: true },
       { source: "/audit", destination: "/brand-growth-audit", permanent: true },
       { source: "/sq/audit", destination: "/brand-growth-audit", permanent: true },
       // The audit is English-only for now (see middleware.ts).

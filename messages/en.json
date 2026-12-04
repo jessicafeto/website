@@ -29,7 +29,7 @@
   },
   "nav": {
     "aboutStudio": "Studio",
-    "portfolio": "Work",
+    "portfolio": "Portfolio",
     "services": "Practice",
     "contact": "Contact",
     "events": "Events"
@@ -81,18 +81,18 @@
   },
   "work": {
     "label": "Portfolio",
-    "viewAll": "View all work →",
-    "meta01": "Technology · Branding, Marketing & Events",
-    "meta02": "Beauty · Branding, Creative & Marketing",
-    "meta03": "Hospitality · Branding, Website & Marketing",
-    "meta04": "Fashion · Branding, Website & Creative",
-    "meta05": "Hospitality · Branding",
-    "meta06": "Community · Branding, Creative",
-    "metaSolea": "Aesthetics · Branding, Creative & Social",
-    "metaVs2026": "Marketing Intelligence · Data, Social & Search Analysis",
+    "viewAll": "View the portfolio →",
+    "meta01": "Branding, Marketing & Events",
+    "meta02": "Branding, Creative & Marketing",
+    "meta03": "Branding, Website & Marketing",
+    "meta04": "Branding, Website & Creative",
+    "meta05": "Branding",
+    "meta06": "Branding, Creative",
+    "metaSolea": "Branding, Creative & Social",
+    "metaVs2026": "Data, Social & Search Analysis",
     "introA": "Brand identities, creative direction and research, for clients and on our own initiative.",
     "introB": "Every project is labelled for what it is: client work, a concept, or independent research.",
-    "cta": "View all work"
+    "cta": "View the portfolio"
   },
   "studio": {
     "p1": "The most important part of a brand is the part no one sees first — the thinking beneath it. Before a business can be expressed, it has to be understood. So we start at the core: what a business is, what it believes, and why it matters. Everything visible grows from there.",
@@ -136,13 +136,13 @@
     "scroll": "Scroll",
     "intro": "Creative direction, backed by data.",
     "ctaCall": "Book a discovery call",
-    "ctaWork": "See our work",
+    "ctaWork": "See our portfolio",
     "lead": ""
   },
   "footer": {
     "contact": "Contact",
     "cookieSettings": "Cookie Settings",
-    "portfolio": "Work",
+    "portfolio": "Portfolio",
     "privacy": "Privacy Policy",
     "londonHeading": "London",
     "tiranaHeading": "Tirana",
@@ -189,7 +189,7 @@
     "enquireIntro": "Tell us a little about your business and where you'd like to begin. We reply to every enquiry personally, within two working days.",
     "howItUnfolds": "How it unfolds",
     "packagesIntro": "Three ways to begin. Every engagement is tailored — these are starting points, and the right scope is agreed in conversation.",
-    "viewProjects": "Browse the work →"
+    "viewProjects": "Browse the portfolio →"
   },
   "services": {
     "label": "WHAT WE BUILD",
@@ -269,11 +269,11 @@
     ]
   },
   "workIndex": {
-    "eyebrow": "Work",
-    "title": "Work",
+    "eyebrow": "Portfolio",
+    "title": "Portfolio",
     "introA": "Brand identities, creative direction and research, for clients and on our own initiative.",
     "introB": "Every project is labelled for what it is: client work, a concept, or independent research.",
-    "metaTitle": "Work — Brand Identity, Creative Direction & Research",
+    "metaTitle": "Portfolio — Brand Identity, Creative Direction & Research",
     "metaDesc": "Selected projects by noova: brand identity and creative direction for clients, alongside concepts and independent research, each clearly labelled.",
     "kindClient": "Client project",
     "kindConcept": "Concept",

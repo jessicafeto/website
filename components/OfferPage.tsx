@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
-import EnquiryForm from "@/components/EnquiryForm";
+import Invitation from "@/components/home/Invitation";
+import { getContact } from "@/lib/cms";
 import { FadeUp } from "@/components/home/Motion";
 import type { Offer } from "@/lib/cms/types";
 
@@ -14,6 +15,7 @@ import type { Offer } from "@/lib/cms/types";
  */
 export default async function OfferPage({ offer, others }: { offer: Offer; others: Offer[] }) {
   const t = await getTranslations("offer");
+  const contact = await getContact(await getLocale());
 
   return (
     <>
@@ -170,7 +172,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                 {offer.includes.map((group, i) => (
                   <FadeUp key={group.label} delay={i * 0.06}>
                     <div className="border-t border-rule pt-6">
-                      <h2 className="font-sans font-bold tracking-[-0.01em] text-[1.2rem] text-oxblood">
+                      <h2 className="font-serif font-light tracking-[-0.02em] text-[clamp(1.4rem,2vw,1.7rem)] text-ink">
                         {group.label}
                       </h2>
                       <ul className="mt-5 grid gap-x-16 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -198,7 +200,8 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
               <p className="eyebrow text-grey">{t("glimpseLabel")}</p>
               <Link
                 href="/work"
-                className="eyebrow inline-block border border-ink px-8 py-4 text-ink transition-colors duration-500 hover:bg-ink hover:text-white"
+                className="hero-btn hero-btn--pill hero-btn--outline whitespace-nowrap"
+                style={{ display: "inline-block" }}
               >
                 {t("viewProjects")}
               </Link>
@@ -211,7 +214,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
           <div className="wrap">
             <div className="mx-auto max-w-6xl">
               <FadeUp>
-                <h2 className="max-w-[16ch] font-sans font-bold tracking-[-0.01em] text-ink text-[clamp(1.7rem,3.4vw,2.8rem)] leading-[1.15]">
+                <h2 className="max-w-[16ch] font-serif font-light tracking-[-0.03em] text-ink text-[clamp(2.2rem,4vw,3.4rem)] leading-[1]">
                   {t("faqHeading")}
                 </h2>
               </FadeUp>
@@ -233,50 +236,8 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
           </div>
         </section>
 
-        {/* Enquiry — same wax-seal frame as the home contact */}
-        <section
-          id="enquire"
-          className="scroll-mt-24 border-t border-rule py-[clamp(6rem,10vh,8rem)]"
-        >
-          <div className="mx-auto max-w-[1400px] px-8">
-            <div className="border-2 border-oxblood p-[6px]">
-              <div className="relative border border-oxblood/70 bg-white px-10 py-12 md:px-20 md:py-14">
-                <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-                  <FadeUp>
-                    <Image
-                      src="/brand/wax-seal.png"
-                      alt="noova wax seal"
-                      width={100}
-                      height={100}
-                      priority
-                    />
-                  </FadeUp>
-                </div>
-
-                <div className="mx-auto flex max-w-[650px] flex-col items-center text-center">
-                  <FadeUp delay={0.1}>
-                    <h2 className="font-serif text-ink text-[clamp(2.1rem,3.6vw,3rem)] leading-[1.05]">
-                      {t("enquireHeading", { name: offer.name })}
-                    </h2>
-                  </FadeUp>
-                  <FadeUp delay={0.18}>
-                    <p className="mt-4 max-w-[42ch] font-sans text-[1.05rem] leading-relaxed text-grey">
-                      {t("enquireIntro")}
-                    </p>
-                  </FadeUp>
-                  <FadeUp delay={0.25} className="mt-8 w-full">
-                    <EnquiryForm engagement={offer.name} />
-                  </FadeUp>
-                  <FadeUp delay={0.35}>
-                    <div className="mt-10 w-full border-t border-oxblood/20 pt-6 text-center">
-                      <p className="eyebrow text-grey">{t("location")}</p>
-                    </div>
-                  </FadeUp>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Enquiry — the same contact section and form as the homepage */}
+        <Invitation content={contact} id="enquire" engagement={offer.name} />
 
         {/* The other engagements */}
         <section className="border-t border-rule py-[clamp(3.5rem,8vh,5rem)]">
@@ -291,7 +252,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
                   href={`/${o.slug}`}
                   className="group flex items-center justify-between border border-rule px-8 py-7 transition-colors duration-500 hover:bg-paper"
                 >
-                  <span className="font-sans font-bold tracking-[-0.01em] text-[1.15rem] text-ink">
+                  <span className="font-serif font-light tracking-[-0.02em] text-[1.35rem] text-ink">
                     {o.name}
                   </span>
                   <span className="eyebrow text-oxblood opacity-0 transition-opacity duration-500 group-hover:opacity-100">

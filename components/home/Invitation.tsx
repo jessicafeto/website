@@ -43,9 +43,20 @@ const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkolzzyy";
  * heading, the introduction, the email address and the location; on the
  * right a compact form (name and email side by side, then company and the
  * project) in softly rounded fields, sent with an oxblood pill button.
- * Copy: Sanity → Contact; field labels: messages/*.json.
+ * Also closes every service page (with `engagement` set), so the form is the
+ * same everywhere. Copy: Sanity → Contact; field labels: messages/*.json.
  */
-export default function Invitation({ content }: { content: ContactContent }) {
+export default function Invitation({
+  content,
+  id = "contact",
+  engagement,
+}: {
+  content: ContactContent;
+  /** Anchor for the section; service pages use "enquire". */
+  id?: string;
+  /** On a service page, which service the enquiry is about (sent with the form). */
+  engagement?: string;
+}) {
   const t = useTranslations("contact");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
@@ -71,7 +82,7 @@ export default function Invitation({ content }: { content: ContactContent }) {
   }
 
   return (
-    <section id="contact" className="border-t border-rule bg-white">
+    <section id={id} className="scroll-mt-24 border-t border-rule bg-white">
       <div className="wrap grid gap-12 py-[clamp(4.5rem,11vh,7rem)] lg:grid-cols-12 lg:gap-10">
         {/* Left: the invitation */}
         <div className="flex flex-col lg:col-span-5">
@@ -107,6 +118,12 @@ export default function Invitation({ content }: { content: ContactContent }) {
             </div>
           ) : (
             <form action={FORMSPREE_ENDPOINT} method="POST" onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+              {engagement && (
+                <>
+                  <input type="hidden" name="engagement" value={engagement} />
+                  <input type="hidden" name="_subject" value={`New ${engagement} enquiry — noova`} />
+                </>
+              )}
               <Field label={t("fieldName")} name="name" required />
               <Field label={t("fieldEmail")} name="email" type="email" required />
               <Field label={t("fieldCompany")} name="company" className="sm:col-span-2" />

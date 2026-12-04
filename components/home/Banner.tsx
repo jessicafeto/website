@@ -5,7 +5,7 @@ import type { HomeContent } from "@/lib/cms/types";
 
 /**
  * A full-width photograph from our own work with a short statement over it,
- * centred in white capitals. Sits under the clients strip.
+ * centred in white capitals. Sits between "What we do" and the portfolio.
  * Sized like bloomthesoul.com's banner: full width, 663 px tall (taller only
  * if the text needs it), 100 px above and below the text, the photo cropped
  * from its focal point. Best image: landscape about 2.2 : 1, e.g. 3000 × 1400.

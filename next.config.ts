@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         destination: `${process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "https://noova-studio.sanity.studio"}/:path*`,
         permanent: false,
       },
+      // Services noova no longer offers (RETIRED_SERVICES in lib/cms).
+      { source: "/websites", destination: "/services", permanent: true },
+      { source: "/automation", destination: "/services", permanent: true },
+      { source: "/sq/websites", destination: "/sq/services", permanent: true },
+      { source: "/sq/automation", destination: "/sq/services", permanent: true },
       // "Portfolio" is the label; the page itself stays at /work.
       { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/sq/portfolio", destination: "/sq/work", permanent: true },

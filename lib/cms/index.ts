@@ -200,6 +200,10 @@ export async function getService(locale: string, slug: string) {
   return { offer, others: all.filter((o) => o.slug !== slug) };
 }
 
+/** Services noova no longer offers. Their pages redirect to /services (see
+ * next.config.ts) and are left out of the sitemap; the Sanity documents stay. */
+export const RETIRED_SERVICES = ["websites", "automation"];
+
 export async function getServiceSlugs(): Promise<string[]> {
   const raw = await getRawServices();
   return raw?.length ? raw.map((s) => clean(s.slug.current)) : fb.fallbackServices("en").map((o) => o.slug);

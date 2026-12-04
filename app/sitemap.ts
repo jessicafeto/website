@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getPostParams, getProjectSlugs, getServiceSlugs } from "@/lib/cms";
+import { RETIRED_SERVICES, getPostParams, getProjectSlugs, getServiceSlugs } from "@/lib/cms";
 
 const BASE_URL = "https://noovadata.com";
 
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, projects, posts] = await Promise.all([getServiceSlugs(), getProjectSlugs(), getPostParams()]);
   const PATHS = [
     ...FIXED_PATHS,
-    ...services.map((s) => `/${s}`),
+    ...services.filter((s) => !RETIRED_SERVICES.includes(s)).map((s) => `/${s}`),
     ...projects.map((slug) => `/work/${slug}`),
   ];
   // Articles are written in one language each.

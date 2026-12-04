@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
 import Invitation from "@/components/home/Invitation";
-import { getContact } from "@/lib/cms";
+import { getContact, getHomepage } from "@/lib/cms";
 import { FadeUp } from "@/components/home/Motion";
 import type { Offer } from "@/lib/cms/types";
 
@@ -13,9 +13,13 @@ import type { Offer } from "@/lib/cms/types";
  * both locales. Content comes from Sanity → Services (incl. pricing); UI
  * strings come from the `offer` message namespace.
  */
-export default async function OfferPage({ offer, others }: { offer: Offer; others: Offer[] }) {
+export default async function OfferPage({ offer }: { offer: Offer }) {
   const t = await getTranslations("offer");
-  const contact = await getContact(await getLocale());
+  const locale = await getLocale();
+  const [contact, home] = await Promise.all([getContact(locale), getHomepage(locale)]);
+  // The other services, exactly as the homepage lists them (Branding, Events,
+  // Social media, Data & business strategy), minus the page we're on.
+  const others = home.services.filter((s) => s.href !== `/${offer.slug}`);
 
   return (
     <>
@@ -239,7 +243,7 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
         {/* Enquiry — the same contact section and form as the homepage */}
         <Invitation content={contact} id="enquire" engagement={offer.name} />
 
-        {/* The other engagements */}
+        {/* The other services, as on the homepage */}
         <section className="border-t border-rule py-[clamp(3.5rem,8vh,5rem)]">
           <div className="wrap">
             <p className="eyebrow mb-8 text-center text-grey">
@@ -248,12 +252,12 @@ export default async function OfferPage({ offer, others }: { offer: Offer; other
             <div className="mx-auto grid max-w-3xl gap-px sm:grid-cols-2">
               {others.map((o) => (
                 <Link
-                  key={o.slug}
-                  href={`/${o.slug}`}
+                  key={o.href}
+                  href={o.href}
                   className="group flex items-center justify-between border border-rule px-8 py-7 transition-colors duration-500 hover:bg-paper"
                 >
                   <span className="font-serif font-light tracking-[-0.02em] text-[1.35rem] text-ink">
-                    {o.name}
+                    {o.title}
                   </span>
                   <span className="eyebrow text-oxblood opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                     &rarr;

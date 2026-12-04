@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PortfolioCard from "@/components/PortfolioCard";
+import RevealText from "@/components/RevealText";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
 import { FadeUp } from "@/components/home/Motion";
@@ -49,7 +50,7 @@ export default async function WorkPage({ params }: Props) {
             <p className="eyebrow text-oxblood">{t("eyebrow")}</p>
           </FadeUp>
           <h1 className="mt-6 font-serif text-ink leading-[0.9] tracking-[-0.02em] text-[clamp(4.5rem,17vw,14rem)]">
-            {t("title")}
+            <RevealText text={t("title")} />
           </h1>
           <div className="mt-[clamp(2rem,5vh,3.5rem)] grid gap-6 border-t border-rule pt-6 md:grid-cols-12">
             <p className="font-sans text-[1rem] leading-[1.75] text-ink md:col-span-5">{t("introA")}</p>

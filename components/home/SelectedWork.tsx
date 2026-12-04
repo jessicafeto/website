@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { FadeUp } from "./Motion";
 import PortfolioCard from "@/components/PortfolioCard";
+import RevealText from "@/components/RevealText";
 import type { HomeContent } from "@/lib/cms/types";
 
 /**
@@ -19,12 +20,10 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
   return (
     <section id="work" className="border-t border-rule bg-white">
       <div className="wrap py-[clamp(5rem,12vh,7.5rem)]">
-        <FadeUp>
-          <h2 className="flex flex-wrap justify-center gap-x-[0.25em] text-center font-serif font-normal leading-[0.85] tracking-[-0.05em] text-ink text-[clamp(4rem,22vw,20rem)]">
-            <span>{first}</span>
-            {rest.length > 0 && <span>{rest.join(" ")}</span>}
-          </h2>
-        </FadeUp>
+        <h2 className="flex flex-wrap justify-center gap-x-[0.25em] text-center font-serif font-normal leading-[0.85] tracking-[-0.05em] text-ink text-[clamp(4rem,22vw,20rem)]">
+          <RevealText text={first} />
+          {rest.length > 0 && <RevealText text={rest.join(" ")} delay={first.length * 0.055} />}
+        </h2>
 
         {(introA || introB) && (
           <FadeUp delay={0.1}>

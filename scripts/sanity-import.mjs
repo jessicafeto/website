@@ -268,7 +268,7 @@ async function buildDocs() {
     bannerImage: await image("/img/banner-cherry.webp", "A single oxblood-red cherry on top of a white frosted cake on a stone stand, in black and white."),
     bannerText: lt(E.banner.text, S.banner.text),
     bannerCta: linkObj(E.banner.cta, S.banner.cta, "/#contact"),
-    founderImage: await image("/img/founder-portrait.webp", "Jessica Feto, founder and creative director of noova, seated in a cream bouclé armchair against a panelled wall."),
+    founderImage: await image("/img/founder-portrait-bw.webp", "Jessica Feto, founder and creative director of noova, in a black suit, photographed in black and white."),
     founderLabel: ls(E.founder.label, S.founder.label),
     founderHeadingA: ls(E.founder.headingA, S.founder.headingA),
     founderHeadingB: ls(E.founder.headingB, S.founder.headingB),

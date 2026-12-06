@@ -8,7 +8,8 @@ import type { HomeContent } from "@/lib/cms/types";
  * The founder. On the left the label, the title set large and light over two
  * staggered lines ("Founder" / "& Creative Director", the second stepped in),
  * then the story at the foot; on the right a large,
- * softly rounded portrait (4 : 5).
+ * softly rounded portrait (4 : 5), shown in black and white until hovered,
+ * when its original colours fade in. Upload the colour photo.
  * Content: Sanity → Homepage → Founder.
  */
 export default function Founder({ content }: { content: HomeContent["founder"] }) {
@@ -41,14 +42,15 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
 
         {/* Right: the portrait */}
         <FadeUp delay={0.1} className="lg:col-span-6 lg:col-start-7">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-[#efe9df]">
+          {/* Shown in black and white; the original colours fade in on hover */}
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-[#efe9df]">
             {image.src && (
               <Image
                 src={image.src}
                 alt={image.alt ?? ""}
                 fill
                 sizes="(max-width:1024px) 100vw, 46vw"
-                className="object-cover"
+                className="object-cover grayscale transition-[filter] duration-700 ease-out group-hover:grayscale-0"
                 style={image.pos ? { objectPosition: image.pos } : undefined}
               />
             )}

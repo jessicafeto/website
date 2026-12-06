@@ -140,7 +140,7 @@ export function fallbackHome(locale: string): HomeContent {
       cta: { label: m.banner.cta, href: "/#contact" },
     },
     founder: {
-      image: { ...local("/img/founder-portrait-bw.webp", "Jessica Feto, founder and creative director of noova, seated in a black suit, photographed in black and white.", 1206, 1506), pos: "50% 30%" },
+      image: { ...local("/img/founder-portrait-2026.webp", "Jessica Feto, founder and creative director of noova, seated in a black suit against a warm grey backdrop.", 1206, 1506), pos: "50% 30%" },
       label: m.founder.label,
       headingA: m.founder.headingA,
       headingB: m.founder.headingB,

@@ -8,7 +8,7 @@ import type { HomeContent } from "@/lib/cms/types";
 /**
  * What we do. On the left the label, the heading (light, mixed case, like
  * the hero) and the short introduction with a link at the foot; on the right
- * the pillars, two by two. Each card: the number in oxblood, the
+ * the services, three across and two down on desktop. Each card: the number in oxblood, the
  * name, and a softly rounded landscape photo (the descriptions live on /services)
  * (3 : 2). Until a photo is added in Sanity, a quiet placeholder panel.
  * Content: Sanity → Homepage → Introduction & pillars.
@@ -49,7 +49,7 @@ export default function Belief({
 
         {/* Right: the pillars */}
         <FadeUp delay={0.3} className="lg:col-span-8">
-          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-14">
+          <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
             {services.map((item, i) => {
               return (
                 <li key={item.href + i}>
@@ -63,19 +63,19 @@ export default function Belief({
                         ↗
                       </span>
                     </div>
-                    <h3 className="mt-3 font-serif font-light leading-[1.05] tracking-[-0.02em] text-ink text-[clamp(1.5rem,1.9vw,1.85rem)] transition-colors duration-300 group-hover:text-oxblood">
+                    <h3 className="mb-5 mt-3 font-serif font-light leading-[1.05] tracking-[-0.02em] text-ink text-[clamp(1.5rem,1.9vw,1.85rem)] transition-colors duration-300 group-hover:text-oxblood">
                       {item.title}
                     </h3>
 
                     <div
-                      className="relative mt-5 aspect-[3/2] overflow-hidden rounded-[0.75rem]"
+                      className="relative mt-auto aspect-[3/2] w-full overflow-hidden rounded-[0.75rem]"
                     >
                       {item.image.src ? (
                         <Image
                           src={item.image.src}
                           alt={item.image.alt || item.title}
                           fill
-                          sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                           style={item.image.pos ? { objectPosition: item.image.pos } : undefined}
                         />

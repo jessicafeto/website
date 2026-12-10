@@ -40,7 +40,7 @@ const PEOPLE: Person[] = [
     ],
     focus: ["Brand strategy & identity", "Creative direction", "Websites & digital", "Data & insight"],
     photo: {
-      src: "/img/founder-portrait-2026.webp",
+      src: "/img/team-jessica.webp",
       alt: "Jessica Feto, founder and creative director of noova, seated in a black suit against a warm grey backdrop.",
       pos: "50% 30%",
     },

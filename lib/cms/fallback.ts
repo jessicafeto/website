@@ -28,9 +28,11 @@ const local = (src: string, alt = "", w = 1600, h = 1200) => ({ src, w, h, alt }
 /** The four pillars under the homepage banner. Mirrors Sanity → Homepage → Pillars. */
 export const FALLBACK_PILLARS = [
   { key: "p1", href: "/branding" },
-  { key: "p3", href: "/events" },
-  { key: "p2", href: "/marketing" },
-  { key: "p4", href: "/brand-growth-audit" },
+  { key: "p2", href: "/services#websites" },
+  { key: "p3", href: "/services#social-media-content" },
+  { key: "p4", href: "/services#marketing-strategy" },
+  { key: "p5", href: "/services#data-analytics" },
+  { key: "p6", href: "/events" },
 ] as const;
 
 /** Homepage project tiles — previously hard-coded in components/home/SelectedWork.tsx. */
@@ -118,6 +120,8 @@ export function fallbackHome(locale: string): HomeContent {
       no: String(i + 1).padStart(2, "0"),
       title: m.welcome[`${p.key}Title`],
       description: m.welcome[`${p.key}Desc`],
+      deliverables: (m.welcome[`${p.key}Items`] as unknown as string[]) ?? [],
+      measure: m.welcome[`${p.key}Measure`] ?? "",
       // No photo yet: the card shows a placeholder until one is added in Sanity.
       image: { src: "", w: 800, h: 1000 },
       href: p.href,

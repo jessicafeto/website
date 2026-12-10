@@ -53,7 +53,17 @@ export type ContactContent = {
   email: string;
 };
 
-export type ServiceCard = { no: string; title: string; description: string; image: Img; href: string };
+export type ServiceCard = {
+  no: string;
+  title: string;
+  description: string;
+  /** What's included: plain keywords, shown on the Services page. */
+  deliverables: string[];
+  /** How the work is measured: one short line. */
+  measure: string;
+  image: Img;
+  href: string;
+};
 export type ProjectTile = { no: string; name: string; meta: string; slug: string; image: Img };
 
 export type HomeContent = {

@@ -15,17 +15,68 @@
   },
   "welcome": {
     "label": "ÇFARË BËJMË",
-    "heading": "Katër shtylla. Një studio.",
-    "intro": "Dy anë të së njëjtës punë. Brandi, rrjetet sociale dhe eventet formësojnë si duket dhe si shfaqet një biznes. Të dhënat dhe strategjia e biznesit masin çfarë funksionon, që vendimi i radhës të jetë më i qartë.",
+    "heading": "Gjashtë shërbime. Një studio.",
+    "intro": "Brandi, faqet e internetit, rrjetet sociale, marketingu dhe eventet formësojnë si duket dhe si shfaqet një biznes. Të dhënat dhe analitika i përshkojnë të gjitha, që të shihni çfarë funksionon.",
+    "cta": "Shiko shërbimet tona",
     "p1Title": "Branding",
-    "p1Desc": "Identitet, drejtim artistik dhe materiale që i japin biznesit një fytyrë të qartë dhe të sigurt.",
-    "p2Title": "Rrjetet sociale",
-    "p2Desc": "Menaxhim i rrjeteve sociale: përmbajtje, kalendarë dhe fushata që e mbajnë brandin të dukshëm dhe të qëndrueshëm.",
-    "p3Title": "Evente",
-    "p3Desc": "Darka ekzekutive, samite dhe lançime: ftesa, menaxhim i të ftuarve, materiale dhe ndjekje pas eventit.",
-    "p4Title": "Të dhëna & strategji biznesi",
-    "p4Desc": "Analitikë, CRM dhe auditime që i kthejnë numrat në vendime: çfarë funksionon, çfarë jo dhe çfarë të bëhet më pas.",
-    "cta": "Shiko shërbimet tona"
+    "p1Desc": "Gjithçka që e bën një biznes të njohshëm.",
+    "p1Items": [
+      "Strategji & pozicionim i brandit",
+      "Emërtim",
+      "Mesazhe & ton komunikimi",
+      "Logo & identitet vizual",
+      "Udhëzues brandi",
+      "Paketim & printim"
+    ],
+    "p1Measure": "Perceptimi i brandit dhe cilësia e kërkesave, para dhe pas.",
+    "p2Title": "Faqe interneti",
+    "p2Desc": "Faqe që duken mirë dhe tregojnë çfarë funksionon.",
+    "p2Items": [
+      "Dizajn & zhvillim faqesh",
+      "Faqe uljeje (landing pages)",
+      "Menaxhim përmbajtjeje",
+      "Bazat e SEO-së",
+      "Konfigurim analitike & gjurmimi"
+    ],
+    "p2Measure": "Vizita, kërkesa dhe rezervime, të gjurmuara që nga nisja.",
+    "p3Title": "Rrjete sociale & përmbajtje",
+    "p3Desc": "Strategji dhe përmbajtje që e mbajnë brandin të dukshëm dhe të qëndrueshëm.",
+    "p3Items": [
+      "Strategji për rrjetet sociale",
+      "Drejtim kreativ",
+      "Krijim përmbajtjeje",
+      "Koncepte fushatash",
+      "Raport mujor performance"
+    ],
+    "p3Measure": "Shtrirja dhe kërkesat, të rishikuara çdo muaj.",
+    "p4Title": "Strategji marketingu",
+    "p4Desc": "Një plan i qartë për të fituar dhe mbajtur klientë.",
+    "p4Items": [
+      "Plane marketingu",
+      "Fushata",
+      "Rrugëtimi i klientit",
+      "Tërheqje klientësh"
+    ],
+    "p4Measure": "Nga vjen çdo klient i ri dhe sa kushton.",
+    "p5Title": "Të dhëna & analitikë",
+    "p5Desc": "Numrat, të kthyer në vendime.",
+    "p5Items": [
+      "Konfigurim gjurmimi",
+      "Dashboard-e",
+      "Raportim",
+      "Njohuri për klientët",
+      "CRM & automatizim"
+    ],
+    "p5Measure": "Çdo raport mbyllet me hapin e radhës.",
+    "p6Title": "Evente",
+    "p6Desc": "Lançime dhe përvoja brandi, të planifikuara plotësisht.",
+    "p6Items": [
+      "Lançime",
+      "Evente për klientë",
+      "Aktivizime brandi",
+      "Marketing eksperiencial"
+    ],
+    "p6Measure": "Pjesëmarrja, kontaktet dhe ndjekja, të regjistruara."
   },
   "nav": {
     "team": "Ekipi",
@@ -152,7 +203,7 @@
     "cookiePolicy": "Politika e Cookies",
     "rights": "© 2026 noova. TË GJITHA TË DREJTAT E REZERVUARA.",
     "connectHeading": "Lidhuni me ne",
-    "description": "Nisemi nga ajo që është vërtet një biznes dhe ndërtojmë gjithçka rreth saj — branding, rrjete sociale, evente, dhe të dhëna & strategji biznesi, në një praktikë të vetme. Që marka të pasqyrojë më në fund biznesin që qëndron pas saj.",
+    "description": "Nisim nga ajo që një biznes është në të vërtetë, pastaj ndërtojmë gjithçka rreth saj: branding, faqe interneti, rrjete sociale, marketing dhe evente, me të dhëna dhe analitikë në çdo hap.",
     "services": "Praktika",
     "studioLabel": "STUDIO KREATIVE & E TË DHËNAVE",
     "home": "Kryefaqja",
@@ -298,14 +349,17 @@
     "cta": "Na kontaktoni"
   },
   "servicesIndex": {
-    "metaTitle": "Shërbimet — Branding, Rrjete Sociale, Evente & Strategji të Dhënash",
-    "metaDesc": "Branding, rrjete sociale, evente, dhe të dhëna & strategji biznesi: katër gjërat që bën noova, në Londër dhe Tiranë.",
+    "metaTitle": "Shërbime: Branding, Faqe interneti, Rrjete sociale, Marketing, Të dhëna & Evente",
+    "metaDesc": "Branding, faqe interneti, rrjete sociale & përmbajtje, strategji marketingu, të dhëna & analitikë dhe evente: gjashtë shërbimet e noova, në Londër dhe Tiranë.",
     "eyebrow": "Çfarë bëjmë",
     "title": "Shërbimet",
-    "introB": "Shumica e klientëve fillojnë me një dhe shtojnë një tjetër ndërsa rriten. Secili më poshtë të çon te më shumë detaje.",
+    "introB": "Shumica e klientëve nisin me një dhe shtojnë të tjera ndërsa rriten. Të dhënat përshkojnë secilin.",
     "more": "Më shumë për",
     "ctaLead": "Nuk e di ku të fillosh? Na trego për çfarë po punon.",
     "cta": "Rezervo një telefonatë njohëse",
-    "ctaHeading": "Punoni me ne."
+    "ctaHeading": "Punoni me ne.",
+    "measureLabel": "Si e masim",
+    "includedLabel": "Çfarë përfshihet",
+    "discuss": "Diskutoni projektin tuaj"
   }
 }

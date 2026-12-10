@@ -104,7 +104,7 @@ export const homepage = defineType({
       title: "Pillars",
       type: "array",
       group: "intro",
-      description: "What noova does, shown as numbered cards under the banner. Four reads best. Drag to reorder.",
+      description: "noova's services, numbered in this order. The homepage shows number, name and image; the Services page also shows what's included and how it's measured. Drag to reorder.",
       of: [
         defineArrayMember({
           type: "object",
@@ -112,6 +112,8 @@ export const homepage = defineType({
           fields: [
             defineField({ name: "title", title: "Title", type: "localeString", validation: requireEnglish }),
             defineField({ name: "description", title: "Description", type: "localeText", description: "One sentence. Only what you can show work for." }),
+            defineField({ name: "deliverables", title: "What's included", type: "localeStringList", description: "Plain keywords, one per line, e.g. \"Logo & visual identity\". Shown on the Services page." }),
+            defineField({ name: "measure", title: "How we measure it", type: "localeString", description: "One short line, e.g. \"Visits, enquiries and bookings, tracked from launch.\"" }),
             imageField("image", "Image", { description: "From real work. Until one is added, the card shows a plain placeholder. Landscape, cropped to 3 : 2 (e.g. 1800 × 1200 px or larger); set the hotspot to choose the crop." }),
             defineField({ name: "link", title: "Links to", type: "link" }),
           ],

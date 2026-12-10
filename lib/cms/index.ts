@@ -379,6 +379,8 @@ export async function getHomepage(locale: string): Promise<HomeContent> {
           no: pad(i),
           title: L(p.title, locale),
           description: L(p.description, locale),
+          deliverables: LL(p.deliverables, locale),
+          measure: L(p.measure, locale),
           image: img(p.image, locale) ?? { src: "", w: 800, h: 1000 },
           href: clean(p.link?.href) || "/",
         }))

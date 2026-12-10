@@ -28,6 +28,7 @@
     "cta": "See our services"
   },
   "nav": {
+    "team": "Team",
     "aboutStudio": "Studio",
     "portfolio": "Portfolio",
     "services": "Practice",
@@ -140,6 +141,7 @@
     "lead": ""
   },
   "footer": {
+    "team": "Team",
     "contact": "Contact",
     "cookieSettings": "Cookie Settings",
     "portfolio": "Portfolio",

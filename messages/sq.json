@@ -28,6 +28,7 @@
     "cta": "Shiko shërbimet tona"
   },
   "nav": {
+    "team": "Ekipi",
     "aboutStudio": "Studio",
     "portfolio": "Portofoli",
     "services": "Praktika",
@@ -140,6 +141,7 @@
     "lead": ""
   },
   "footer": {
+    "team": "Ekipi",
     "contact": "Kontakt",
     "cookieSettings": "Cilësimet e Cookies",
     "portfolio": "Portofoli",

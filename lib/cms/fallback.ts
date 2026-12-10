@@ -60,6 +60,7 @@ export function fallbackSettings(locale: string): SiteSettings {
       { label: m.nav.events, href: "/events" },
       { label: m.nav.services, href: "/#welcome" },
       { label: m.nav.aboutStudio, href: "/studio" },
+      { label: m.nav.team, href: "/team" },
     ],
     headerCta: { label: m.nav.contact, href: "/#contact" },
     footer: {
@@ -72,6 +73,7 @@ export function fallbackSettings(locale: string): SiteSettings {
         { label: m.footer.events, href: "/events" },
         { label: m.footer.services, href: "/#welcome" },
         { label: m.footer.studio, href: "/studio" },
+        { label: m.footer.team, href: "/team" },
         { label: m.footer.contact, href: "/#contact" },
       ],
       connectHeading: m.footer.connectHeading,

@@ -5,7 +5,7 @@ import { RETIRED_SERVICES, getPostParams, getProjectSlugs, getServiceSlugs } fro
 const BASE_URL = "https://noovadata.com";
 
 /** Fixed pages; services, projects and articles are added from Sanity below. */
-const FIXED_PATHS = ["", "/work", "/events", "/services", "/studio", "/story", "/privacy", "/cookies"];
+const FIXED_PATHS = ["", "/work", "/events", "/services", "/studio", "/team", "/story", "/privacy", "/cookies"];
 
 function localizedUrl(locale: string, path: string) {
   const prefix = locale === routing.defaultLocale ? "" : `/${locale}`;

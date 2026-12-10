@@ -56,6 +56,11 @@ const PEOPLE: Person[] = [
       "He makes sure every engagement starts on clear ground (scope, timelines and expectations agreed up front), so the creative and data work can do its job.",
     ],
     focus: ["New business", "Partnerships", "Client relationships"],
+    photo: {
+      src: "/img/team-leo-k.webp",
+      alt: "Leo K., business development at noova, seated in a black suit against a grey backdrop.",
+      pos: "50% 30%",
+    },
     initials: "LK",
   },
 ];

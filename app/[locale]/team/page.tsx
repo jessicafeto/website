@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/home/Footer";
 import { FadeUp } from "@/components/home/Motion";
@@ -26,7 +25,6 @@ type Person = {
   focus: string[];
   photo?: { src: string; alt: string; pos?: string };
   initials: string;
-  link?: { label: string; href: string };
 };
 
 const PEOPLE: Person[] = [
@@ -35,8 +33,9 @@ const PEOPLE: Person[] = [
     role: "Founder & Creative Director",
     line: "Creative and data strategist.",
     paragraphs: [
-      "Jessica founded noova to bring two worlds that rarely meet into one studio: creative direction and data. She trained as a computer engineer, holds a master's in Data Science and Analytics, and has spent her career on brands, campaigns and the numbers behind them.",
-      "She leads every project's creative direction and makes sure the measurement is built in from the start, so each decision is backed by evidence.",
+      "Jessica founded noova to bring two worlds that rarely meet into one studio: creative direction and data, so every brand looks right and can prove it works.",
+      "She trained as a computer engineer and holds a master's in Data Science and Analytics. Her career has spanned brands, campaigns and the numbers behind them.",
+      "She leads the creative direction of every project and builds the measurement in from the start, so each decision is backed by evidence.",
     ],
     focus: ["Brand strategy & identity", "Creative direction", "Websites & digital", "Data & insight"],
     photo: {
@@ -52,10 +51,10 @@ const PEOPLE: Person[] = [
     line: "The commercial and financial side of the studio.",
     paragraphs: [
       "Leo leads noova's business development: new business, partnerships and the client relationships that keep projects moving between London and Tirana.",
-      "He also looks after the studio's commercial and financial side, including proposals, pricing, budgets and financial planning. Every engagement starts on clear ground, and the business behind the work stays strong.",
-      "Driven and motivating, he keeps the team focused on what matters and makes sure good ideas turn into results.",
+      "He runs the studio's commercial and financial side, from proposals and pricing to budgets and financial planning, so every engagement starts on clear ground.",
+      "Driven and motivating, he keeps the team focused on what matters and makes sure that good ideas turn into real results for our clients.",
     ],
-    focus: ["New business", "Partnerships", "Client relationships", "Commercial & finance", "Financial planning"],
+    focus: ["New business", "Partnerships", "Client relationships", "Commercial & finance"],
     photo: {
       src: "/img/team-leo-k.webp",
       alt: "Leo K., business development at noova, seated in a black suit against a grey backdrop.",
@@ -97,10 +96,19 @@ export default async function TeamPage({ params }: Props) {
 
         {/* People */}
         <section className="wrap pb-[clamp(4rem,10vh,7rem)]">
-          <div className="grid gap-20 md:grid-cols-2 md:gap-12 lg:gap-20">
+          {/* On desktop both columns share one set of rows (CSS subgrid), so the photos, titles,
+              each paragraph and the tags line up across the two people. Keep the same number of
+              paragraphs per person. */}
+          <div className="grid gap-20 md:grid-cols-2 md:gap-x-12 md:gap-y-0 lg:gap-x-20">
             {PEOPLE.map((p, i) => (
-              <FadeUp key={p.name} delay={i * 0.08}>
-                <article className="flex h-full flex-col">
+              <FadeUp
+                key={p.name}
+                delay={i * 0.08}
+                className="md:row-span-8 md:grid md:[grid-template-rows:subgrid]"
+              >
+                <article
+                  className="flex flex-col md:row-span-8 md:grid md:[grid-template-rows:subgrid] md:gap-y-0"
+                >
                   <div className="group relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-ink">
                     {p.photo ? (
                       <Image
@@ -132,7 +140,7 @@ export default async function TeamPage({ params }: Props) {
                     </p>
                   ))}
 
-                  <ul className="mt-8 flex flex-wrap gap-2">
+                  <ul className="mt-8 flex flex-wrap content-start gap-2">
                     {p.focus.map((f) => (
                       <li
                         key={f}
@@ -143,14 +151,6 @@ export default async function TeamPage({ params }: Props) {
                     ))}
                   </ul>
 
-                  {p.link && (
-                    <Link
-                      href={p.link.href}
-                      className="eyebrow mt-8 text-ink transition-opacity duration-500 hover:opacity-60"
-                    >
-                      {p.link.label}
-                    </Link>
-                  )}
                 </article>
               </FadeUp>
             ))}

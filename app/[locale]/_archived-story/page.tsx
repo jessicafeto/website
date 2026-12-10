@@ -1,3 +1,5 @@
+// ARCHIVED 10 Dec 2026: the founder's story is offline for now. The "_" folder keeps it out of routing;
+// rename the folder back to "story", and remove the /story redirect in next.config.ts, to restore it.
 import type { Metadata } from "next";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";

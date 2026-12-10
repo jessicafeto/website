@@ -45,7 +45,6 @@ const PEOPLE: Person[] = [
       pos: "50% 30%",
     },
     initials: "JF",
-    link: { label: "Read the founder's story →", href: "/story" },
   },
   {
     name: "Leo K.",

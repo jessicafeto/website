@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
       { source: "/automation", destination: "/services", permanent: true },
       { source: "/sq/websites", destination: "/sq/services", permanent: true },
       { source: "/sq/automation", destination: "/sq/services", permanent: true },
+      // The founder's story is archived for now (app/[locale]/_archived-story).
+      { source: "/story", destination: "/team", permanent: false },
+      { source: "/sq/story", destination: "/sq/team", permanent: false },
       // "Portfolio" is the label; the page itself stays at /work.
       { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/sq/portfolio", destination: "/sq/work", permanent: true },

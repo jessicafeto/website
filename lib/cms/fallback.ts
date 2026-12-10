@@ -279,7 +279,7 @@ export function fallbackAbout(locale: string): AboutContent {
     valuesHeading: "",
     values: [],
     images: [],
-    storyLink: { label: s.storyCta, href: "/story" },
+    storyLink: null, // founder's story archived 10 Dec 2026 (app/[locale]/_archived-story)
     seo: { title: s.metaTitle, description: s.metaDesc },
   };
 }

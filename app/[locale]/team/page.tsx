@@ -50,12 +50,13 @@ const PEOPLE: Person[] = [
   {
     name: "Leo K.",
     role: "Business Development",
-    line: "The commercial side of the studio.",
+    line: "The commercial and financial side of the studio.",
     paragraphs: [
-      "Leo looks after noova's business side: new conversations, partnerships and the client relationships that keep projects moving between London and Tirana.",
-      "He makes sure every engagement starts on clear ground (scope, timelines and expectations agreed up front), so the creative and data work can do its job.",
+      "Leo leads noova's business development: new business, partnerships and the client relationships that keep projects moving between London and Tirana.",
+      "He also looks after the studio's commercial and financial side, including proposals, pricing, budgets and financial planning. Every engagement starts on clear ground, and the business behind the work stays strong.",
+      "Driven and motivating, he keeps the team focused on what matters and makes sure good ideas turn into results.",
     ],
-    focus: ["New business", "Partnerships", "Client relationships"],
+    focus: ["New business", "Partnerships", "Client relationships", "Commercial & finance", "Financial planning"],
     photo: {
       src: "/img/team-leo-k.webp",
       alt: "Leo K., business development at noova, seated in a black suit against a grey backdrop.",

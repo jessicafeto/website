@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: "The Team",
     description:
-      "The people behind noova, a creative and data studio working between London and Tirana: Jessica Feto, Founder & Creative Director, and Leo Kameri, Business Development.",
+      "The people behind noova, a creative and data studio working between London and Tirana: Jessica Feto, Founder & Creative Director, and Leo K., Business Development.",
     alternates: { canonical: locale === "en" ? "/team" : `/${locale}/team` },
   };
 }
@@ -48,7 +48,7 @@ const PEOPLE: Person[] = [
     link: { label: "Read the founder's story →", href: "/story" },
   },
   {
-    name: "Leo Kameri",
+    name: "Leo K.",
     role: "Business Development",
     line: "The commercial side of the studio.",
     paragraphs: [

@@ -32,7 +32,8 @@
       "3+ months",
       "Not sure yet"
     ],
-    "fieldNotes": "Anything else we should know?"
+    "fieldNotes": "Anything else we should know?",
+    "requiredNote": "* Required"
   },
   "welcome": {
     "label": "WHAT WE DO",

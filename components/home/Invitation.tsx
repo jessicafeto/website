@@ -25,7 +25,10 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="eyebrow text-grey">{label}</span>
+      <span className="eyebrow text-grey">
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </span>
       {textarea ? (
         <textarea name={name} rows={3} required={required} className={`${fieldClass} resize-none`} />
       ) : (
@@ -164,7 +167,7 @@ export default function Invitation({
               <Field label={t("fieldEmail")} name="email" type="email" required />
               <Field label={t("fieldCompany")} name="company" required className="sm:col-span-2" />
               <Field label={t("fieldLink")} name="link" className="sm:col-span-2" />
-              <Field label={t("fieldSell")} name="what_you_sell" textarea className="sm:col-span-2" />
+              <Field label={t("fieldSell")} name="what_you_sell" textarea required className="sm:col-span-2" />
               <Choices
                 label={t("fieldServices")}
                 name="services"
@@ -189,6 +192,7 @@ export default function Invitation({
                 >
                   {status === "sending" ? t("sending") : content.buttonLabel}
                 </button>
+                <p className="font-sans text-[0.85rem] text-grey">{t("requiredNote")}</p>
                 {status === "error" && <p className="font-sans text-[0.9rem] text-oxblood">{t("error")}</p>}
               </div>
             </form>

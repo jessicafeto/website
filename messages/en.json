@@ -2,16 +2,37 @@
   "contact": {
     "heading": "Work with us.",
     "fieldEmail": "Email",
-    "fieldCompany": "Company",
-    "fieldName": "Name",
+    "fieldCompany": "Business name",
+    "fieldName": "Your name",
     "error": "Something went wrong. Please try again, or email hello@noovadata.com.",
-    "intro": "Tell us about your business, your ambitions, or simply where you'd like to begin.",
+    "intro": "Tell us a little about your business. We'll reply within 1 working day.",
     "location": "London · United Kingdom",
-    "submit": "Begin the conversation →",
-    "sent": "Thank you. We'll be in touch shortly.",
+    "submit": "Send enquiry",
+    "sent": "Thank you. We'll reply within 1 working day.",
     "sending": "Sending…",
     "fieldProject": "Project",
-    "label": "Contact"
+    "label": "Contact",
+    "fieldLink": "Website or social media link",
+    "fieldSell": "What do you sell, and who to?",
+    "fieldServices": "Which services are you interested in?",
+    "servicesOptions": [
+      "Branding",
+      "Websites",
+      "Social media & content",
+      "Marketing strategy",
+      "Data & analytics",
+      "Events",
+      "Not sure yet"
+    ],
+    "fieldGoals": "What should this project achieve?",
+    "fieldStart": "When would you like to start?",
+    "startOptions": [
+      "Within a month",
+      "1–3 months",
+      "3+ months",
+      "Not sure yet"
+    ],
+    "fieldNotes": "Anything else we should know?"
   },
   "welcome": {
     "label": "WHAT WE DO",
@@ -83,7 +104,7 @@
     "aboutStudio": "Studio",
     "portfolio": "Portfolio",
     "services": "Practice",
-    "contact": "Contact",
+    "contact": "Work with us",
     "events": "Events"
   },
   "meta": {
@@ -157,7 +178,7 @@
     "h3": "Coherence, never decoration.",
     "h4": "Two studios, one standard.",
     "intro": "noova is a studio working between London and Tirana, bringing branding, social media, events, and data & business strategy into one coherent practice — so a business is expressed as clearly as it deserves.",
-    "contactCta": "Start a conversation →",
+    "contactCta": "Work with us →",
     "metaTitle": "About the Studio",
     "headline": "A creative partner for businesses that have outgrown their own image.",
     "metaDesc": "noova is a studio between London and Tirana, bringing branding, social media, events, and data & business strategy into one coherent practice.",
@@ -187,7 +208,7 @@
     "tagline": "For businesses that have outgrown their own image.",
     "scroll": "Scroll",
     "intro": "Creative direction, backed by data.",
-    "ctaCall": "Book a discovery call",
+    "ctaCall": "Work with us",
     "ctaWork": "See our portfolio",
     "lead": ""
   },
@@ -229,13 +250,13 @@
     "whatsInside": "What's inside",
     "faqHeading": "Questions worth asking.",
     "packages": "Packages",
-    "enquireShort": "Enquire →",
+    "enquireShort": "Work with us →",
     "whatIs": "{name}, in short",
     "enquireHeading": "Enquire about {name}.",
     "investment": "Starting point",
     "mostChosen": "Most chosen",
     "location": "London · United Kingdom",
-    "startProject": "Let's talk →",
+    "startProject": "Work with us →",
     "everythingIn": "Everything in {builds}, plus:",
     "booking": "Availability",
     "glimpseLabel": "See it in practice",
@@ -346,7 +367,7 @@
     "role": "What we did",
     "seeProject": "See the project",
     "ctaLead": "Planning an executive event?",
-    "cta": "Get in touch"
+    "cta": "Work with us"
   },
   "servicesIndex": {
     "metaTitle": "Services: Branding, Websites, Social Media, Marketing, Data & Events",
@@ -356,10 +377,10 @@
     "introB": "Most clients start with one and add another as they grow. Data runs through every one.",
     "more": "More on",
     "ctaLead": "Not sure where to start? Tell us what you're working on.",
-    "cta": "Book a discovery call",
+    "cta": "Work with us",
     "ctaHeading": "Work with us.",
     "measureLabel": "How we measure it",
     "includedLabel": "What's included",
-    "discuss": "Discuss your project"
+    "discuss": "Work with us"
   }
 }

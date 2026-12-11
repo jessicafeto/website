@@ -35,14 +35,45 @@ function Field({
   );
 }
 
+function Choices({
+  label,
+  name,
+  options,
+  multiple = false,
+  className = "",
+}: {
+  label: string;
+  name: string;
+  options: string[];
+  /** Tick boxes (several answers) or radio buttons (one answer). */
+  multiple?: boolean;
+  className?: string;
+}) {
+  return (
+    <fieldset className={`block ${className}`}>
+      <legend className="eyebrow text-grey">{label}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o} className="cursor-pointer">
+            <input type={multiple ? "checkbox" : "radio"} name={name} value={o} className="peer sr-only" />
+            <span className="inline-block rounded-full border border-ink/20 px-4 py-2 font-sans text-[0.92rem] text-ink transition-colors duration-300 hover:border-ink/40 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+              {o}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkolzzyy";
 
 /**
  * Work with us: the closing invitation and contact form, in the same
  * language as the "What we do" section. On the left the label, a large light
  * heading, the introduction, the email address and the location; on the
- * right a compact form (name and email side by side, then company and the
- * project) in softly rounded fields, sent with an oxblood pill button.
+ * right the enquiry form: a short version of the client project brief (about
+ * you, your business, services, goals, timing), sent with an ink pill button.
  * Also closes every service page (with `engagement` set), so the form is the
  * same everywhere. Copy: Sanity → Contact; field labels: messages/*.json.
  */
@@ -65,9 +96,14 @@ export default function Invitation({
     const form = e.currentTarget;
     setStatus("sending");
     try {
+      // Several ticked services arrive as one line, so the email stays readable.
+      const data = new FormData(form);
+      const services = data.getAll("services").join(", ");
+      data.delete("services");
+      if (services) data.set("services", services);
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
@@ -113,7 +149,7 @@ export default function Invitation({
         {/* Right: the form */}
         <FadeUp delay={0.2} className="lg:col-span-6 lg:col-start-7">
           {status === "sent" ? (
-            <div className="flex h-full items-center rounded-[0.75rem] bg-[linear-gradient(160deg,#f4f0e9,#e9e2d6)] p-10">
+            <div className="flex h-full items-center rounded-[0.75rem] border border-rule bg-white p-10">
               <p className="font-serif font-light text-[1.6rem] leading-[1.25] text-ink">{t("sent")}</p>
             </div>
           ) : (
@@ -126,8 +162,24 @@ export default function Invitation({
               )}
               <Field label={t("fieldName")} name="name" required />
               <Field label={t("fieldEmail")} name="email" type="email" required />
-              <Field label={t("fieldCompany")} name="company" className="sm:col-span-2" />
-              <Field label={t("fieldProject")} name="message" textarea className="sm:col-span-2" />
+              <Field label={t("fieldCompany")} name="company" required className="sm:col-span-2" />
+              <Field label={t("fieldLink")} name="link" className="sm:col-span-2" />
+              <Field label={t("fieldSell")} name="what_you_sell" textarea className="sm:col-span-2" />
+              <Choices
+                label={t("fieldServices")}
+                name="services"
+                options={t.raw("servicesOptions") as string[]}
+                multiple
+                className="sm:col-span-2"
+              />
+              <Field label={t("fieldGoals")} name="goals" textarea className="sm:col-span-2" />
+              <Choices
+                label={t("fieldStart")}
+                name="start"
+                options={t.raw("startOptions") as string[]}
+                className="sm:col-span-2"
+              />
+              <Field label={t("fieldNotes")} name="message" textarea className="sm:col-span-2" />
 
               <div className="flex flex-col items-start gap-4 pt-1 sm:col-span-2 sm:flex-row sm:items-center">
                 <button

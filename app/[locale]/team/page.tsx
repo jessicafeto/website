@@ -180,7 +180,7 @@ export default async function TeamPage({ params }: Props) {
                   href="/#contact"
                   className="eyebrow mt-12 inline-block text-ink transition-opacity duration-500 hover:opacity-60"
                 >
-                  Start a conversation →
+                  Work with us →
                 </a>
               </FadeUp>
             </div>

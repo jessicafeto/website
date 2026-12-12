@@ -25,7 +25,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
   const headY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   const headOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
 
-  // Phrases split after each comma ("Creative direction," / "backed by data.")
+  // Phrases split after each comma ("Creative direction," / "measured.")
   // and each phrase stays on one line.
   const phrases = intro.split(/(?<=,)\s+/).map((p) => p.split(" "));
   const wordCount = phrases.flat().length;
@@ -45,8 +45,10 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         >
           {phrases.map((phrase, p) => {
             const before = phrases.slice(0, p).flat().length;
+            // The phrase after the last comma ("measured.") is in noova blue.
+            const accent = phrases.length > 1 && p === phrases.length - 1;
             return (
-              <span key={p}>
+              <span key={p} className={accent ? "text-noova-blue" : undefined}>
                 <span className="whitespace-nowrap">
                   {phrase.map((w, j) => (
                     <span key={j}>

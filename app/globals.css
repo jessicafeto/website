@@ -28,8 +28,8 @@
   /* retained aliases so existing utilities keep resolving */
   --color-accent: #1a1917;
   --color-accent-soft: #6e6a63;
-  /* noova blue: the signature colour (12 Dec 2026). One word, line or number per page. */
-  --color-noova-blue: #1f3fd1;
+  /* Signature: oxblood (12 Dec 2026). One word, line or number per page. */
+  --color-signature: #461314;
 
   /* --- Type: two families, one job each (Brand Book §13) --- */
   /* Headings use Lato too (Playfair removed 2 Dec 2026). The name is kept so

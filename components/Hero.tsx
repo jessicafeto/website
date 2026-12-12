@@ -45,10 +45,10 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
         >
           {phrases.map((phrase, p) => {
             const before = phrases.slice(0, p).flat().length;
-            // The phrase after the last comma ("measured.") is in noova blue.
+            // The phrase after the last comma ("measured.") is in the oxblood signature.
             const accent = phrases.length > 1 && p === phrases.length - 1;
             return (
-              <span key={p} className={accent ? "text-noova-blue" : undefined}>
+              <span key={p} className={accent ? "text-signature" : undefined}>
                 <span className="whitespace-nowrap">
                   {phrase.map((w, j) => (
                     <span key={j}>

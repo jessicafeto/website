@@ -24,7 +24,7 @@ export default async function CookiePolicyPage() {
     <LegalLayout
       title={sq ? "Politika e Cookie-ve" : "Cookie Policy"}
       eyebrow={sq ? "Ligjore" : "Legal"}
-      updatedLabel={sq ? "Përditësuar më Korrik 2026" : "Last updated July 2026"}
+      updatedLabel={sq ? "Përditësuar më Korrik 2026" : "Last updated December 2026"}
     >
       {sq ? <CookiesSq /> : <CookiesEn />}
     </LegalLayout>
@@ -46,7 +46,11 @@ function CookiesEn() {
         <li>
           <strong>Essential.</strong> Needed for the site to function — for
           example, remembering your cookie choice. These are always on and cannot
-          be switched off.
+          be switched off. They include a small note in your browser&rsquo;s
+          storage that remembers whether you have closed or answered our mailing
+          list invitation (so we don&rsquo;t show it again for 7 days, or ever
+          once you sign up) and how your visit began. It never holds your email
+          address.
         </li>
         <li>
           <strong>Analytics.</strong> Help us understand, in aggregate, how the

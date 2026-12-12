@@ -8,6 +8,8 @@ import { lato } from "../fonts";
 import { routing, type Locale } from "@/i18n/routing";
 import CookieConsent from "@/components/consent/CookieConsent";
 import LanguagePopup from "@/components/LanguagePopup";
+import NewsletterPopup from "@/components/newsletter/NewsletterPopup";
+import { newsletterConfigured } from "@/lib/newsletter/brevo";
 import { SiteSettingsProvider } from "@/components/SiteSettings";
 import PreviewBar from "@/components/PreviewBar";
 import { getSiteSettings } from "@/lib/cms";
@@ -77,7 +79,13 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <SiteSettingsProvider value={settings}>
             <LanguagePopup />
-            <CookieConsent>{children}</CookieConsent>
+            <CookieConsent>
+              {children}
+              {/* Off until Brevo double opt-in is configured (always on in local dev, where sign-ups are only logged). */}
+              <NewsletterPopup
+                enabled={newsletterConfigured() || process.env.NODE_ENV !== "production"}
+              />
+            </CookieConsent>
           </SiteSettingsProvider>
         </NextIntlClientProvider>
         {/* Preview of unpublished changes — only ever active for signed-in editors. */}

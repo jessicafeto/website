@@ -24,7 +24,7 @@ export default async function PrivacyPolicyPage() {
     <LegalLayout
       title={sq ? "Politika e Privatësisë" : "Privacy Policy"}
       eyebrow={sq ? "Ligjore" : "Legal"}
-      updatedLabel={sq ? "Përditësuar më Tetor 2026" : "Last updated October 2026"}
+      updatedLabel={sq ? "Përditësuar më Tetor 2026" : "Last updated December 2026"}
     >
       {sq ? <PrivacySq /> : <PrivacyEn />}
     </LegalLayout>
@@ -73,6 +73,15 @@ function PrivacyEn() {
           there.
         </li>
         <li>
+          <strong>Our mailing list.</strong> If you sign up through the
+          invitation on our website, we collect your email address, the date and
+          time you agreed, the wording you agreed to, the page you signed up on
+          and how you arrived at the site (for example, a link from Instagram).
+          We then email you a link to confirm, and you join the list only when
+          you click it. Closing the invitation, or not ticking the box, adds
+          nothing to our list.
+        </li>
+        <li>
           <strong>Information collected automatically.</strong> With your consent,
           we use analytics and marketing cookies that collect usage data such as
           pages viewed, approximate location, device and browser. See our{" "}
@@ -94,8 +103,11 @@ function PrivacyEn() {
           your results so we can discuss them with you if you get in touch.
         </li>
         <li>
-          To send occasional marketing emails, only if you tick the optional box
-          on the audit form. You can unsubscribe at any time using the link in
+          To send our mailing list (about one email a month with insights,
+          creative projects, studio news and our services), and occasional
+          marketing emails, only if you have agreed: by ticking the box on our
+          website invitation and confirming by email, or by ticking the optional
+          box on the audit form. You can unsubscribe at any time using the link in
           every marketing email, or by emailing us. Getting your report never
           depends on agreeing to marketing.
         </li>
@@ -131,7 +143,8 @@ function PrivacyEn() {
           submissions to us.
         </li>
         <li>
-          <strong>Brevo</strong> — stores audit contacts and results, records
+          <strong>Brevo</strong> (based in France; stores data in the EU) —
+          stores audit contacts and results and our mailing list, records
           marketing consent and sends marketing emails to those who agreed.
         </li>
         <li>

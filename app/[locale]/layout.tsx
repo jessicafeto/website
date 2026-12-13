@@ -84,7 +84,7 @@ export default async function LocaleLayout({
             <LanguagePopup />
             <CookieConsent>
               {children}
-              {/* Off until Brevo double opt-in is configured (always on in local dev, where sign-ups are only logged). */}
+              {/* Off until Brevo is configured (always on in local dev, where sign-ups are only logged). */}
               <NewsletterPopup
                 enabled={newsletterConfigured() || process.env.NODE_ENV !== "production"}
               />

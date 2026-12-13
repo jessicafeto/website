@@ -6,7 +6,7 @@ import { isEmail } from "@/content/newsletter";
 import { dropBlanks, str, tooMany } from "@/lib/audit/lead";
 import { resendConfigured } from "@/lib/audit/email";
 import type { BrevoAttributes } from "@/lib/audit/brevo";
-import { findContact, newsletterConfigured, sendDoubleOptIn } from "@/lib/newsletter/brevo";
+import { findContact, newsletterConfigured, sendWelcome, subscribeContact } from "@/lib/newsletter/brevo";
 import { verifyReport } from "@/lib/checker/sign";
 import { CheckerReportDocument } from "@/lib/checker/report-pdf";
 import { sendCheckerNotification, sendCheckerReport } from "@/lib/checker/email";
@@ -20,8 +20,9 @@ import { sendCheckerNotification, sendCheckerReport } from "@/lib/checker/email"
  * 3. Renders the PDF and emails it once via Resend.
  * 4. Saves the contact in Brevo on the "Website checker" list (not a
  *    marketing list) so Jessica can follow up on the request.
- * 5. Only if the separate, unticked newsletter box was ticked: the usual
- *    double opt-in email. Nobody joins the marketing list without clicking it.
+ * 5. Only if the separate, unticked newsletter box was ticked: the
+ *    contact joins the marketing list (consent recorded) and gets the
+ *    newsletter welcome email.
  *
  * Env: RESEND_API_KEY, AUDIT_EMAIL_FROM, BREVO_API_KEY, BREVO_LIST_CHECKER
  * (optional: skip saving if unset), AUDIT_NOTIFY_TO (optional).
@@ -112,11 +113,13 @@ export async function POST(req: Request) {
         const attrs: BrevoAttributes = {
           MARKETING_CONSENT: true,
           MARKETING_CONSENT_AT: now.toISOString(),
-          MARKETING_CONSENT_SOURCE: `Website checker (${origin}${page}), double opt-in, wording ${CHECKER_NEWSLETTER_VERSION}: "${CHECKER_NEWSLETTER_TEXT}"`,
+          MARKETING_CONSENT_SOURCE: `Website checker (${origin}${page}), single opt-in, wording ${CHECKER_NEWSLETTER_VERSION}: "${CHECKER_NEWSLETTER_TEXT}"`,
         };
         if (found.ok && !found.contact.found) Object.assign(attrs, { LEAD_SOURCE: "Website – Website checker", CAMPAIGN_ID: "website_checker" });
-        const r = await sendDoubleOptIn(email, attrs, `${origin}/subscribed`);
-        if (!r.ok) console.warn(`[checker] DOI: ${r.error}`);
+        const r = await subscribeContact(email, attrs);
+        if (!r.ok) return console.warn(`[checker] newsletter: ${r.error}`);
+        const w = await sendWelcome(email, "");
+        if (!w.ok) console.warn(`[checker] welcome: ${w.error}`);
       })()
     );
   }

@@ -16,15 +16,17 @@ export const NEWSLETTER_COPY = {
   eyebrow: "The list · Once a month",
   title: "A little more noova in your inbox.",
   body: "Insights, creative projects and ideas from our world of brand, digital and data. One considered email a month.",
+  nameLabel: "First name",
+  namePlaceholder: "Jessica",
   emailLabel: "Email address",
   emailPlaceholder: "you@studio.com",
   cta: "Join the list →",
   sending: "Joining…",
-  privacyLead: "We’ll email you once to confirm. How we look after your data:",
+  privacyLead: "Unsubscribe any time. How we look after your data:",
   privacyLink: "Privacy Policy",
-  sentTitle: "Almost there.",
-  sentBodyBefore: "We’ve sent a confirmation link to",
-  sentBodyAfter: "Click it and you’re on the list.",
+  sentTitle: "You’re on the list.",
+  sentThanks: "Thank you",
+  sentBodyBefore: "A welcome email is on its way to",
   continue: "Continue browsing",
   close: "Close",
   errors: {
@@ -48,4 +50,17 @@ export function cleanEmail(v: string): string {
 
 export function isEmail(v: string): boolean {
   return v.length <= 254 && EMAIL.test(v.trim());
+}
+
+/**
+ * Tidy a first name for the greeting: letters (any language), spaces,
+ * apostrophes, hyphens and full stops only, at most 40 characters.
+ */
+export function cleanName(v: string): string {
+  return v
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}' .\u2019-]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
 }

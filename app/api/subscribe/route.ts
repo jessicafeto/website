@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { CONSENT_TEXT, CONSENT_VERSION, cleanEmail, isEmail } from "@/content/newsletter";
+import { CONSENT_TEXT, CONSENT_VERSION, cleanEmail, cleanName, isEmail } from "@/content/newsletter";
 import { str, tooMany, dropBlanks } from "@/lib/audit/lead";
 import type { BrevoAttributes } from "@/lib/audit/brevo";
 import {
   findContact,
   newsletterConfigured,
-  sendDoubleOptIn,
+  sendWelcome,
+  subscribeContact,
 } from "@/lib/newsletter/brevo";
 
 /**
@@ -17,8 +18,9 @@ import {
  *    consent wording recorded is the server's own copy, never the browser's.
  * 3. Already on the marketing list → nothing is sent, same answer as a new
  *    sign-up, so the form never reveals who is subscribed.
- *    Otherwise → Brevo sends a double opt-in email; the contact joins the
- *    marketing list only when they click the link.
+ *    Otherwise → the contact joins the marketing list straight away (single
+ *    opt-in, consent recorded on the contact) and Brevo sends the welcome
+ *    email, greeting them by first name.
  *
  * Personal details are never logged.
  */
@@ -53,6 +55,7 @@ export async function POST(req: Request) {
     return done();
 
   const email = cleanEmail(str(body.email, 254)).toLowerCase();
+  const firstName = cleanName(str(body.firstName, 80));
   if (!isEmail(email))
     return fail(422, "Please enter a valid email address.", "email");
   if (body.consent !== true)
@@ -71,7 +74,7 @@ export async function POST(req: Request) {
 
   if (!newsletterConfigured()) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[newsletter] (dev) Brevo not configured — would send DOI", {
+      console.info("[newsletter] (dev) Brevo not configured — would subscribe and send the welcome", {
         path,
         utm,
         referrer,
@@ -94,7 +97,8 @@ export async function POST(req: Request) {
   const attributes: BrevoAttributes = {
     MARKETING_CONSENT: true,
     MARKETING_CONSENT_AT: now.toISOString(),
-    MARKETING_CONSENT_SOURCE: `Newsletter pop-up (${origin}${path}), double opt-in, wording ${CONSENT_VERSION}: "${CONSENT_TEXT}"`,
+    MARKETING_CONSENT_SOURCE: `Newsletter pop-up (${origin}${path}), single opt-in, wording ${CONSENT_VERSION}: "${CONSENT_TEXT}"`,
+    FIRSTNAME: firstName,
   };
   // First touch only: an existing contact (for example from the audit) keeps
   // the source they first came from.
@@ -113,10 +117,13 @@ export async function POST(req: Request) {
   }
   dropBlanks(attributes);
 
-  const sent = await sendDoubleOptIn(email, attributes, `${origin}/subscribed`);
-  if (!sent.ok) {
-    console.error(`[newsletter] ${sent.error}`);
+  const added = await subscribeContact(email, attributes);
+  if (!added.ok) {
+    console.error(`[newsletter] ${added.error}`);
     return fail(502, "Sorry, we couldn’t add you just now. Please try again in a moment.");
   }
+  // They're on the list now; a failed welcome email shouldn't undo that.
+  const welcome = await sendWelcome(email, firstName);
+  if (!welcome.ok) console.error(`[newsletter] ${welcome.error}`);
   return done();
 }

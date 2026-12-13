@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import BrandName from "@/components/BrandName";
-import { CONSENT_TEXT, NEWSLETTER_COPY as C, cleanEmail, isEmail } from "@/content/newsletter";
+import { CONSENT_TEXT, NEWSLETTER_COPY as C, cleanEmail, cleanName, isEmail } from "@/content/newsletter";
 import { trackNewsletter } from "@/lib/newsletter/analytics";
 import {
   captureLanding,
@@ -35,7 +35,8 @@ type DismissMethod = "close" | "escape" | "backdrop" | "continue";
  * stays away for 7 days; after a sign-up, for good (lib/newsletter/frequency).
  *
  * Closing it is never consent: the visitor must type an email, tick the box
- * and press Join. Brevo then emails a confirmation link (double opt-in).
+ * and press Join. They join the list straight away and Brevo sends a welcome
+ * email that greets them by first name (the name is optional).
  *
  * `enabled` is false until Brevo is configured (see app/[locale]/layout.tsx),
  * so the pop-up never appears on a site that can't take the sign-up.
@@ -47,6 +48,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("form");
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
   const [consent, setConsent] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [consentError, setConsentError] = useState("");
@@ -56,6 +58,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
   const openedAt = useRef(0);
   const trigger = useRef("");
@@ -164,6 +167,8 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
     // without firing a change event.
     const value = cleanEmail(emailRef.current?.value || email);
     if (value !== email) setEmail(value);
+    const name = cleanName(nameRef.current?.value || firstName);
+    setFirstName(name);
     const eErr = !value ? C.errors.emailMissing : isEmail(value) ? "" : C.errors.emailInvalid;
     const cErr = consent ? "" : C.errors.consent;
     setEmailError(eErr);
@@ -180,6 +185,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email: value,
+          firstName: name,
           consent: true,
           page: pathname,
           utm: landing.current?.utm ?? {},
@@ -287,7 +293,24 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
                     {C.body}
                   </p>
 
-                  <label htmlFor="nl-email" className="mt-6 text-[0.625rem] uppercase tracking-[0.2em] text-grey md:mt-8 md:text-[0.69rem]">
+                  <label htmlFor="nl-name" className="mt-6 text-[0.625rem] uppercase tracking-[0.2em] text-grey md:mt-8 md:text-[0.69rem]">
+                    {C.nameLabel}
+                  </label>
+                  <input
+                    ref={nameRef}
+                    id="nl-name"
+                    type="text"
+                    autoComplete="given-name"
+                    autoCapitalize="words"
+                    maxLength={40}
+                    placeholder={C.namePlaceholder}
+                    // Uncontrolled, like the email box, so AutoFill isn't lost.
+                    defaultValue={firstName}
+                    disabled={sending}
+                    className="mt-1.5 h-11 border-0 border-b border-light bg-transparent p-0 text-[1rem] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink transition-colors placeholder:text-light focus:border-ink md:text-[1.0625rem]"
+                  />
+
+                  <label htmlFor="nl-email" className="mt-5 text-[0.625rem] uppercase tracking-[0.2em] text-grey md:mt-6 md:text-[0.69rem]">
                     {C.emailLabel}
                   </label>
                   <input
@@ -381,7 +404,9 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
                     {C.sentTitle}
                   </h2>
                   <p id="nl-body" className="mt-4 max-w-[38ch] text-[0.9375rem] leading-[1.6] text-grey">
-                    {C.sentBodyBefore} <strong className="font-bold text-ink">{email.trim()}</strong>. {C.sentBodyAfter}
+                    {C.sentThanks}
+                    {firstName ? `, ${firstName}` : ""}. {C.sentBodyBefore}{" "}
+                    <strong className="font-bold text-ink">{email.trim()}</strong>.
                   </p>
                   <button
                     type="button"

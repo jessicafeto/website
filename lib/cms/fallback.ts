@@ -63,6 +63,7 @@ export function fallbackSettings(locale: string): SiteSettings {
       { label: m.nav.services, href: "/#welcome" },
       { label: m.nav.aboutStudio, href: "/studio" },
       { label: m.nav.team, href: "/team" },
+      { label: m.nav.checker, href: "/website-checker" },
     ],
     headerCta: { label: m.nav.contact, href: "/#contact" },
     footer: {

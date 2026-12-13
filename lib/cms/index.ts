@@ -100,6 +100,12 @@ const getRawProjects = cache(() => sanityFetch<Raw[]>(PROJECTS_Q));
  * Website settings & contact
  * ──────────────────────────────────────────────────────────────────────────── */
 
+function withChecker(nav: NavLink[], fallbackNav: NavLink[]): NavLink[] {
+  if (nav.some((l) => l.href === "/website-checker")) return nav;
+  const checker = fallbackNav.find((l) => l.href === "/website-checker");
+  return checker ? [...nav, checker] : nav;
+}
+
 export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   const [s, c] = await Promise.all([getRawSettings(), getRawContact()]);
   const f = fb.fallbackSettings(locale);
@@ -109,7 +115,9 @@ export async function getSiteSettings(locale: string): Promise<SiteSettings> {
   return {
     logo: img(s?.logo, locale) ?? f.logo,
     logoLight: img(s?.logoLight, locale) ?? f.logoLight,
-    nav: links(s?.navigation, f.nav),
+    // The Website checker link is added in code (not Sanity) so it ships with
+    // the page itself; the existing menu links are kept exactly as they are.
+    nav: withChecker(links(s?.navigation, f.nav), f.nav),
     headerCta: link(s?.headerCta, locale, f.headerCta),
     footer: {
       tagline: L(s?.footerTagline, locale) || f.footer.tagline,

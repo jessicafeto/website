@@ -17,8 +17,8 @@ import {
 } from "@/lib/newsletter/frequency";
 
 const EASE = [0.2, 0.6, 0.2, 1] as [number, number, number, number];
-const DELAY_MS = 10_000;
-const SCROLL_SHARE = 0.4;
+const DELAY_MS = 5_000;
+const SCROLL_SHARE = 0.3;
 
 /** Pages where an invitation would get in the way. */
 const SKIP = ["/brand-growth-audit", "/privacy", "/cookies", "/subscribed"];
@@ -27,9 +27,11 @@ type Step = "form" | "sending" | "sent";
 type DismissMethod = "close" | "escape" | "backdrop" | "continue";
 
 /**
- * The newsletter invitation. It appears once per visit at most, 10 seconds
- * after arrival or after 40% of the page is scrolled (whichever comes first),
- * and only once the cookie banner has been answered. After a dismissal it
+ * The newsletter invitation. It appears once per visit at most, 5 seconds
+ * after arrival or after 30% of the page is scrolled (whichever comes first).
+ * The timer starts on arrival, not after the cookie banner: if the banner is
+ * still unanswered, the pop-up sits above it and the banner is there again
+ * once the pop-up closes (no tracking starts either way). After a dismissal it
  * stays away for 7 days; after a sign-up, for good (lib/newsletter/frequency).
  *
  * Closing it is never consent: the visitor must type an email, tick the box
@@ -40,7 +42,7 @@ type DismissMethod = "close" | "escape" | "backdrop" | "continue";
  */
 export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
-  const { ready, bannerVisible, prefsOpen } = useConsent();
+  const { ready, prefsOpen } = useConsent();
 
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("form");
@@ -61,7 +63,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
   const returnFocus = useRef<HTMLElement | null>(null);
 
   const skip = SKIP.some((p) => pathname.startsWith(p));
-  const armed = enabled && ready && !bannerVisible && !prefsOpen && !skip;
+  const armed = enabled && ready && !prefsOpen && !skip;
 
   // Remember how this visit began (UTM tags, referrer) on the first page.
   useEffect(() => {
@@ -258,11 +260,11 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
             {/* Picture: a strip on mobile, a panel on larger screens. */}
             <div className="relative h-32 shrink-0 bg-stone md:h-auto md:w-[36%] lg:w-[22.5rem]">
               <Image
-                src="/img/journal-2.jpg"
+                src="/hero/marketing.jpg"
                 alt=""
                 fill
                 sizes="(max-width: 767px) 100vw, 360px"
-                className="object-cover object-[center_80%] grayscale md:object-center"
+                className="object-cover object-[74%_64%] grayscale md:object-[82%_center]"
               />
               <span className="absolute left-1/2 top-2 h-1 w-9 -translate-x-1/2 rounded-full bg-white/80 md:hidden" aria-hidden />
               <p className="absolute bottom-6 left-7 hidden text-[0.69rem] uppercase tracking-[0.2em] text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)] md:block">

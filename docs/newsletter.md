@@ -15,9 +15,9 @@ Brevo, with double opt-in (UK GDPR / PECR).
 | Analytics events | `lib/newsletter/analytics.ts` |
 | Page the confirmation link opens | `app/[locale]/subscribed/page.tsx` |
 
-1. The pop-up appears **10 seconds** after arrival or after **40% of the page**
-   is scrolled, whichever comes first, and only after the cookie banner has been
-   answered. Never on the audit, Privacy, Cookies or `/subscribed` pages, and
+1. The pop-up appears **5 seconds** after arrival or after **30% of the page**
+   is scrolled, whichever comes first. If the cookie banner hasn't been answered
+   yet, the pop-up sits above it and the banner is still there afterwards. Never on the audit, Privacy, Cookies or `/subscribed` pages, and
    never for visits that arrive from one of our emails (`utm_medium=email`).
 2. **Once per visit at most.** Closed → hidden for **7 days**. Signed up → never
    again on that browser.

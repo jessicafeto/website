@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { CONSENT_TEXT, CONSENT_VERSION, isEmail } from "@/content/newsletter";
+import { CONSENT_TEXT, CONSENT_VERSION, cleanEmail, isEmail } from "@/content/newsletter";
 import { str, tooMany, dropBlanks } from "@/lib/audit/lead";
 import type { BrevoAttributes } from "@/lib/audit/brevo";
 import {
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   if (str(body.company_url, 200) || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS)
     return done();
 
-  const email = str(body.email, 254).toLowerCase();
+  const email = cleanEmail(str(body.email, 254)).toLowerCase();
   if (!isEmail(email))
     return fail(422, "Please enter a valid email address.", "email");
   if (body.consent !== true)

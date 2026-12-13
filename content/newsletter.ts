@@ -38,6 +38,14 @@ export const NEWSLETTER_COPY = {
 
 /** Same check in the browser and on the server. */
 const EMAIL = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
+/**
+ * Tidy what a phone keyboard or AutoFill put in the box: invisible characters
+ * (zero-width spaces, non-breaking spaces, direction marks) and stray spaces.
+ */
+export function cleanEmail(v: string): string {
+  return v.replace(/[\u200B-\u200F\u2060\uFEFF\u00A0\s]/g, "");
+}
+
 export function isEmail(v: string): boolean {
   return v.length <= 254 && EMAIL.test(v.trim());
 }

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import BrandName from "@/components/BrandName";
-import { CONSENT_TEXT, NEWSLETTER_COPY as C, isEmail } from "@/content/newsletter";
+import { CONSENT_TEXT, NEWSLETTER_COPY as C, cleanEmail, isEmail } from "@/content/newsletter";
 import { trackNewsletter } from "@/lib/newsletter/analytics";
 import {
   captureLanding,
@@ -160,7 +160,10 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (step === "sending") return;
-    const value = email.trim();
+    // Read the box itself, not only React state: iOS AutoFill can fill it
+    // without firing a change event.
+    const value = cleanEmail(emailRef.current?.value || email);
+    if (value !== email) setEmail(value);
     const eErr = !value ? C.errors.emailMissing : isEmail(value) ? "" : C.errors.emailInvalid;
     const cErr = consent ? "" : C.errors.consent;
     setEmailError(eErr);
@@ -293,12 +296,15 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
                     type="email"
                     inputMode="email"
                     autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     placeholder={C.emailPlaceholder}
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setEmailError("");
-                    }}
+                    // Uncontrolled on purpose: iOS AutoFill can fill the box without
+                    // a change event, and a controlled input would then be wiped on
+                    // the next re-render (e.g. ticking the consent box).
+                    defaultValue={email}
+                    onInput={() => emailError && setEmailError("")}
                     aria-invalid={Boolean(emailError)}
                     aria-describedby={emailError ? "nl-email-error" : undefined}
                     disabled={sending}

@@ -25,7 +25,10 @@ export function seoMetadata(
       ...(opts.locale ? { locale: opts.locale === "sq" ? "sq_AL" : "en_GB" } : {}),
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
-      ...(seo?.image ? { images: [{ url: seo.image.src, width: seo.image.w, height: seo.image.h }] } : {}),
+      // Every page gets a preview image: its own from Sanity, else the site's default.
+      images: seo?.image
+        ? [{ url: seo.image.src, width: seo.image.w, height: seo.image.h }]
+        : [{ url: "/api/og/default", width: 1200, height: 630, alt: "noova — Creative direction, measured." }],
     };
   }
   if (seo?.noIndex) meta.robots = { index: false, follow: true };

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BookCallBand } from "@/components/booking/BookCall";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -147,6 +148,8 @@ export default async function ServicesPage({ params }: Props) {
             })}
           </ol>
         </section>
+
+        <BookCallBand source="services" />
 
         {/* Closing invitation */}
         <section className="border-t border-rule">

@@ -19,7 +19,7 @@ export function resendConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.AUDIT_EMAIL_FROM);
 }
 
-async function send(
+export async function send(
   idempotencyKey: string,
   msg: {
     to: string;
@@ -27,6 +27,7 @@ async function send(
     html: string;
     text: string;
     replyTo?: string;
+    attachments?: { filename: string; content: string }[];
   }
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   try {
@@ -44,8 +45,9 @@ async function send(
         html: msg.html,
         text: msg.text,
         ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
+        ...(msg.attachments ? { attachments: msg.attachments } : {}),
       }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(msg.attachments ? 15000 : 8000),
     });
     const data = (await res.json().catch(() => ({}))) as {
       id?: string;
@@ -64,7 +66,7 @@ async function send(
   }
 }
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

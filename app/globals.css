@@ -34,6 +34,8 @@
      existing font-serif classes keep working. */
   --font-serif: var(--font-lato), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-lato), system-ui, -apple-system, sans-serif;
+  /* Small UI text (labels, captions, tags) uses the device's own font: crisper at 9–13px. */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 
   /* --- Motion: one easing language, a whisper (Vol III §10) --- */
   --ease-noova: cubic-bezier(0.2, 0.6, 0.2, 1);

@@ -21,6 +21,22 @@ const nextConfig: NextConfig = {
       "./lib/audit/pdf-assets/**",
       "./node_modules/pdfkit/js/standard-fonts/**",
     ],
+    "/api/checker/email": [
+      "./lib/audit/pdf-assets/**",
+      "./node_modules/pdfkit/js/standard-fonts/**",
+    ],
+  },
+  // Basic security headers on every response (Vercel already sends HSTS).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
   },
   // The older Brand Coherence Audit was replaced by the Brand & Growth Audit.
   async redirects() {

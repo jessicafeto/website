@@ -45,11 +45,14 @@ export async function generateMetadata({
     openGraph: {
       title: seo.title,
       description: seo.shareDescription,
-      images: seo.image ? [{ url: seo.image.src, width: seo.image.w, height: seo.image.h }] : undefined,
+      images: seo.image
+        ? [{ url: seo.image.src, width: seo.image.w, height: seo.image.h }]
+        : [{ url: "/api/og/default", width: 1200, height: 630, alt: "noova — Creative direction, measured." }],
       type: "website",
       locale: locale === "sq" ? "sq_AL" : "en_GB",
       siteName: "noova",
     },
+    twitter: { card: "summary_large_image" },
     robots: { index: true, follow: true },
   };
 }

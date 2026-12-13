@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BookCallLine } from "@/components/booking/BookCall";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import SiteHeader from "@/components/SiteHeader";
@@ -431,6 +432,8 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
         </section>
 
         {/* Section 6 — next project */}
+        <BookCallLine source="work" />
+
         <section className="wrap border-t border-rule py-[clamp(6rem,15svh,11rem)] text-center">
           <FadeUp>
             <p className="eyebrow text-grey">{t("nextProject")}</p>

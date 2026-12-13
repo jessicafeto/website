@@ -82,6 +82,23 @@ function PrivacyEn() {
           nothing to our list.
         </li>
         <li>
+          <strong>The Website Performance Checker.</strong> To run a check we
+          need only the website address you enter. We send that address to
+          Google PageSpeed Insights and visit the public page ourselves; we
+          don&rsquo;t ask who you are. If you ask us to email you the full
+          report, we collect your email address and keep it with the address you
+          checked, its overall score and the date, so we can send the report and
+          follow up on your request. The newsletter box on that form is
+          separate and optional.
+        </li>
+        <li>
+          <strong>Discovery calls.</strong> When you book a call, Cal.com
+          collects your name, email address, the time you chose and any answers
+          you give (such as your company, website and project), and creates the
+          Google Meet link. We receive a copy of the booking so we can prepare
+          for the call and follow it up.
+        </li>
+        <li>
           <strong>Information collected automatically.</strong> With your consent,
           we use analytics and marketing cookies that collect usage data such as
           pages viewed, approximate location, device and browser. See our{" "}
@@ -101,6 +118,11 @@ function PrivacyEn() {
         <li>
           To create and send the audit report you request, and keep a record of
           your results so we can discuss them with you if you get in touch.
+        </li>
+        <li>
+          To run the website check you ask for, email the PDF report if you
+          request it, and arrange, hold and follow up the discovery calls you
+          book.
         </li>
         <li>
           To send our mailing list (about one email a month with insights,
@@ -126,7 +148,7 @@ function PrivacyEn() {
         We rely on your <strong>consent</strong> for analytics and marketing
         cookies; on the necessity to take steps at your request and our{" "}
         <strong>legitimate interest</strong> in responding to enquiries when you
-        contact us or request your audit report; on your{" "}
+        contact us, request your audit or website report, or book a call; on your{" "}
         <strong>consent</strong> for marketing emails; and on our legitimate
         interest in keeping the site secure and functioning for essential
         cookies.
@@ -144,11 +166,22 @@ function PrivacyEn() {
         </li>
         <li>
           <strong>Brevo</strong> (based in France; stores data in the EU) —
-          stores audit contacts and results and our mailing list, records
+          stores audit contacts and results, website report requests,
+          discovery-call bookings and our mailing list, records
           marketing consent and sends marketing emails to those who agreed.
         </li>
         <li>
-          <strong>Resend</strong> — sends the audit results email you request.
+          <strong>Resend</strong> — sends the audit results and website report
+          emails you request.
+        </li>
+        <li>
+          <strong>Google PageSpeed Insights</strong> — tests the website
+          address you enter in the checker. Only that address is sent.
+        </li>
+        <li>
+          <strong>Cal.com</strong> — shows our availability and takes your
+          booking. <strong>Google Workspace</strong> (Calendar and Meet) —
+          holds the booking in our calendar and hosts the call.
         </li>
         <li>
           <strong>Google Analytics &amp; Google Tag Manager, Microsoft
@@ -175,7 +208,9 @@ function PrivacyEn() {
         request and for a reasonable period afterwards. Audit details and
         results are kept for 12 months and then deleted, unless you have agreed
         to marketing emails, in which case we keep them until you unsubscribe.
-        Your private results link stops working after 12 months. Analytics and marketing
+        Your private results link stops working after 12 months. Website report
+        requests and discovery-call records are kept for 12 months after the
+        request or call, unless we go on to work together. Analytics and marketing
         data is retained according to each provider&rsquo;s settings and your
         consent.
       </P>

@@ -13,7 +13,7 @@ function localizedUrl(locale: string, path: string) {
 }
 
 /** Pages that only exist in English (served at the English URL in every locale). */
-const ENGLISH_ONLY = ["/brand-growth-audit"];
+const ENGLISH_ONLY = ["/brand-growth-audit", "/website-checker", "/book"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, projects, posts] = await Promise.all([getServiceSlugs(), getProjectSlugs(), getPostParams()]);

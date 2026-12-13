@@ -7,6 +7,7 @@ import Clients from "./Clients";
 import Founder from "./Founder";
 import SelectedWork from "./SelectedWork";
 import Invitation from "./Invitation";
+import { BookCallBand } from "@/components/booking/BookCall";
 import Footer from "./Footer";
 import type { HomeContent } from "@/lib/cms/types";
 
@@ -24,6 +25,7 @@ export default function Home({ content }: { content: HomeContent }) {
         <Belief intro={content.intro} services={content.services} />
         <SelectedWork content={content.work} />
         <Founder content={content.founder} />
+        <BookCallBand source="home" />
         <Invitation content={content.contact} />
       </main>
       <Footer />

@@ -122,7 +122,7 @@ export default function Invitation({
 
   return (
     <section id={id} className="scroll-mt-24 border-t border-rule bg-white">
-      <div className="wrap grid gap-12 py-[clamp(4.5rem,11vh,7rem)] lg:grid-cols-12 lg:gap-10">
+      <div className="wrap grid gap-12 py-[clamp(4.5rem,11svh,7rem)] lg:grid-cols-12 lg:gap-10">
         {/* Left: the invitation */}
         <div className="flex flex-col lg:col-span-5">
           <FadeUp>

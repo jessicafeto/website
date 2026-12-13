@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: Props) {
       <SiteHeader />
       <main className="bg-white">
         <article>
-          <header className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
+          <header className="wrap pt-[calc(82px+clamp(3.5rem,10svh,7rem))] pb-[clamp(3rem,7svh,5rem)]">
             <div className="mx-auto max-w-[46rem] text-center">
               <FadeUp>
                 <p className="eyebrow text-oxblood">
@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           )}
 
-          <div className="wrap pb-[clamp(5rem,12vh,9rem)] pt-[clamp(2rem,6vh,4rem)]">
+          <div className="wrap pb-[clamp(5rem,12svh,9rem)] pt-[clamp(2rem,6svh,4rem)]">
             <div className="mx-auto max-w-[46rem]">
               <ArticleBody value={post.body} />
               <div className="mt-16 border-t border-rule pt-10 text-center">

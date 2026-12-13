@@ -110,12 +110,12 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
 
   return (
     <section id="work" className="border-t border-rule bg-white">
-      <div className="wrap py-[clamp(5rem,12vh,7.5rem)]">
+      <div className="wrap py-[clamp(5rem,12svh,7.5rem)]">
         <FitHeading text={label} className="font-serif font-normal leading-[0.85] text-ink" />
 
         {(introA || introB) && (
           <FadeUp delay={0.1}>
-            <div className="mt-[clamp(1.5rem,4vh,2.5rem)] grid gap-4 md:grid-cols-12">
+            <div className="mt-[clamp(1.5rem,4svh,2.5rem)] grid gap-4 md:grid-cols-12">
               {introA && <p className="font-sans text-[0.98rem] leading-[1.7] text-grey md:col-span-4">{introA}</p>}
               {introB && (
                 <p className="font-sans text-[0.98rem] leading-[1.7] text-grey text-balance md:col-span-5 md:col-start-8">{introB}</p>
@@ -124,7 +124,7 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
           </FadeUp>
         )}
 
-        <div className="mt-[clamp(3rem,8vh,5rem)] flex flex-col gap-y-12 md:gap-y-16">
+        <div className="mt-[clamp(3rem,8svh,5rem)] flex flex-col gap-y-12 md:gap-y-16">
           {rows(projects).map((row, r) => (
             <div key={r} className="grid grid-cols-12 gap-x-4 gap-y-12 md:gap-x-4">
               {row.map(({ project, span, perRow }) => (
@@ -135,7 +135,7 @@ export default function SelectedWork({ content }: { content: HomeContent["work"]
         </div>
 
         {cta.label && (
-          <FadeUp className="mt-[clamp(3.5rem,8vh,5rem)] flex justify-center">
+          <FadeUp className="mt-[clamp(3.5rem,8svh,5rem)] flex justify-center">
             <Link
               href={cta.href}
               className="hero-btn hero-btn--pill hero-btn--outline whitespace-nowrap"

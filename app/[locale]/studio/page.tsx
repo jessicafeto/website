@@ -40,7 +40,7 @@ export default async function StudioPage({ params }: Props) {
 
       <main className="bg-white">
         {/* Opening */}
-        <section className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3.5rem,10svh,7rem))] pb-[clamp(3rem,7svh,5rem)]">
           <div className="mx-auto max-w-[46rem] text-center">
             <FadeUp>
               <p className="eyebrow text-oxblood">{about.eyebrow}</p>
@@ -59,7 +59,7 @@ export default async function StudioPage({ params }: Props) {
         </section>
 
         {/* Body */}
-        <section className="wrap pb-[clamp(5rem,12vh,9rem)]">
+        <section className="wrap pb-[clamp(5rem,12svh,9rem)]">
           <div className="mx-auto max-w-[54rem] text-center">
             {sections.map((s, i) => (
               <FadeUp key={`${i}-${s.h}`}>

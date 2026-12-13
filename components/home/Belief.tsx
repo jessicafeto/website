@@ -22,7 +22,7 @@ export default function Belief({
 }) {
   return (
     <section id="welcome" className="bg-white">
-      <div className="wrap grid gap-14 py-[clamp(5rem,12vh,7.5rem)] lg:grid-cols-12 lg:gap-10">
+      <div className="wrap grid gap-14 py-[clamp(5rem,12svh,7.5rem)] lg:grid-cols-12 lg:gap-10">
         {/* Left: label, heading, and the introduction at the foot */}
         <div className="flex flex-col lg:col-span-4">
           <FadeUp>
@@ -83,7 +83,7 @@ export default function Belief({
                         /* No photo yet (add one in Sanity): a quiet panel with the number */
                         <div
                           aria-hidden
-                          className="absolute inset-0 flex items-end bg-[linear-gradient(160deg,#f4f0e9,#e9e2d6)] p-5 transition-colors duration-500"
+                          className="absolute inset-0 flex items-end bg-white ring-1 ring-inset ring-rule p-5 transition-colors duration-500"
                         >
                           <span className="font-serif font-light leading-none tracking-[-0.04em] text-[#d3cabb] text-[clamp(3.5rem,5vw,5rem)] transition-colors duration-500 group-hover:text-oxblood/40">
                             {item.no}

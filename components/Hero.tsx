@@ -37,7 +37,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
 
   return (
     <section ref={ref} className="hero-fold bg-white" aria-label="noova">
-      <div className="wrap pt-[calc(82px+clamp(3rem,10vh,7rem))] pb-[clamp(4rem,11vh,7.5rem)]">
+      <div className="wrap pt-[calc(82px+clamp(3rem,10svh,7rem))] pb-[clamp(4rem,11svh,7.5rem)]">
         {eyebrow && <p className="eyebrow mb-6 text-ink">{eyebrow}</p>}
         <motion.h1
           style={reduce ? undefined : { y: headY, opacity: headOpacity }}
@@ -76,7 +76,7 @@ export default function Hero({ content }: { content: HomeContent["hero"] }) {
           })}
         </motion.h1>
 
-        <div className="relative mt-[clamp(2.5rem,7vh,4.5rem)] grid gap-8 pt-6 md:grid-cols-12 md:items-start">
+        <div className="relative mt-[clamp(2.5rem,7svh,4.5rem)] grid gap-8 pt-6 md:grid-cols-12 md:items-start">
           {lead && (
             <motion.p
               className="font-sans text-[1.05rem] leading-[1.75] text-grey md:col-span-5"

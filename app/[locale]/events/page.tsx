@@ -35,21 +35,21 @@ export default async function EventsPage({ params }: Props) {
       <SiteHeader />
 
       <main className="bg-white">
-        <section className="wrap pt-[calc(82px+clamp(3rem,9vh,6rem))] pb-[clamp(3rem,8vh,5.5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3rem,9svh,6rem))] pb-[clamp(3rem,8svh,5.5rem)]">
           <FadeUp>
             <p className="eyebrow text-oxblood">{t("eyebrow")}</p>
           </FadeUp>
           <h1 className="mt-6 font-serif text-ink leading-[0.9] tracking-[-0.02em] text-[clamp(4.5rem,17vw,14rem)]">
             {t("title")}
           </h1>
-          <div className="mt-[clamp(2rem,5vh,3.5rem)] grid gap-6 border-t border-rule pt-6 md:grid-cols-12">
+          <div className="mt-[clamp(2rem,5svh,3.5rem)] grid gap-6 border-t border-rule pt-6 md:grid-cols-12">
             <p className="font-sans text-[1rem] leading-[1.75] text-ink md:col-span-5">{t("introA")}</p>
             <p className="font-sans text-[1rem] leading-[1.75] text-grey md:col-span-5 md:col-start-8">{t("introB")}</p>
           </div>
         </section>
 
-        <section className="wrap pb-[clamp(5rem,12vh,8rem)]">
-          <ol className="grid gap-y-[clamp(3.5rem,9vh,6rem)]">
+        <section className="wrap pb-[clamp(5rem,12svh,8rem)]">
+          <ol className="grid gap-y-[clamp(3.5rem,9svh,6rem)]">
             {events.map((e) => {
               const facts = [
                 { label: t("client"), value: e.client },
@@ -116,7 +116,7 @@ export default async function EventsPage({ params }: Props) {
           </ol>
         </section>
 
-        <section className="wrap border-t border-rule py-[clamp(3rem,7vh,4.5rem)]">
+        <section className="wrap border-t border-rule py-[clamp(3rem,7svh,4.5rem)]">
           <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
             <p className="font-sans text-[1.1rem] text-ink">{t("ctaLead")}</p>
             <Link

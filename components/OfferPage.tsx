@@ -27,7 +27,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
 
       <main className="bg-white">
         {/* Hero — full-bleed image with the offer over it */}
-        <section className="film-grain relative flex min-h-[88vh] items-center justify-center overflow-hidden">
+        <section className="film-grain relative flex min-h-[88svh] items-center justify-center overflow-hidden">
           <Image
             src={offer.heroImage}
             alt={offer.heroAlt}
@@ -71,7 +71,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         </section>
 
         {/* In short — the offer in one considered paragraph */}
-        <section className="border-y border-rule py-[clamp(4rem,10vh,7rem)]">
+        <section className="border-y border-rule py-[clamp(4rem,10svh,7rem)]">
           <div className="wrap">
             <div className="mx-auto max-w-3xl">
               <FadeUp>
@@ -89,7 +89,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         </section>
 
         {/* Packages — a numbered index, read top to bottom (no public prices) */}
-        <section className="wrap py-[clamp(5rem,12vh,8rem)]">
+        <section className="wrap py-[clamp(5rem,12svh,8rem)]">
           <div className="mx-auto max-w-5xl">
             <FadeUp>
               <p className="eyebrow text-grey">{t("packages")}</p>
@@ -166,7 +166,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         </section>
 
         {/* What's inside */}
-        <section className="border-t border-rule py-[clamp(5rem,12vh,8rem)]">
+        <section className="border-t border-rule py-[clamp(5rem,12svh,8rem)]">
           <div className="wrap">
             <div className="mx-auto max-w-5xl">
               <FadeUp>
@@ -198,7 +198,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         </section>
 
         {/* A glimpse into selected work */}
-        <section className="border-t border-rule bg-white py-[clamp(3rem,7vh,4.5rem)]">
+        <section className="border-t border-rule bg-white py-[clamp(3rem,7svh,4.5rem)]">
           <div className="wrap">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left">
               <p className="eyebrow text-grey">{t("glimpseLabel")}</p>
@@ -214,7 +214,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         </section>
 
         {/* FAQ — open grid, question above answer */}
-        <section className="border-t border-rule py-[clamp(5rem,12vh,8rem)]">
+        <section className="border-t border-rule py-[clamp(5rem,12svh,8rem)]">
           <div className="wrap">
             <div className="mx-auto max-w-6xl">
               <FadeUp>
@@ -244,7 +244,7 @@ export default async function OfferPage({ offer }: { offer: Offer }) {
         <Invitation content={contact} id="enquire" engagement={offer.name} />
 
         {/* The other services, as on the homepage */}
-        <section className="border-t border-rule py-[clamp(3.5rem,8vh,5rem)]">
+        <section className="border-t border-rule py-[clamp(3.5rem,8svh,5rem)]">
           <div className="wrap">
             <p className="eyebrow mb-8 text-center text-grey">
               {t("otherEngagements")}

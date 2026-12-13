@@ -44,7 +44,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-rule py-[clamp(3.5rem,8vh,5.5rem)]">
+    <section className="border-t border-rule py-[clamp(3.5rem,8svh,5.5rem)]">
       <div className="mb-10 flex items-baseline gap-5">
         <span className="chapter__no">{no}</span>
         <h2 className="chapter__label">{label}</h2>
@@ -76,7 +76,7 @@ export default function FullResults({
   return (
     <div className="mx-auto w-full max-w-[60rem]">
       {/* ---------- headline ---------- */}
-      <header className="pb-[clamp(3rem,8vh,5rem)]">
+      <header className="pb-[clamp(3rem,8svh,5rem)]">
         <div className="text-center">
           <p className="eyebrow text-oxblood">Your Brand &amp; Growth Report</p>
           <h1 className="mx-auto mt-6 max-w-[22ch] font-serif text-ink leading-[1.08] text-[clamp(2.2rem,5vw,3.6rem)]">
@@ -427,7 +427,7 @@ export default function FullResults({
       </Section>
 
       {/* ---------- downloads + next step ---------- */}
-      <section className="border-t border-rule py-[clamp(3.5rem,8vh,5.5rem)]">
+      <section className="border-t border-rule py-[clamp(3.5rem,8svh,5.5rem)]">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow text-grey">Keep your results</p>

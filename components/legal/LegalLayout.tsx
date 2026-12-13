@@ -19,7 +19,7 @@ export function LegalLayout({
     <>
       <SiteHeader />
       <main className="bg-white">
-        <div className="wrap pb-[clamp(4rem,10vh,8rem)] pt-[calc(82px+clamp(3rem,8vh,6rem))]">
+        <div className="wrap pb-[clamp(4rem,10svh,8rem)] pt-[calc(82px+clamp(3rem,8svh,6rem))]">
           <div className="mx-auto max-w-[46rem]">
             <p className="eyebrow text-oxblood">{eyebrow}</p>
             <h1 className="mt-6 font-sans font-bold tracking-[-0.01em] leading-[1.12] text-ink text-[clamp(2rem,4.2vw,2.9rem)]">

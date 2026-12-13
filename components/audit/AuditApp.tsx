@@ -298,7 +298,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
 
   if (phase === "results" && result && outcome) {
     return (
-      <div className="wrap pt-[calc(82px+clamp(2.5rem,7vh,5rem))] pb-[clamp(4rem,10vh,7rem)]">
+      <div className="wrap pt-[calc(82px+clamp(2.5rem,7svh,5rem))] pb-[clamp(4rem,10svh,7rem)]">
         <h2 ref={headingRef} tabIndex={-1} className="sr-only">
           Your full results
         </h2>
@@ -341,13 +341,13 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
 
   if (phase === "finishing") {
     return (
-      <section className="audit-material flex min-h-screen items-center justify-center px-6 text-center text-white">
+      <section className="audit-material flex min-h-svh items-center justify-center px-6 text-center text-white">
         <div className="relative z-[2]">
           <span className="audit-spinner mx-auto block" aria-hidden />
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="mt-8 font-serif text-[clamp(1.8rem,4vw,2.6rem)] outline-none"
+            className="mt-8 font-serif text-[clamp(1.8rem,4vw,2.6rem)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
             Calculating your results…
           </h1>
@@ -364,7 +364,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
 
   if (phase === "details") {
     return (
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-charcoal px-4 pt-[calc(82px+2.5rem)] pb-16">
+      <section className="relative flex min-h-svh items-center justify-center overflow-hidden bg-charcoal px-4 pt-[calc(82px+2.5rem)] pb-16">
         <Image
           src="/idea/idea-desk.png"
           alt=""
@@ -381,7 +381,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="mt-4 text-center font-serif text-[clamp(1.9rem,4.5vw,2.6rem)] leading-[1.12] outline-none"
+              className="mt-4 text-center font-serif text-[clamp(1.9rem,4.5vw,2.6rem)] leading-[1.12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               Where should we send <em>your results?</em>
             </h1>
@@ -432,10 +432,10 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
     const pct = ((step + (answered(current) ? 1 : 0)) / STEPS.length) * 100;
 
     return (
-      <div className="pt-[82px] pb-[clamp(4rem,10vh,7rem)]">
+      <div className="pt-[82px] pb-[clamp(4rem,10svh,7rem)]">
         {/* Area banner: oxblood card stock, which area and how far along */}
         <div className="audit-material text-white">
-          <div className="wrap relative z-[2] py-[clamp(1.4rem,3.5vh,2.2rem)]">
+          <div className="wrap relative z-[2] py-[clamp(1.4rem,3.5svh,2.2rem)]">
             <div className="mx-auto flex max-w-[46rem] items-end justify-between gap-6">
               <div>
                 <p className="eyebrow text-white/70">
@@ -477,7 +477,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
           <div className="mx-auto max-w-[46rem]">
             <section
               key={current.id}
-              className="audit-step pt-[clamp(2.2rem,6vh,3.5rem)]"
+              className="audit-step pt-[clamp(2.2rem,6svh,3.5rem)]"
             >
               {current.kind === "question" && current.qIndex === 0 && (
                 <p className="mb-7 border-l-2 border-oxblood bg-limestone px-5 py-4 font-sans text-[0.98rem] leading-[1.65] text-ink">
@@ -494,7 +494,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
                 id="step-q"
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-3 font-sans font-medium tracking-[-0.01em] text-ink leading-[1.3] text-[clamp(1.5rem,3.2vw,2.1rem)] outline-none"
+                className="mt-3 font-sans font-medium tracking-[-0.01em] text-ink leading-[1.3] text-[clamp(1.5rem,3.2vw,2.1rem)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
                 {q ? (
                   <Md text={q.prompt} />
@@ -650,7 +650,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
   return (
     <>
       {/* Hero — the carousel's hook, over the founder-at-the-desk photograph */}
-      <section className="film-grain relative flex min-h-[92vh] items-center overflow-hidden bg-charcoal text-white">
+      <section className="film-grain relative flex min-h-[92svh] items-center overflow-hidden bg-charcoal text-white">
         <Image
           src="/idea/idea-desk.png"
           alt=""
@@ -664,7 +664,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
           className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/50"
           aria-hidden
         />
-        <div className="audit-shadow wrap relative z-10 w-full pt-[calc(82px+clamp(3rem,9vh,6rem))] pb-[clamp(3.5rem,9vh,6rem)] text-center">
+        <div className="audit-shadow wrap relative z-10 w-full pt-[calc(82px+clamp(3rem,9svh,6rem))] pb-[clamp(3.5rem,9svh,6rem)] text-center">
           <p className="eyebrow text-white/80">
             Free · The Brand &amp; Growth Audit
           </p>
@@ -706,7 +706,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
       </section>
 
       {/* Six areas — on oxblood card stock, like the carousel */}
-      <section className="audit-material py-[clamp(4.5rem,11vh,7.5rem)] text-white">
+      <section className="audit-material py-[clamp(4.5rem,11svh,7.5rem)] text-white">
         <div className="wrap relative z-[2]">
           <div className="mx-auto max-w-[56rem] text-center">
             <p className="eyebrow text-white/70">What’s inside</p>
@@ -742,7 +742,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
       </section>
 
       {/* What you'll get */}
-      <section className="wrap py-[clamp(4.5rem,11vh,7.5rem)]">
+      <section className="wrap py-[clamp(4.5rem,11svh,7.5rem)]">
         <div className="mx-auto max-w-[64rem]">
           <p className="eyebrow text-center text-oxblood">What you’ll get</p>
           <h2 className="mt-4 text-center font-serif text-ink text-[clamp(2rem,4vw,3rem)] leading-[1.1]">
@@ -780,7 +780,7 @@ export default function AuditApp({ emailEnabled }: { emailEnabled: boolean }) {
       </section>
 
       {/* Closing call to action */}
-      <section className="film-grain relative overflow-hidden bg-charcoal py-[clamp(4.5rem,11vh,7rem)] text-white">
+      <section className="film-grain relative overflow-hidden bg-charcoal py-[clamp(4.5rem,11svh,7rem)] text-white">
         <div className="wrap relative z-10 text-center">
           <h2 className="mx-auto max-w-[20ch] font-serif text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.1]">
             10 minutes now. <em>A clearer business next month.</em>

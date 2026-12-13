@@ -454,7 +454,7 @@ i {
 .split__media {
   position: relative;
   background: var(--color-paper-2); /* fallback while the photo loads */
-  min-height: clamp(380px, 54vh, 580px);
+  min-height: clamp(380px, 54svh, 580px);
   overflow: hidden;
 }
 @media (max-width: 860px) {
@@ -820,6 +820,10 @@ i {
   border-bottom-color: rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.1);
 }
+.audit-field:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
 .audit-field[aria-invalid="true"] {
   border-bottom-color: #f0b8b0;
 }
@@ -963,7 +967,7 @@ i {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100svh - (2 * clamp(2.25rem, 5vh, 3.25rem) + 1.05rem + 1px));
+    min-height: calc(100svh - (2 * clamp(2.25rem, 5svh, 3.25rem) + 1.05rem + 1px));
   }
   .hero-fold > .wrap {
     width: 100%;
@@ -973,9 +977,9 @@ i {
 .clients-marquee {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.25rem, 5vh, 3.25rem);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  padding-block: clamp(2.25rem, 5svh, 3.25rem);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.013) 0.8%, rgba(0,0,0,0.049) 1.6%, rgba(0,0,0,0.104) 2.4%, rgba(0,0,0,0.175) 3.2%, rgba(0,0,0,0.259) 4.0%, rgba(0,0,0,0.352) 4.8%, rgba(0,0,0,0.45) 5.6%, rgba(0,0,0,0.55) 6.4%, rgba(0,0,0,0.648) 7.2%, rgba(0,0,0,0.741) 8.0%, rgba(0,0,0,0.825) 8.8%, rgba(0,0,0,0.896) 9.6%, rgba(0,0,0,0.951) 10.4%, rgba(0,0,0,0.987) 11.2%, rgba(0,0,0,1) 12.0%, rgba(0,0,0,1) 88.0%, rgba(0,0,0,0.987) 88.8%, rgba(0,0,0,0.951) 89.6%, rgba(0,0,0,0.896) 90.4%, rgba(0,0,0,0.825) 91.2%, rgba(0,0,0,0.741) 92.0%, rgba(0,0,0,0.648) 92.8%, rgba(0,0,0,0.55) 93.6%, rgba(0,0,0,0.45) 94.4%, rgba(0,0,0,0.352) 95.2%, rgba(0,0,0,0.259) 96.0%, rgba(0,0,0,0.175) 96.8%, rgba(0,0,0,0.104) 97.6%, rgba(0,0,0,0.049) 98.4%, rgba(0,0,0,0.013) 99.2%, rgba(0,0,0,0) 100.0%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0.0%, rgba(0,0,0,0.013) 0.8%, rgba(0,0,0,0.049) 1.6%, rgba(0,0,0,0.104) 2.4%, rgba(0,0,0,0.175) 3.2%, rgba(0,0,0,0.259) 4.0%, rgba(0,0,0,0.352) 4.8%, rgba(0,0,0,0.45) 5.6%, rgba(0,0,0,0.55) 6.4%, rgba(0,0,0,0.648) 7.2%, rgba(0,0,0,0.741) 8.0%, rgba(0,0,0,0.825) 8.8%, rgba(0,0,0,0.896) 9.6%, rgba(0,0,0,0.951) 10.4%, rgba(0,0,0,0.987) 11.2%, rgba(0,0,0,1) 12.0%, rgba(0,0,0,1) 88.0%, rgba(0,0,0,0.987) 88.8%, rgba(0,0,0,0.951) 89.6%, rgba(0,0,0,0.896) 90.4%, rgba(0,0,0,0.825) 91.2%, rgba(0,0,0,0.741) 92.0%, rgba(0,0,0,0.648) 92.8%, rgba(0,0,0,0.55) 93.6%, rgba(0,0,0,0.45) 94.4%, rgba(0,0,0,0.352) 95.2%, rgba(0,0,0,0.259) 96.0%, rgba(0,0,0,0.175) 96.8%, rgba(0,0,0,0.104) 97.6%, rgba(0,0,0,0.049) 98.4%, rgba(0,0,0,0.013) 99.2%, rgba(0,0,0,0) 100.0%);
 }
 .clients-marquee__track {
   display: flex;
@@ -1017,3 +1021,7 @@ i {
     padding-inline: var(--spacing-gutter);
   }
 }
+
+/* Eased gradients (ease-in-out curve) — never a plain two-stop fade. */
+.scrim-top { background: linear-gradient(to bottom, rgba(37,36,34,1) 0.0%, rgba(37,36,34,0.987) 6.7%, rgba(37,36,34,0.951) 13.3%, rgba(37,36,34,0.896) 20.0%, rgba(37,36,34,0.825) 26.7%, rgba(37,36,34,0.741) 33.3%, rgba(37,36,34,0.648) 40.0%, rgba(37,36,34,0.55) 46.7%, rgba(37,36,34,0.45) 53.3%, rgba(37,36,34,0.352) 60.0%, rgba(37,36,34,0.259) 66.7%, rgba(37,36,34,0.175) 73.3%, rgba(37,36,34,0.104) 80.0%, rgba(37,36,34,0.049) 86.7%, rgba(37,36,34,0.013) 93.3%, rgba(37,36,34,0) 100.0%); }
+.scrim-left { background: linear-gradient(to right, rgba(18,17,15,0.6) 0.0%, rgba(18,17,15,0.592) 4.7%, rgba(18,17,15,0.571) 9.3%, rgba(18,17,15,0.538) 14.0%, rgba(18,17,15,0.495) 18.7%, rgba(18,17,15,0.445) 23.3%, rgba(18,17,15,0.389) 28.0%, rgba(18,17,15,0.33) 32.7%, rgba(18,17,15,0.27) 37.3%, rgba(18,17,15,0.211) 42.0%, rgba(18,17,15,0.155) 46.7%, rgba(18,17,15,0.105) 51.3%, rgba(18,17,15,0.062) 56.0%, rgba(18,17,15,0.029) 60.7%, rgba(18,17,15,0.008) 65.3%, rgba(18,17,15,0.0) 70.0%); }

@@ -33,10 +33,10 @@ export default function Banner({ content }: { content: HomeContent["banner"] }) 
           style={image.pos ? { objectPosition: image.pos } : undefined}
         />
         {/* Phones: melt the top of the photo into the band */}
-        <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#252422] to-transparent md:hidden" aria-hidden />
+        <div className="absolute inset-x-0 top-0 h-1/3 scrim-top md:hidden" aria-hidden />
       </div>
       <div
-        className="absolute inset-0 -z-10 hidden md:block md:bg-[linear-gradient(to_right,rgba(18,17,15,0.6)_0%,rgba(18,17,15,0.35)_45%,rgba(18,17,15,0)_70%)]"
+        className="absolute inset-0 -z-10 hidden md:block scrim-left"
         aria-hidden
       />
 

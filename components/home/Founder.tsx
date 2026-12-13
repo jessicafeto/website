@@ -17,7 +17,7 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
 
   return (
     <section id="founder" className="border-t border-rule bg-white">
-      <div className="wrap grid gap-12 py-[clamp(4.5rem,11vh,7rem)] lg:grid-cols-12 lg:gap-10">
+      <div className="wrap grid gap-12 py-[clamp(4.5rem,11svh,7rem)] lg:grid-cols-12 lg:gap-10">
         {/* Left: label, title, story */}
         <div className="flex flex-col lg:col-span-5">
           <FadeUp>
@@ -43,7 +43,7 @@ export default function Founder({ content }: { content: HomeContent["founder"] }
         {/* Right: the portrait */}
         <FadeUp delay={0.1} className="lg:col-span-6 lg:col-start-7">
           {/* Shown in black and white; the original colours fade in on hover */}
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-[#efe9df]">
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-[0.75rem] bg-white">
             {image.src && (
               <Image
                 src={image.src}

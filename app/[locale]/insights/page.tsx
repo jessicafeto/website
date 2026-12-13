@@ -40,7 +40,7 @@ export default async function InsightsPage({ params }: Props) {
     <>
       <SiteHeader />
       <main className="bg-white">
-        <section className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3.5rem,10svh,7rem))] pb-[clamp(3rem,7svh,5rem)]">
           <div className="mx-auto max-w-[46rem] text-center">
             <FadeUp>
               <h1 className="font-serif text-ink leading-[1.08] text-[clamp(2.4rem,5vw,4rem)]">{c.title}</h1>
@@ -51,7 +51,7 @@ export default async function InsightsPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="wrap pb-[clamp(5rem,12vh,9rem)]">
+        <section className="wrap pb-[clamp(5rem,12svh,9rem)]">
           {posts.length === 0 ? (
             <p className="text-center font-sans text-grey">{c.empty}</p>
           ) : (

@@ -37,7 +37,7 @@ export default function StoryPage() {
 
       <main className="bg-white">
         {/* Opening */}
-        <section className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3.5rem,10svh,7rem))] pb-[clamp(3rem,7svh,5rem)]">
           <div className="mx-auto max-w-[46rem] text-center">
             <FadeUp>
               <p className="eyebrow text-oxblood">The Founder</p>
@@ -76,7 +76,7 @@ export default function StoryPage() {
         </FadeUp>
 
         {/* Body */}
-        <section className="wrap pb-[clamp(5rem,12vh,9rem)] pt-[clamp(3rem,8vh,6rem)]">
+        <section className="wrap pb-[clamp(5rem,12svh,9rem)] pt-[clamp(3rem,8svh,6rem)]">
           <div className="mx-auto max-w-[54rem] text-center">
             <FadeUp>
               <P>
@@ -126,7 +126,7 @@ export default function StoryPage() {
         </section>
 
         {/* Pull quote */}
-        <section className="border-y border-rule bg-paper py-[clamp(4.5rem,11vh,8rem)]">
+        <section className="border-y border-rule bg-paper py-[clamp(4.5rem,11svh,8rem)]">
           <FadeUp>
             <blockquote className="wrap mx-auto max-w-[30ch] text-center font-serif text-ink text-[clamp(1.9rem,3.8vw,3rem)] leading-[1.2]">
               I wanted noova to think like an engineer, create like a designer,
@@ -136,7 +136,7 @@ export default function StoryPage() {
         </section>
 
         {/* Body — why noova */}
-        <section className="wrap py-[clamp(5rem,12vh,9rem)]">
+        <section className="wrap py-[clamp(5rem,12svh,9rem)]">
           <div className="mx-auto max-w-[54rem] text-center">
             <FadeUp>
               <H>Why noova</H>

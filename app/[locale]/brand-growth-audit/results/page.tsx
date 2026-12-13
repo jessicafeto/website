@@ -31,15 +31,15 @@ export default async function AuditResultsPage({
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-paper">
-        <div className="wrap pt-[calc(82px+clamp(2.5rem,7vh,5rem))] pb-[clamp(4rem,10vh,7rem)]">
+      <main className="min-h-svh bg-paper">
+        <div className="wrap pt-[calc(82px+clamp(2.5rem,7svh,5rem))] pb-[clamp(4rem,10svh,7rem)]">
           {verified && r ? (
             <FullResults
               result={score(verified.responses)}
               reportHref={`/api/audit/report?r=${encodeURIComponent(r)}`}
             />
           ) : (
-            <div className="mx-auto max-w-[40rem] py-[10vh] text-center">
+            <div className="mx-auto max-w-[40rem] py-[10svh] text-center">
               <p className="eyebrow text-oxblood">Brand &amp; Growth Audit</p>
               <h1 className="mt-6 font-serif text-ink text-[clamp(2rem,4vw,3rem)] leading-[1.1]">
                 This results link isn’t working.

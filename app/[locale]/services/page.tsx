@@ -50,14 +50,14 @@ export default async function ServicesPage({ params }: Props) {
 
       <main className="bg-white">
         {/* Title */}
-        <section className="wrap pt-[calc(82px+clamp(3rem,9vh,6rem))] pb-[clamp(3rem,8vh,5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3rem,9svh,6rem))] pb-[clamp(3rem,8svh,5rem)]">
           <FadeUp>
             <h1 className="text-center font-serif font-normal leading-[0.85] tracking-[-0.05em] text-ink text-[clamp(4rem,21vw,19rem)]">
               {t("title")}
             </h1>
           </FadeUp>
           <FadeUp delay={0.1}>
-            <div className="mt-[clamp(1.5rem,4vh,2.5rem)] grid gap-4 md:grid-cols-12">
+            <div className="mt-[clamp(1.5rem,4svh,2.5rem)] grid gap-4 md:grid-cols-12">
               <p className="font-sans text-[0.98rem] leading-[1.7] text-grey md:col-span-4">{intro.text}</p>
               <p className="font-sans text-[0.98rem] leading-[1.7] text-grey md:col-span-4 md:col-start-9">{t("introB")}</p>
             </div>
@@ -65,8 +65,8 @@ export default async function ServicesPage({ params }: Props) {
         </section>
 
         {/* The pillars */}
-        <section className="wrap pb-[clamp(5rem,12vh,8rem)]">
-          <ol className="grid gap-y-[clamp(4rem,10vh,7rem)]">
+        <section className="wrap pb-[clamp(5rem,12svh,8rem)]">
+          <ol className="grid gap-y-[clamp(4rem,10svh,7rem)]">
             {services.map((s, i) => {
               const flip = i % 2 === 1;
               return (
@@ -134,7 +134,7 @@ export default async function ServicesPage({ params }: Props) {
                         />
                       ) : (
                         /* No photo yet (add one in Sanity): the same quiet panel as the homepage */
-                        <div aria-hidden className="absolute inset-0 flex items-end bg-[linear-gradient(160deg,#f4f0e9,#e9e2d6)] p-6">
+                        <div aria-hidden className="absolute inset-0 flex items-end bg-white ring-1 ring-inset ring-rule p-6">
                           <span className="font-serif font-light leading-none tracking-[-0.04em] text-[#d3cabb] text-[clamp(4rem,7vw,6.5rem)]">
                             {s.no}
                           </span>
@@ -150,7 +150,7 @@ export default async function ServicesPage({ params }: Props) {
 
         {/* Closing invitation */}
         <section className="border-t border-rule">
-          <div className="wrap flex flex-col items-center gap-8 py-[clamp(4.5rem,11vh,7rem)] text-center">
+          <div className="wrap flex flex-col items-center gap-8 py-[clamp(4.5rem,11svh,7rem)] text-center">
             <h2 className="font-serif font-light leading-[0.95] tracking-[-0.03em] text-ink text-[clamp(2.8rem,5vw,4.6rem)]">
               {t("ctaHeading")}
             </h2>

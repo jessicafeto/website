@@ -25,7 +25,7 @@ export default function PortfolioCard({
 }) {
   return (
     <Link href={`/work/${slug}`} className="group block">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[0.75rem] bg-[#efe9df]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[0.75rem] bg-white">
         {image?.src && (
           <Image
             src={image.src}

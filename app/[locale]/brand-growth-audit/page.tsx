@@ -22,7 +22,7 @@ export default function BrandGrowthAuditPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-paper">
+      <main className="min-h-svh bg-paper">
         {/* Only promise an emailed report when email delivery is actually set up. */}
         <AuditApp emailEnabled={resendConfigured() && tokensEnabled()} />
       </main>

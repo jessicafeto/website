@@ -45,12 +45,12 @@ export default async function WorkPage({ params }: Props) {
 
       <main className="bg-white">
         {/* Opening: one large word, two short lines either side */}
-        <section className="wrap pt-[calc(82px+clamp(3rem,9vh,6rem))] pb-[clamp(3rem,8vh,5.5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3rem,9svh,6rem))] pb-[clamp(3rem,8svh,5.5rem)]">
           <FadeUp>
             <p className="eyebrow text-oxblood">{t("eyebrow")}</p>
           </FadeUp>
           <FitHeading as="h1" text={t("title")} className="mt-6 font-serif font-normal leading-[0.85] text-ink" />
-          <div className="mt-[clamp(2rem,5vh,3.5rem)] grid gap-6 border-t border-rule pt-6 md:grid-cols-12">
+          <div className="mt-[clamp(2rem,5svh,3.5rem)] grid gap-6 border-t border-rule pt-6 md:grid-cols-12">
             <p className="font-sans text-[1rem] leading-[1.75] text-ink md:col-span-5">{t("introA")}</p>
             <p className="font-sans text-[1rem] leading-[1.75] text-grey md:col-span-5 md:col-start-8">
               {t("introB")}
@@ -59,7 +59,7 @@ export default async function WorkPage({ params }: Props) {
         </section>
 
         {/* The projects */}
-        <section className="wrap pb-[clamp(6rem,15vh,10rem)]">
+        <section className="wrap pb-[clamp(6rem,15svh,10rem)]">
           <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 md:gap-y-16">
             {projects.map((p, i) => (
               <li key={p.slug}>

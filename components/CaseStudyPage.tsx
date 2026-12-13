@@ -313,7 +313,7 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
       <main className="bg-white">
         {/* Section 1 — facts first: type, a giant title and one line, then a
             facts table beside the cover image. */}
-        <section className="wrap pt-[calc(82px+clamp(3rem,9vh,6rem))]">
+        <section className="wrap pt-[calc(82px+clamp(3rem,9svh,6rem))]">
           <FadeUp>
             <p className={`eyebrow ${kind === "client" ? "text-grey" : "text-oxblood"}`}>{kindLabel}</p>
           </FadeUp>
@@ -334,7 +334,7 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
           </div>
         </section>
 
-        <section className="wrap mt-[clamp(2.5rem,7vh,4.5rem)]">
+        <section className="wrap mt-[clamp(2.5rem,7svh,4.5rem)]">
           <div className="grid gap-10 md:grid-cols-12 md:gap-x-[clamp(1.5rem,3vw,3rem)]">
             <dl className="self-end border-t border-ink/70 md:col-span-5">
               {facts.map((f) => (
@@ -373,7 +373,7 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
 
         {/* Section 2 — overview */}
         {cs.overview && (
-          <section className="wrap pt-[clamp(5rem,13vh,9rem)] pb-[clamp(3rem,8vh,6rem)]">
+          <section className="wrap pt-[clamp(5rem,13svh,9rem)] pb-[clamp(3rem,8svh,6rem)]">
             <div className="mx-auto max-w-[760px]">
               <FadeUp>
                 <p className="eyebrow text-oxblood">{t("theProject")}</p>
@@ -386,23 +386,23 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
         )}
 
         {/* Sections 4 & 5 — image rhythm */}
-        <section className="pb-[clamp(3rem,8vh,6rem)]">
+        <section className="pb-[clamp(3rem,8svh,6rem)]">
           {blocks.map((b, i) => {
             const prev = blocks[i - 1];
             const afterCaption = prev?.kind === "caption";
             const reportKinds = ["prose", "list", "table"];
             const gap =
               b.kind === "heading"
-                ? "mt-[clamp(4.5rem,11vh,7.5rem)]"
+                ? "mt-[clamp(4.5rem,11svh,7.5rem)]"
                 : reportKinds.includes(b.kind)
                   ? "mt-8"
                   : b.kind === "chart" || b.kind === "stats"
-                    ? "mt-[clamp(2.5rem,6vh,4rem)]"
+                    ? "mt-[clamp(2.5rem,6svh,4rem)]"
                     : b.kind === "caption" || b.kind === "findings"
-                ? "mt-[clamp(5.5rem,15vh,11rem)]"
+                ? "mt-[clamp(5.5rem,15svh,11rem)]"
                 : afterCaption
-                  ? "mt-[clamp(1.75rem,4vh,3rem)]"
-                  : "mt-[clamp(5rem,13vh,10rem)]";
+                  ? "mt-[clamp(1.75rem,4svh,3rem)]"
+                  : "mt-[clamp(5rem,13svh,10rem)]";
             return (
               <div key={i} className={gap}>
                 <BlockView block={b} alt={imgAlt} />
@@ -411,7 +411,7 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
           })}
 
           {cs.finalImage && (
-            <div className="mt-[clamp(5rem,13vh,10rem)]">
+            <div className="mt-[clamp(5rem,13svh,10rem)]">
               <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.25rem,5vw,5rem)]">
                 <FadeUp>
                   <div className="relative overflow-hidden film-grain-soft">
@@ -431,7 +431,7 @@ export default async function CaseStudyPage({ cs, next }: { cs: CaseStudy; next:
         </section>
 
         {/* Section 6 — next project */}
-        <section className="wrap border-t border-rule py-[clamp(6rem,15vh,11rem)] text-center">
+        <section className="wrap border-t border-rule py-[clamp(6rem,15svh,11rem)] text-center">
           <FadeUp>
             <p className="eyebrow text-grey">{t("nextProject")}</p>
           </FadeUp>

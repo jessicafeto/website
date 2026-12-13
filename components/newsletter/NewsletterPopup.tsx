@@ -258,7 +258,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
             </button>
 
             {/* Picture: a strip on mobile, a panel on larger screens. */}
-            <div className="relative h-32 shrink-0 bg-stone md:h-auto md:w-[36%] lg:w-[22.5rem]">
+            <div className="relative h-32 shrink-0 bg-white md:h-auto md:w-[36%] lg:w-[22.5rem]">
               <Image
                 src="/hero/marketing.jpg"
                 alt=""
@@ -302,7 +302,7 @@ export default function NewsletterPopup({ enabled }: { enabled: boolean }) {
                     aria-invalid={Boolean(emailError)}
                     aria-describedby={emailError ? "nl-email-error" : undefined}
                     disabled={sending}
-                    className={`mt-1.5 h-11 border-0 border-b bg-transparent p-0 text-[1rem] text-ink outline-none transition-colors placeholder:text-light focus:border-ink md:text-[1.0625rem] ${
+                    className={`mt-1.5 h-11 border-0 border-b bg-transparent p-0 text-[1rem] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink transition-colors placeholder:text-light focus:border-ink md:text-[1.0625rem] ${
                       emailError ? "border-[#9b1c1c]" : "border-light"
                     }`}
                   />

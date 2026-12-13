@@ -75,7 +75,7 @@ export default async function TeamPage({ params }: Props) {
 
       <main className="bg-white">
         {/* Opening */}
-        <section className="wrap pt-[calc(82px+clamp(3.5rem,10vh,7rem))] pb-[clamp(3rem,7vh,5rem)]">
+        <section className="wrap pt-[calc(82px+clamp(3.5rem,10svh,7rem))] pb-[clamp(3rem,7svh,5rem)]">
           <div className="mx-auto max-w-[46rem] text-center">
             <FadeUp>
               <p className="eyebrow text-grey">The Team</p>
@@ -95,7 +95,7 @@ export default async function TeamPage({ params }: Props) {
         </section>
 
         {/* People */}
-        <section className="wrap pb-[clamp(4rem,10vh,7rem)]">
+        <section className="wrap pb-[clamp(4rem,10svh,7rem)]">
           {/* On desktop both columns share one set of rows (CSS subgrid), so the photos, titles,
               each paragraph and the tags line up across the two people. Keep the same number of
               paragraphs per person. */}
@@ -159,7 +159,7 @@ export default async function TeamPage({ params }: Props) {
 
         {/* Collaborators */}
         <section className="border-t border-rule">
-          <div className="wrap py-[clamp(4rem,10vh,7rem)]">
+          <div className="wrap py-[clamp(4rem,10svh,7rem)]">
             <div className="mx-auto max-w-[46rem] text-center">
               <FadeUp>
                 <p className="eyebrow text-grey">Specialists</p>

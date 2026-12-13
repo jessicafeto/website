@@ -222,6 +222,7 @@ i {
 /* Buttons: two equal, square-cornered ways in (homepage hero, audit pages). */
 .hero-btn {
   display: block;
+  white-space: nowrap;
   text-align: center;
   font-family: var(--font-sans);
   font-weight: 500;

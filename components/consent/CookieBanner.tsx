@@ -52,25 +52,25 @@ export default function CookieBanner() {
             })}
           </p>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
             <button
               type="button"
               onClick={acceptAll}
-              className="rounded-full bg-oxblood px-3 py-3 font-sans sm:px-6 text-[0.72rem] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-90"
+              className="whitespace-nowrap rounded-full bg-oxblood px-3 py-3 font-sans sm:px-6 text-[0.72rem] uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-90"
             >
               {t("acceptAll")}
             </button>
             <button
               type="button"
               onClick={rejectNonEssential}
-              className="rounded-full border border-ink bg-white px-3 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-ink hover:text-white sm:px-6"
+              className="whitespace-nowrap rounded-full border border-ink bg-white px-3 py-3 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:bg-ink hover:text-white sm:px-6"
             >
               {t("reject")}
             </button>
             <button
               type="button"
               onClick={openPreferences}
-              className="col-span-2 py-1 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink underline underline-offset-4 transition-opacity duration-300 hover:opacity-70 sm:rounded-full sm:border sm:border-ink sm:bg-white sm:px-6 sm:py-3 sm:no-underline sm:hover:bg-ink sm:hover:text-white sm:hover:opacity-100"
+              className="whitespace-nowrap py-1 font-sans text-[0.72rem] uppercase tracking-[0.18em] text-ink underline underline-offset-4 transition-opacity duration-300 hover:opacity-70 sm:rounded-full sm:border sm:border-ink sm:bg-white sm:px-6 sm:py-3 sm:no-underline sm:hover:bg-ink sm:hover:text-white sm:hover:opacity-100"
             >
               {t("preferences")}
             </button>
